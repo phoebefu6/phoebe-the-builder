@@ -214,6 +214,7 @@ TASK_OF = {
     "float-roundtrip": "trust",
     "json-number-precision": "trust",
     "duplicate-json-keys": "trust",
+    "csv-quote-writer": "trust",
     "prompt-linter": "evaluate", "prompt-registry": "evaluate",
     "fewshot-selector": "evaluate", "llm-router": "evaluate",
     "llm-cost-tracker": "evaluate", "token-cost-estimator": "evaluate",
