@@ -1,0 +1,42 @@
+csv-quote-writer evidence: 9 writers x 6 readers x 9 awkward values, plus a 2,000-row ticket export seeded Generator(216). Every value fictional.
+
+1. Values that come back exactly, of 9 (writer down, reader across)
+   writer                   csv   pandas   polars  pyarrow   duckdb    naive
+   csv module                 8        8        8        8        8        3
+   csv QUOTE_ALL              8        8        8        8        8        0
+   csv backslash              5        5        5        5        5        2
+   csv QUOTE_NONE             2        2        2        2        2        2
+   pandas to_csv              8        8        8        8        8        3
+   polars write_csv           8        8        9        8        8        2
+   pyarrow write_csv          8        8        9        8        8        0
+   duckdb COPY                8        8        9        8        8        2
+   naive join                 5        5        4        5        5        5
+
+2. What breaks, per writer, in all five real readers (naive split excluded)
+   csv module          -
+   csv QUOTE_ALL       -
+   csv backslash       quote, backslash-quote, trailing backslash  [refuse/value]
+   csv QUOTE_NONE      comma, quote, newline, CRLF, backslash-quote, trailing backslash  [refuse/rows/value]
+   pandas to_csv       -
+   polars write_csv    -
+   pyarrow write_csv   -
+   duckdb COPY         -
+   naive join          comma, newline, CRLF  [refuse/rows/value]
+   pairs that keep BOTH empty string and null apart: 3 of 54: polars write_csv -> polars read_csv; pyarrow write_csv -> polars read_csv; duckdb COPY -> polars read_csv
+
+3. The ticket export: 2,000 rows; notes with a comma 182, a quote 70, a line break 66, a trailing backslash 18, empty 53, null 49
+   writer                         csv         pandas         polars        pyarrow         duckdb          naive   (rows read / rows intact)
+   csv module            2,000/1,951    2,000/1,947    2,000/1,947    2,000/1,951    2,000/1,947    2,066/1,590 
+   csv QUOTE_ALL         2,000/1,951    2,000/1,947    2,000/1,951    2,000/1,951    2,000/1,947    2,066/0     
+   csv backslash         2,000/1,863    2,000/1,859    2,000/1,859    2,000/1,863    2,000/1,859    2,066/1,572 
+   csv QUOTE_NONE        2,066/1,572         refused        refused        refused        refused   2,066/1,572 
+   pandas to_csv         2,000/1,951    2,000/1,947    2,000/1,947    2,000/1,951    2,000/1,947    2,066/1,590 
+   polars write_csv      2,000/1,951    2,000/1,947    2,000/2,000    2,000/1,951    2,000/1,947    2,066/1,538 
+   pyarrow write_csv     2,000/1,951    2,000/1,947    2,000/2,000    2,000/1,951    2,000/1,947    2,066/0     
+   duckdb COPY           2,000/1,951    2,000/1,947    2,000/2,000    2,000/1,951    2,000/1,947    2,066/1,538 
+   naive join            2,066/1,655         refused        refused        refused   2,066/0        2,066/1,655 
+   csv backslash: every real reader returns 2,000 rows, no error, and intact rows fall by 88 against the csv module writer (every quoted note + every trailing backslash)
+
+4. Over 30 seeds
+   csv backslash -> csv module: row count right in 30 of 30, non-blank notes changed 81-115 per 2,000
+   naive join -> csv module: 48-75 extra rows per 2,000

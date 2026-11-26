@@ -1,0 +1,983 @@
+{
+ "study": {
+  "matrix": {
+   "csv module": {
+    "csv module": {
+     "comma": "ok",
+     "quote": "ok",
+     "newline": "ok",
+     "CRLF": "ok",
+     "backslash-quote": "ok",
+     "trailing backslash": "ok",
+     "spaces": "ok",
+     "empty string": "ok",
+     "missing (null)": "value"
+    },
+    "pandas read_csv": {
+     "comma": "ok",
+     "quote": "ok",
+     "newline": "ok",
+     "CRLF": "ok",
+     "backslash-quote": "ok",
+     "trailing backslash": "ok",
+     "spaces": "ok",
+     "empty string": "value",
+     "missing (null)": "ok"
+    },
+    "polars read_csv": {
+     "comma": "ok",
+     "quote": "ok",
+     "newline": "ok",
+     "CRLF": "ok",
+     "backslash-quote": "ok",
+     "trailing backslash": "ok",
+     "spaces": "ok",
+     "empty string": "value",
+     "missing (null)": "ok"
+    },
+    "pyarrow read_csv": {
+     "comma": "ok",
+     "quote": "ok",
+     "newline": "ok",
+     "CRLF": "ok",
+     "backslash-quote": "ok",
+     "trailing backslash": "ok",
+     "spaces": "ok",
+     "empty string": "ok",
+     "missing (null)": "value"
+    },
+    "duckdb read_csv": {
+     "comma": "ok",
+     "quote": "ok",
+     "newline": "ok",
+     "CRLF": "ok",
+     "backslash-quote": "ok",
+     "trailing backslash": "ok",
+     "spaces": "ok",
+     "empty string": "value",
+     "missing (null)": "ok"
+    },
+    "naive split": {
+     "comma": "rows",
+     "quote": "value",
+     "newline": "rows",
+     "CRLF": "rows",
+     "backslash-quote": "value",
+     "trailing backslash": "ok",
+     "spaces": "ok",
+     "empty string": "ok",
+     "missing (null)": "value"
+    }
+   },
+   "csv QUOTE_ALL": {
+    "csv module": {
+     "comma": "ok",
+     "quote": "ok",
+     "newline": "ok",
+     "CRLF": "ok",
+     "backslash-quote": "ok",
+     "trailing backslash": "ok",
+     "spaces": "ok",
+     "empty string": "ok",
+     "missing (null)": "value"
+    },
+    "pandas read_csv": {
+     "comma": "ok",
+     "quote": "ok",
+     "newline": "ok",
+     "CRLF": "ok",
+     "backslash-quote": "ok",
+     "trailing backslash": "ok",
+     "spaces": "ok",
+     "empty string": "value",
+     "missing (null)": "ok"
+    },
+    "polars read_csv": {
+     "comma": "ok",
+     "quote": "ok",
+     "newline": "ok",
+     "CRLF": "ok",
+     "backslash-quote": "ok",
+     "trailing backslash": "ok",
+     "spaces": "ok",
+     "empty string": "ok",
+     "missing (null)": "value"
+    },
+    "pyarrow read_csv": {
+     "comma": "ok",
+     "quote": "ok",
+     "newline": "ok",
+     "CRLF": "ok",
+     "backslash-quote": "ok",
+     "trailing backslash": "ok",
+     "spaces": "ok",
+     "empty string": "ok",
+     "missing (null)": "value"
+    },
+    "duckdb read_csv": {
+     "comma": "ok",
+     "quote": "ok",
+     "newline": "ok",
+     "CRLF": "ok",
+     "backslash-quote": "ok",
+     "trailing backslash": "ok",
+     "spaces": "ok",
+     "empty string": "value",
+     "missing (null)": "ok"
+    },
+    "naive split": {
+     "comma": "rows",
+     "quote": "value",
+     "newline": "rows",
+     "CRLF": "rows",
+     "backslash-quote": "value",
+     "trailing backslash": "value",
+     "spaces": "value",
+     "empty string": "value",
+     "missing (null)": "value"
+    }
+   },
+   "csv backslash": {
+    "csv module": {
+     "comma": "ok",
+     "quote": "value",
+     "newline": "ok",
+     "CRLF": "ok",
+     "backslash-quote": "value",
+     "trailing backslash": "value",
+     "spaces": "ok",
+     "empty string": "ok",
+     "missing (null)": "value"
+    },
+    "pandas read_csv": {
+     "comma": "ok",
+     "quote": "value",
+     "newline": "ok",
+     "CRLF": "ok",
+     "backslash-quote": "value",
+     "trailing backslash": "value",
+     "spaces": "ok",
+     "empty string": "value",
+     "missing (null)": "ok"
+    },
+    "polars read_csv": {
+     "comma": "ok",
+     "quote": "value",
+     "newline": "ok",
+     "CRLF": "ok",
+     "backslash-quote": "refuse",
+     "trailing backslash": "value",
+     "spaces": "ok",
+     "empty string": "value",
+     "missing (null)": "ok"
+    },
+    "pyarrow read_csv": {
+     "comma": "ok",
+     "quote": "value",
+     "newline": "ok",
+     "CRLF": "ok",
+     "backslash-quote": "value",
+     "trailing backslash": "value",
+     "spaces": "ok",
+     "empty string": "ok",
+     "missing (null)": "value"
+    },
+    "duckdb read_csv": {
+     "comma": "ok",
+     "quote": "value",
+     "newline": "ok",
+     "CRLF": "ok",
+     "backslash-quote": "value",
+     "trailing backslash": "value",
+     "spaces": "ok",
+     "empty string": "value",
+     "missing (null)": "ok"
+    },
+    "naive split": {
+     "comma": "rows",
+     "quote": "value",
+     "newline": "rows",
+     "CRLF": "rows",
+     "backslash-quote": "value",
+     "trailing backslash": "value",
+     "spaces": "ok",
+     "empty string": "ok",
+     "missing (null)": "value"
+    }
+   },
+   "csv QUOTE_NONE": {
+    "csv module": {
+     "comma": "rows",
+     "quote": "value",
+     "newline": "rows",
+     "CRLF": "rows",
+     "backslash-quote": "value",
+     "trailing backslash": "value",
+     "spaces": "ok",
+     "empty string": "ok",
+     "missing (null)": "value"
+    },
+    "pandas read_csv": {
+     "comma": "value",
+     "quote": "value",
+     "newline": "rows",
+     "CRLF": "rows",
+     "backslash-quote": "value",
+     "trailing backslash": "value",
+     "spaces": "ok",
+     "empty string": "value",
+     "missing (null)": "ok"
+    },
+    "polars read_csv": {
+     "comma": "refuse",
+     "quote": "value",
+     "newline": "rows",
+     "CRLF": "rows",
+     "backslash-quote": "refuse",
+     "trailing backslash": "value",
+     "spaces": "ok",
+     "empty string": "value",
+     "missing (null)": "ok"
+    },
+    "pyarrow read_csv": {
+     "comma": "refuse",
+     "quote": "value",
+     "newline": "refuse",
+     "CRLF": "refuse",
+     "backslash-quote": "value",
+     "trailing backslash": "value",
+     "spaces": "ok",
+     "empty string": "ok",
+     "missing (null)": "value"
+    },
+    "duckdb read_csv": {
+     "comma": "rows",
+     "quote": "value",
+     "newline": "refuse",
+     "CRLF": "refuse",
+     "backslash-quote": "value",
+     "trailing backslash": "value",
+     "spaces": "ok",
+     "empty string": "value",
+     "missing (null)": "ok"
+    },
+    "naive split": {
+     "comma": "rows",
+     "quote": "value",
+     "newline": "rows",
+     "CRLF": "rows",
+     "backslash-quote": "value",
+     "trailing backslash": "value",
+     "spaces": "ok",
+     "empty string": "ok",
+     "missing (null)": "value"
+    }
+   },
+   "pandas to_csv": {
+    "csv module": {
+     "comma": "ok",
+     "quote": "ok",
+     "newline": "ok",
+     "CRLF": "ok",
+     "backslash-quote": "ok",
+     "trailing backslash": "ok",
+     "spaces": "ok",
+     "empty string": "ok",
+     "missing (null)": "value"
+    },
+    "pandas read_csv": {
+     "comma": "ok",
+     "quote": "ok",
+     "newline": "ok",
+     "CRLF": "ok",
+     "backslash-quote": "ok",
+     "trailing backslash": "ok",
+     "spaces": "ok",
+     "empty string": "value",
+     "missing (null)": "ok"
+    },
+    "polars read_csv": {
+     "comma": "ok",
+     "quote": "ok",
+     "newline": "ok",
+     "CRLF": "ok",
+     "backslash-quote": "ok",
+     "trailing backslash": "ok",
+     "spaces": "ok",
+     "empty string": "value",
+     "missing (null)": "ok"
+    },
+    "pyarrow read_csv": {
+     "comma": "ok",
+     "quote": "ok",
+     "newline": "ok",
+     "CRLF": "ok",
+     "backslash-quote": "ok",
+     "trailing backslash": "ok",
+     "spaces": "ok",
+     "empty string": "ok",
+     "missing (null)": "value"
+    },
+    "duckdb read_csv": {
+     "comma": "ok",
+     "quote": "ok",
+     "newline": "ok",
+     "CRLF": "ok",
+     "backslash-quote": "ok",
+     "trailing backslash": "ok",
+     "spaces": "ok",
+     "empty string": "value",
+     "missing (null)": "ok"
+    },
+    "naive split": {
+     "comma": "rows",
+     "quote": "value",
+     "newline": "rows",
+     "CRLF": "rows",
+     "backslash-quote": "value",
+     "trailing backslash": "ok",
+     "spaces": "ok",
+     "empty string": "ok",
+     "missing (null)": "value"
+    }
+   },
+   "polars write_csv": {
+    "csv module": {
+     "comma": "ok",
+     "quote": "ok",
+     "newline": "ok",
+     "CRLF": "ok",
+     "backslash-quote": "ok",
+     "trailing backslash": "ok",
+     "spaces": "ok",
+     "empty string": "ok",
+     "missing (null)": "value"
+    },
+    "pandas read_csv": {
+     "comma": "ok",
+     "quote": "ok",
+     "newline": "ok",
+     "CRLF": "ok",
+     "backslash-quote": "ok",
+     "trailing backslash": "ok",
+     "spaces": "ok",
+     "empty string": "value",
+     "missing (null)": "ok"
+    },
+    "polars read_csv": {
+     "comma": "ok",
+     "quote": "ok",
+     "newline": "ok",
+     "CRLF": "ok",
+     "backslash-quote": "ok",
+     "trailing backslash": "ok",
+     "spaces": "ok",
+     "empty string": "ok",
+     "missing (null)": "ok"
+    },
+    "pyarrow read_csv": {
+     "comma": "ok",
+     "quote": "ok",
+     "newline": "ok",
+     "CRLF": "ok",
+     "backslash-quote": "ok",
+     "trailing backslash": "ok",
+     "spaces": "ok",
+     "empty string": "ok",
+     "missing (null)": "value"
+    },
+    "duckdb read_csv": {
+     "comma": "ok",
+     "quote": "ok",
+     "newline": "ok",
+     "CRLF": "ok",
+     "backslash-quote": "ok",
+     "trailing backslash": "ok",
+     "spaces": "ok",
+     "empty string": "value",
+     "missing (null)": "ok"
+    },
+    "naive split": {
+     "comma": "rows",
+     "quote": "value",
+     "newline": "rows",
+     "CRLF": "rows",
+     "backslash-quote": "value",
+     "trailing backslash": "ok",
+     "spaces": "ok",
+     "empty string": "value",
+     "missing (null)": "value"
+    }
+   },
+   "pyarrow write_csv": {
+    "csv module": {
+     "comma": "ok",
+     "quote": "ok",
+     "newline": "ok",
+     "CRLF": "ok",
+     "backslash-quote": "ok",
+     "trailing backslash": "ok",
+     "spaces": "ok",
+     "empty string": "ok",
+     "missing (null)": "value"
+    },
+    "pandas read_csv": {
+     "comma": "ok",
+     "quote": "ok",
+     "newline": "ok",
+     "CRLF": "ok",
+     "backslash-quote": "ok",
+     "trailing backslash": "ok",
+     "spaces": "ok",
+     "empty string": "value",
+     "missing (null)": "ok"
+    },
+    "polars read_csv": {
+     "comma": "ok",
+     "quote": "ok",
+     "newline": "ok",
+     "CRLF": "ok",
+     "backslash-quote": "ok",
+     "trailing backslash": "ok",
+     "spaces": "ok",
+     "empty string": "ok",
+     "missing (null)": "ok"
+    },
+    "pyarrow read_csv": {
+     "comma": "ok",
+     "quote": "ok",
+     "newline": "ok",
+     "CRLF": "ok",
+     "backslash-quote": "ok",
+     "trailing backslash": "ok",
+     "spaces": "ok",
+     "empty string": "ok",
+     "missing (null)": "value"
+    },
+    "duckdb read_csv": {
+     "comma": "ok",
+     "quote": "ok",
+     "newline": "ok",
+     "CRLF": "ok",
+     "backslash-quote": "ok",
+     "trailing backslash": "ok",
+     "spaces": "ok",
+     "empty string": "value",
+     "missing (null)": "ok"
+    },
+    "naive split": {
+     "comma": "rows",
+     "quote": "value",
+     "newline": "rows",
+     "CRLF": "rows",
+     "backslash-quote": "value",
+     "trailing backslash": "value",
+     "spaces": "value",
+     "empty string": "value",
+     "missing (null)": "value"
+    }
+   },
+   "duckdb COPY": {
+    "csv module": {
+     "comma": "ok",
+     "quote": "ok",
+     "newline": "ok",
+     "CRLF": "ok",
+     "backslash-quote": "ok",
+     "trailing backslash": "ok",
+     "spaces": "ok",
+     "empty string": "ok",
+     "missing (null)": "value"
+    },
+    "pandas read_csv": {
+     "comma": "ok",
+     "quote": "ok",
+     "newline": "ok",
+     "CRLF": "ok",
+     "backslash-quote": "ok",
+     "trailing backslash": "ok",
+     "spaces": "ok",
+     "empty string": "value",
+     "missing (null)": "ok"
+    },
+    "polars read_csv": {
+     "comma": "ok",
+     "quote": "ok",
+     "newline": "ok",
+     "CRLF": "ok",
+     "backslash-quote": "ok",
+     "trailing backslash": "ok",
+     "spaces": "ok",
+     "empty string": "ok",
+     "missing (null)": "ok"
+    },
+    "pyarrow read_csv": {
+     "comma": "ok",
+     "quote": "ok",
+     "newline": "ok",
+     "CRLF": "ok",
+     "backslash-quote": "ok",
+     "trailing backslash": "ok",
+     "spaces": "ok",
+     "empty string": "ok",
+     "missing (null)": "value"
+    },
+    "duckdb read_csv": {
+     "comma": "ok",
+     "quote": "ok",
+     "newline": "ok",
+     "CRLF": "ok",
+     "backslash-quote": "ok",
+     "trailing backslash": "ok",
+     "spaces": "ok",
+     "empty string": "value",
+     "missing (null)": "ok"
+    },
+    "naive split": {
+     "comma": "rows",
+     "quote": "value",
+     "newline": "rows",
+     "CRLF": "rows",
+     "backslash-quote": "value",
+     "trailing backslash": "ok",
+     "spaces": "ok",
+     "empty string": "value",
+     "missing (null)": "value"
+    }
+   },
+   "naive join": {
+    "csv module": {
+     "comma": "rows",
+     "quote": "ok",
+     "newline": "rows",
+     "CRLF": "rows",
+     "backslash-quote": "ok",
+     "trailing backslash": "ok",
+     "spaces": "ok",
+     "empty string": "ok",
+     "missing (null)": "value"
+    },
+    "pandas read_csv": {
+     "comma": "value",
+     "quote": "ok",
+     "newline": "rows",
+     "CRLF": "rows",
+     "backslash-quote": "ok",
+     "trailing backslash": "ok",
+     "spaces": "ok",
+     "empty string": "value",
+     "missing (null)": "ok"
+    },
+    "polars read_csv": {
+     "comma": "refuse",
+     "quote": "ok",
+     "newline": "rows",
+     "CRLF": "rows",
+     "backslash-quote": "refuse",
+     "trailing backslash": "ok",
+     "spaces": "ok",
+     "empty string": "value",
+     "missing (null)": "ok"
+    },
+    "pyarrow read_csv": {
+     "comma": "refuse",
+     "quote": "ok",
+     "newline": "refuse",
+     "CRLF": "refuse",
+     "backslash-quote": "ok",
+     "trailing backslash": "ok",
+     "spaces": "ok",
+     "empty string": "ok",
+     "missing (null)": "value"
+    },
+    "duckdb read_csv": {
+     "comma": "rows",
+     "quote": "ok",
+     "newline": "rows",
+     "CRLF": "refuse",
+     "backslash-quote": "ok",
+     "trailing backslash": "ok",
+     "spaces": "ok",
+     "empty string": "value",
+     "missing (null)": "ok"
+    },
+    "naive split": {
+     "comma": "rows",
+     "quote": "ok",
+     "newline": "rows",
+     "CRLF": "rows",
+     "backslash-quote": "ok",
+     "trailing backslash": "ok",
+     "spaces": "ok",
+     "empty string": "ok",
+     "missing (null)": "value"
+    }
+   }
+  },
+  "feed": {
+   "csv module": {
+    "csv module": {
+     "raised": "",
+     "rows": 2000,
+     "intact": 1951
+    },
+    "pandas read_csv": {
+     "raised": "",
+     "rows": 2000,
+     "intact": 1947
+    },
+    "polars read_csv": {
+     "raised": "",
+     "rows": 2000,
+     "intact": 1947
+    },
+    "pyarrow read_csv": {
+     "raised": "",
+     "rows": 2000,
+     "intact": 1951
+    },
+    "duckdb read_csv": {
+     "raised": "",
+     "rows": 2000,
+     "intact": 1947
+    },
+    "naive split": {
+     "raised": "",
+     "rows": 2066,
+     "intact": 1590
+    }
+   },
+   "csv QUOTE_ALL": {
+    "csv module": {
+     "raised": "",
+     "rows": 2000,
+     "intact": 1951
+    },
+    "pandas read_csv": {
+     "raised": "",
+     "rows": 2000,
+     "intact": 1947
+    },
+    "polars read_csv": {
+     "raised": "",
+     "rows": 2000,
+     "intact": 1951
+    },
+    "pyarrow read_csv": {
+     "raised": "",
+     "rows": 2000,
+     "intact": 1951
+    },
+    "duckdb read_csv": {
+     "raised": "",
+     "rows": 2000,
+     "intact": 1947
+    },
+    "naive split": {
+     "raised": "",
+     "rows": 2066,
+     "intact": 0
+    }
+   },
+   "csv backslash": {
+    "csv module": {
+     "raised": "",
+     "rows": 2000,
+     "intact": 1863
+    },
+    "pandas read_csv": {
+     "raised": "",
+     "rows": 2000,
+     "intact": 1859
+    },
+    "polars read_csv": {
+     "raised": "",
+     "rows": 2000,
+     "intact": 1859
+    },
+    "pyarrow read_csv": {
+     "raised": "",
+     "rows": 2000,
+     "intact": 1863
+    },
+    "duckdb read_csv": {
+     "raised": "",
+     "rows": 2000,
+     "intact": 1859
+    },
+    "naive split": {
+     "raised": "",
+     "rows": 2066,
+     "intact": 1572
+    }
+   },
+   "csv QUOTE_NONE": {
+    "csv module": {
+     "raised": "",
+     "rows": 2066,
+     "intact": 1572
+    },
+    "pandas read_csv": {
+     "raised": "ParserError",
+     "rows": 0,
+     "intact": 0
+    },
+    "polars read_csv": {
+     "raised": "ComputeError",
+     "rows": 0,
+     "intact": 0
+    },
+    "pyarrow read_csv": {
+     "raised": "ArrowInvalid",
+     "rows": 0,
+     "intact": 0
+    },
+    "duckdb read_csv": {
+     "raised": "InvalidInputException",
+     "rows": 0,
+     "intact": 0
+    },
+    "naive split": {
+     "raised": "",
+     "rows": 2066,
+     "intact": 1572
+    }
+   },
+   "pandas to_csv": {
+    "csv module": {
+     "raised": "",
+     "rows": 2000,
+     "intact": 1951
+    },
+    "pandas read_csv": {
+     "raised": "",
+     "rows": 2000,
+     "intact": 1947
+    },
+    "polars read_csv": {
+     "raised": "",
+     "rows": 2000,
+     "intact": 1947
+    },
+    "pyarrow read_csv": {
+     "raised": "",
+     "rows": 2000,
+     "intact": 1951
+    },
+    "duckdb read_csv": {
+     "raised": "",
+     "rows": 2000,
+     "intact": 1947
+    },
+    "naive split": {
+     "raised": "",
+     "rows": 2066,
+     "intact": 1590
+    }
+   },
+   "polars write_csv": {
+    "csv module": {
+     "raised": "",
+     "rows": 2000,
+     "intact": 1951
+    },
+    "pandas read_csv": {
+     "raised": "",
+     "rows": 2000,
+     "intact": 1947
+    },
+    "polars read_csv": {
+     "raised": "",
+     "rows": 2000,
+     "intact": 2000
+    },
+    "pyarrow read_csv": {
+     "raised": "",
+     "rows": 2000,
+     "intact": 1951
+    },
+    "duckdb read_csv": {
+     "raised": "",
+     "rows": 2000,
+     "intact": 1947
+    },
+    "naive split": {
+     "raised": "",
+     "rows": 2066,
+     "intact": 1538
+    }
+   },
+   "pyarrow write_csv": {
+    "csv module": {
+     "raised": "",
+     "rows": 2000,
+     "intact": 1951
+    },
+    "pandas read_csv": {
+     "raised": "",
+     "rows": 2000,
+     "intact": 1947
+    },
+    "polars read_csv": {
+     "raised": "",
+     "rows": 2000,
+     "intact": 2000
+    },
+    "pyarrow read_csv": {
+     "raised": "",
+     "rows": 2000,
+     "intact": 1951
+    },
+    "duckdb read_csv": {
+     "raised": "",
+     "rows": 2000,
+     "intact": 1947
+    },
+    "naive split": {
+     "raised": "",
+     "rows": 2066,
+     "intact": 0
+    }
+   },
+   "duckdb COPY": {
+    "csv module": {
+     "raised": "",
+     "rows": 2000,
+     "intact": 1951
+    },
+    "pandas read_csv": {
+     "raised": "",
+     "rows": 2000,
+     "intact": 1947
+    },
+    "polars read_csv": {
+     "raised": "",
+     "rows": 2000,
+     "intact": 2000
+    },
+    "pyarrow read_csv": {
+     "raised": "",
+     "rows": 2000,
+     "intact": 1951
+    },
+    "duckdb read_csv": {
+     "raised": "",
+     "rows": 2000,
+     "intact": 1947
+    },
+    "naive split": {
+     "raised": "",
+     "rows": 2066,
+     "intact": 1538
+    }
+   },
+   "naive join": {
+    "csv module": {
+     "raised": "",
+     "rows": 2066,
+     "intact": 1655
+    },
+    "pandas read_csv": {
+     "raised": "ParserError",
+     "rows": 0,
+     "intact": 0
+    },
+    "polars read_csv": {
+     "raised": "ComputeError",
+     "rows": 0,
+     "intact": 0
+    },
+    "pyarrow read_csv": {
+     "raised": "ArrowInvalid",
+     "rows": 0,
+     "intact": 0
+    },
+    "duckdb read_csv": {
+     "raised": "",
+     "rows": 2066,
+     "intact": 0
+    },
+    "naive split": {
+     "raised": "",
+     "rows": 2066,
+     "intact": 1655
+    }
+   }
+  },
+  "n_rows": 2000,
+  "kinds": {
+   "comma": 182,
+   "quote": 70,
+   "line break": 66,
+   "trailing backslash": 18,
+   "empty": 53,
+   "null": 49
+  }
+ },
+ "seeds": {
+  "backslash_changed": [
+   109,
+   106,
+   103,
+   81,
+   100,
+   102,
+   99,
+   89,
+   92,
+   101,
+   96,
+   97,
+   104,
+   101,
+   106,
+   103,
+   102,
+   102,
+   108,
+   94,
+   103,
+   103,
+   95,
+   94,
+   94,
+   97,
+   100,
+   115,
+   107,
+   88
+  ],
+  "naive_extra_rows": [
+   54,
+   63,
+   52,
+   56,
+   59,
+   68,
+   57,
+   56,
+   66,
+   64,
+   53,
+   69,
+   49,
+   60,
+   58,
+   65,
+   75,
+   61,
+   70,
+   52,
+   54,
+   61,
+   48,
+   69,
+   55,
+   54,
+   62,
+   62,
+   56,
+   52
+  ]
+ }
+}
