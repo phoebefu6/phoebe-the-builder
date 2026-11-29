@@ -1,0 +1,9 @@
+{
+  "name": "yaml-merge-key-readers",
+  "private": true,
+  "description": "The two JavaScript YAML libraries node_readers.js compares. npm ci, then python3 evidence.py.",
+  "dependencies": {
+    "js-yaml": "5.5.0",
+    "yaml": "2.9.1"
+  }
+}
