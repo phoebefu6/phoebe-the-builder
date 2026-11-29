@@ -1,0 +1,1214 @@
+{
+ "study": {
+  "matrix": {
+   "override after <<": {
+    "PyYAML safe_load (C)": {
+     "verdict": "spec",
+     "p": {
+      "a": 1,
+      "b": 9
+     }
+    },
+    "PyYAML SafeLoader": {
+     "verdict": "spec",
+     "p": {
+      "a": 1,
+      "b": 9
+     }
+    },
+    "PyYAML BaseLoader": {
+     "verdict": "literal",
+     "p": {
+      "<<": {
+       "a": "1",
+       "b": "2"
+      },
+      "b": "9"
+     }
+    },
+    "ruamel round-trip": {
+     "verdict": "spec",
+     "p": {
+      "b": 9,
+      "a": 1
+     }
+    },
+    "ruamel safe": {
+     "verdict": "spec",
+     "p": {
+      "a": 1,
+      "b": 9
+     }
+    },
+    "yamlcore (1.2)": {
+     "verdict": "literal",
+     "p": {
+      "<<": {
+       "a": 1,
+       "b": 2
+      },
+      "b": 9
+     }
+    },
+    "strictyaml": {
+     "verdict": "refuse",
+     "p": "<refused>"
+    },
+    "omegaconf": {
+     "verdict": "spec",
+     "p": {
+      "a": 1,
+      "b": 9
+     }
+    },
+    "js-yaml load": {
+     "verdict": "literal",
+     "p": {
+      "<<": {
+       "a": 1,
+       "b": 2
+      },
+      "b": 9
+     }
+    },
+    "yaml parse": {
+     "verdict": "literal",
+     "p": {
+      "<<": {
+       "a": 1,
+       "b": 2
+      },
+      "b": 9
+     }
+    },
+    "yaml merge:true": {
+     "verdict": "spec",
+     "p": {
+      "a": 1,
+      "b": 9
+     }
+    },
+    "yaml version 1.1": {
+     "verdict": "spec",
+     "p": {
+      "a": 1,
+      "b": 9
+     }
+    },
+    "yaml merge, no alias cap": {
+     "verdict": "spec",
+     "p": {
+      "a": 1,
+      "b": 9
+     }
+    }
+   },
+   "override before <<": {
+    "PyYAML safe_load (C)": {
+     "verdict": "spec",
+     "p": {
+      "a": 1,
+      "b": 9
+     }
+    },
+    "PyYAML SafeLoader": {
+     "verdict": "spec",
+     "p": {
+      "a": 1,
+      "b": 9
+     }
+    },
+    "PyYAML BaseLoader": {
+     "verdict": "literal",
+     "p": {
+      "b": "9",
+      "<<": {
+       "a": "1",
+       "b": "2"
+      }
+     }
+    },
+    "ruamel round-trip": {
+     "verdict": "spec",
+     "p": {
+      "b": 9,
+      "a": 1
+     }
+    },
+    "ruamel safe": {
+     "verdict": "spec",
+     "p": {
+      "a": 1,
+      "b": 9
+     }
+    },
+    "yamlcore (1.2)": {
+     "verdict": "literal",
+     "p": {
+      "b": 9,
+      "<<": {
+       "a": 1,
+       "b": 2
+      }
+     }
+    },
+    "strictyaml": {
+     "verdict": "refuse",
+     "p": "<refused>"
+    },
+    "omegaconf": {
+     "verdict": "spec",
+     "p": {
+      "a": 1,
+      "b": 9
+     }
+    },
+    "js-yaml load": {
+     "verdict": "literal",
+     "p": {
+      "b": 9,
+      "<<": {
+       "a": 1,
+       "b": 2
+      }
+     }
+    },
+    "yaml parse": {
+     "verdict": "literal",
+     "p": {
+      "b": 9,
+      "<<": {
+       "a": 1,
+       "b": 2
+      }
+     }
+    },
+    "yaml merge:true": {
+     "verdict": "spec",
+     "p": {
+      "b": 9,
+      "a": 1
+     }
+    },
+    "yaml version 1.1": {
+     "verdict": "spec",
+     "p": {
+      "b": 9,
+      "a": 1
+     }
+    },
+    "yaml merge, no alias cap": {
+     "verdict": "spec",
+     "p": {
+      "b": 9,
+      "a": 1
+     }
+    }
+   },
+   "<< list, first wins": {
+    "PyYAML safe_load (C)": {
+     "verdict": "spec",
+     "p": {
+      "a": 1,
+      "b": 2
+     }
+    },
+    "PyYAML SafeLoader": {
+     "verdict": "spec",
+     "p": {
+      "a": 1,
+      "b": 2
+     }
+    },
+    "PyYAML BaseLoader": {
+     "verdict": "literal",
+     "p": {
+      "<<": [
+       {
+        "a": "1"
+       },
+       {
+        "a": "2",
+        "b": "2"
+       }
+      ]
+     }
+    },
+    "ruamel round-trip": {
+     "verdict": "spec",
+     "p": {
+      "a": 1,
+      "b": 2
+     }
+    },
+    "ruamel safe": {
+     "verdict": "spec",
+     "p": {
+      "a": 1,
+      "b": 2
+     }
+    },
+    "yamlcore (1.2)": {
+     "verdict": "literal",
+     "p": {
+      "<<": [
+       {
+        "a": 1
+       },
+       {
+        "a": 2,
+        "b": 2
+       }
+      ]
+     }
+    },
+    "strictyaml": {
+     "verdict": "refuse",
+     "p": "<refused>"
+    },
+    "omegaconf": {
+     "verdict": "spec",
+     "p": {
+      "a": 1,
+      "b": 2
+     }
+    },
+    "js-yaml load": {
+     "verdict": "literal",
+     "p": {
+      "<<": [
+       {
+        "a": 1
+       },
+       {
+        "a": 2,
+        "b": 2
+       }
+      ]
+     }
+    },
+    "yaml parse": {
+     "verdict": "literal",
+     "p": {
+      "<<": [
+       {
+        "a": 1
+       },
+       {
+        "a": 2,
+        "b": 2
+       }
+      ]
+     }
+    },
+    "yaml merge:true": {
+     "verdict": "spec",
+     "p": {
+      "a": 1,
+      "b": 2
+     }
+    },
+    "yaml version 1.1": {
+     "verdict": "spec",
+     "p": {
+      "a": 1,
+      "b": 2
+     }
+    },
+    "yaml merge, no alias cap": {
+     "verdict": "spec",
+     "p": {
+      "a": 1,
+      "b": 2
+     }
+    }
+   },
+   "nested override": {
+    "PyYAML safe_load (C)": {
+     "verdict": "spec",
+     "p": {
+      "db": {
+       "host": "prod"
+      }
+     }
+    },
+    "PyYAML SafeLoader": {
+     "verdict": "spec",
+     "p": {
+      "db": {
+       "host": "prod"
+      }
+     }
+    },
+    "PyYAML BaseLoader": {
+     "verdict": "literal",
+     "p": {
+      "<<": {
+       "db": {
+        "host": "h",
+        "port": "5432"
+       }
+      },
+      "db": {
+       "host": "prod"
+      }
+     }
+    },
+    "ruamel round-trip": {
+     "verdict": "spec",
+     "p": {
+      "db": {
+       "host": "prod"
+      }
+     }
+    },
+    "ruamel safe": {
+     "verdict": "spec",
+     "p": {
+      "db": {
+       "host": "prod"
+      }
+     }
+    },
+    "yamlcore (1.2)": {
+     "verdict": "literal",
+     "p": {
+      "<<": {
+       "db": {
+        "host": "h",
+        "port": 5432
+       }
+      },
+      "db": {
+       "host": "prod"
+      }
+     }
+    },
+    "strictyaml": {
+     "verdict": "refuse",
+     "p": "<refused>"
+    },
+    "omegaconf": {
+     "verdict": "spec",
+     "p": {
+      "db": {
+       "host": "prod"
+      }
+     }
+    },
+    "js-yaml load": {
+     "verdict": "literal",
+     "p": {
+      "<<": {
+       "db": {
+        "host": "h",
+        "port": 5432
+       }
+      },
+      "db": {
+       "host": "prod"
+      }
+     }
+    },
+    "yaml parse": {
+     "verdict": "literal",
+     "p": {
+      "<<": {
+       "db": {
+        "host": "h",
+        "port": 5432
+       }
+      },
+      "db": {
+       "host": "prod"
+      }
+     }
+    },
+    "yaml merge:true": {
+     "verdict": "spec",
+     "p": {
+      "db": {
+       "host": "prod"
+      }
+     }
+    },
+    "yaml version 1.1": {
+     "verdict": "spec",
+     "p": {
+      "db": {
+       "host": "prod"
+      }
+     }
+    },
+    "yaml merge, no alias cap": {
+     "verdict": "spec",
+     "p": {
+      "db": {
+       "host": "prod"
+      }
+     }
+    }
+   },
+   "explicit null": {
+    "PyYAML safe_load (C)": {
+     "verdict": "spec",
+     "p": {
+      "a": null
+     }
+    },
+    "PyYAML SafeLoader": {
+     "verdict": "spec",
+     "p": {
+      "a": null
+     }
+    },
+    "PyYAML BaseLoader": {
+     "verdict": "literal",
+     "p": {
+      "<<": {
+       "a": "1"
+      },
+      "a": ""
+     }
+    },
+    "ruamel round-trip": {
+     "verdict": "spec",
+     "p": {
+      "a": null
+     }
+    },
+    "ruamel safe": {
+     "verdict": "spec",
+     "p": {
+      "a": null
+     }
+    },
+    "yamlcore (1.2)": {
+     "verdict": "literal",
+     "p": {
+      "<<": {
+       "a": 1
+      },
+      "a": null
+     }
+    },
+    "strictyaml": {
+     "verdict": "refuse",
+     "p": "<refused>"
+    },
+    "omegaconf": {
+     "verdict": "spec",
+     "p": {
+      "a": null
+     }
+    },
+    "js-yaml load": {
+     "verdict": "literal",
+     "p": {
+      "<<": {
+       "a": 1
+      },
+      "a": null
+     }
+    },
+    "yaml parse": {
+     "verdict": "literal",
+     "p": {
+      "<<": {
+       "a": 1
+      },
+      "a": null
+     }
+    },
+    "yaml merge:true": {
+     "verdict": "spec",
+     "p": {
+      "a": null
+     }
+    },
+    "yaml version 1.1": {
+     "verdict": "spec",
+     "p": {
+      "a": null
+     }
+    },
+    "yaml merge, no alias cap": {
+     "verdict": "spec",
+     "p": {
+      "a": null
+     }
+    }
+   },
+   "quoted '<<' is a key": {
+    "PyYAML safe_load (C)": {
+     "verdict": "spec",
+     "p": {
+      "<<": {
+       "a": 1
+      }
+     }
+    },
+    "PyYAML SafeLoader": {
+     "verdict": "spec",
+     "p": {
+      "<<": {
+       "a": 1
+      }
+     }
+    },
+    "PyYAML BaseLoader": {
+     "verdict": "literal",
+     "p": {
+      "<<": {
+       "a": "1"
+      }
+     }
+    },
+    "ruamel round-trip": {
+     "verdict": "spec",
+     "p": {
+      "<<": {
+       "a": 1
+      }
+     }
+    },
+    "ruamel safe": {
+     "verdict": "spec",
+     "p": {
+      "<<": {
+       "a": 1
+      }
+     }
+    },
+    "yamlcore (1.2)": {
+     "verdict": "spec",
+     "p": {
+      "<<": {
+       "a": 1
+      }
+     }
+    },
+    "strictyaml": {
+     "verdict": "refuse",
+     "p": "<refused>"
+    },
+    "omegaconf": {
+     "verdict": "spec",
+     "p": {
+      "<<": {
+       "a": 1
+      }
+     }
+    },
+    "js-yaml load": {
+     "verdict": "spec",
+     "p": {
+      "<<": {
+       "a": 1
+      }
+     }
+    },
+    "yaml parse": {
+     "verdict": "spec",
+     "p": {
+      "<<": {
+       "a": 1
+      }
+     }
+    },
+    "yaml merge:true": {
+     "verdict": "spec",
+     "p": {
+      "<<": {
+       "a": 1
+      }
+     }
+    },
+    "yaml version 1.1": {
+     "verdict": "spec",
+     "p": {
+      "<<": {
+       "a": 1
+      }
+     }
+    },
+    "yaml merge, no alias cap": {
+     "verdict": "spec",
+     "p": {
+      "<<": {
+       "a": 1
+      }
+     }
+    }
+   },
+   "two << keys": {
+    "PyYAML safe_load (C)": {
+     "verdict": "other",
+     "p": {
+      "a": 2,
+      "b": 2
+     }
+    },
+    "PyYAML SafeLoader": {
+     "verdict": "other",
+     "p": {
+      "a": 2,
+      "b": 2
+     }
+    },
+    "PyYAML BaseLoader": {
+     "verdict": "literal",
+     "p": {
+      "<<": {
+       "a": "2",
+       "b": "2"
+      }
+     }
+    },
+    "ruamel round-trip": {
+     "verdict": "spec",
+     "p": "<refused>"
+    },
+    "ruamel safe": {
+     "verdict": "spec",
+     "p": "<refused>"
+    },
+    "yamlcore (1.2)": {
+     "verdict": "spec",
+     "p": "<refused>"
+    },
+    "strictyaml": {
+     "verdict": "spec",
+     "p": "<refused>"
+    },
+    "omegaconf": {
+     "verdict": "other",
+     "p": {
+      "a": 2,
+      "b": 2
+     }
+    },
+    "js-yaml load": {
+     "verdict": "spec",
+     "p": "<refused>"
+    },
+    "yaml parse": {
+     "verdict": "spec",
+     "p": "<refused>"
+    },
+    "yaml merge:true": {
+     "verdict": "other",
+     "p": {
+      "a": 1,
+      "b": 2
+     }
+    },
+    "yaml version 1.1": {
+     "verdict": "other",
+     "p": {
+      "a": 1,
+      "b": 2
+     }
+    },
+    "yaml merge, no alias cap": {
+     "verdict": "other",
+     "p": {
+      "a": 1,
+      "b": 2
+     }
+    }
+   },
+   "<< of a list": {
+    "PyYAML safe_load (C)": {
+     "verdict": "spec",
+     "p": "<refused>"
+    },
+    "PyYAML SafeLoader": {
+     "verdict": "spec",
+     "p": "<refused>"
+    },
+    "PyYAML BaseLoader": {
+     "verdict": "literal",
+     "p": {
+      "<<": [
+       "1",
+       "2"
+      ]
+     }
+    },
+    "ruamel round-trip": {
+     "verdict": "spec",
+     "p": "<refused>"
+    },
+    "ruamel safe": {
+     "verdict": "spec",
+     "p": "<refused>"
+    },
+    "yamlcore (1.2)": {
+     "verdict": "literal",
+     "p": {
+      "<<": [
+       1,
+       2
+      ]
+     }
+    },
+    "strictyaml": {
+     "verdict": "spec",
+     "p": "<refused>"
+    },
+    "omegaconf": {
+     "verdict": "spec",
+     "p": "<refused>"
+    },
+    "js-yaml load": {
+     "verdict": "literal",
+     "p": {
+      "<<": [
+       1,
+       2
+      ]
+     }
+    },
+    "yaml parse": {
+     "verdict": "literal",
+     "p": {
+      "<<": [
+       1,
+       2
+      ]
+     }
+    },
+    "yaml merge:true": {
+     "verdict": "spec",
+     "p": "<refused>"
+    },
+    "yaml version 1.1": {
+     "verdict": "spec",
+     "p": "<refused>"
+    },
+    "yaml merge, no alias cap": {
+     "verdict": "spec",
+     "p": "<refused>"
+    }
+   },
+   "anchor redefined": {
+    "PyYAML safe_load (C)": {
+     "verdict": "refuse",
+     "p": "<refused>"
+    },
+    "PyYAML SafeLoader": {
+     "verdict": "refuse",
+     "p": "<refused>"
+    },
+    "PyYAML BaseLoader": {
+     "verdict": "refuse",
+     "p": "<refused>"
+    },
+    "ruamel round-trip": {
+     "verdict": "spec",
+     "p": 2
+    },
+    "ruamel safe": {
+     "verdict": "spec",
+     "p": 2
+    },
+    "yamlcore (1.2)": {
+     "verdict": "refuse",
+     "p": "<refused>"
+    },
+    "strictyaml": {
+     "verdict": "refuse",
+     "p": "<refused>"
+    },
+    "omegaconf": {
+     "verdict": "refuse",
+     "p": "<refused>"
+    },
+    "js-yaml load": {
+     "verdict": "spec",
+     "p": 2
+    },
+    "yaml parse": {
+     "verdict": "spec",
+     "p": 2
+    },
+    "yaml merge:true": {
+     "verdict": "spec",
+     "p": 2
+    },
+    "yaml version 1.1": {
+     "verdict": "spec",
+     "p": 2
+    },
+    "yaml merge, no alias cap": {
+     "verdict": "spec",
+     "p": 2
+    }
+   }
+  },
+  "alias": {
+   "PyYAML safe_load (C)": true,
+   "PyYAML SafeLoader": true,
+   "PyYAML BaseLoader": true,
+   "ruamel round-trip": true,
+   "ruamel safe": true,
+   "yamlcore (1.2)": true,
+   "strictyaml": null,
+   "omegaconf": false,
+   "js-yaml load": true,
+   "yaml parse": true,
+   "yaml merge:true": true,
+   "yaml version 1.1": true,
+   "yaml merge, no alias cap": true
+  },
+  "fleet": {
+   "PyYAML safe_load (C)": {
+    "refused": "",
+    "exact": 192,
+    "missing": 262,
+    "wrong": 0,
+    "top_missing": 0,
+    "nested_exact": 0,
+    "flat_exact": 192
+   },
+   "PyYAML SafeLoader": {
+    "refused": "",
+    "exact": 192,
+    "missing": 262,
+    "wrong": 0,
+    "top_missing": 0,
+    "nested_exact": 0,
+    "flat_exact": 192
+   },
+   "PyYAML BaseLoader": {
+    "refused": "",
+    "exact": 0,
+    "missing": 2302,
+    "wrong": 222,
+    "top_missing": 109,
+    "nested_exact": 0,
+    "flat_exact": 0
+   },
+   "ruamel round-trip": {
+    "refused": "",
+    "exact": 192,
+    "missing": 262,
+    "wrong": 0,
+    "top_missing": 0,
+    "nested_exact": 0,
+    "flat_exact": 192
+   },
+   "ruamel safe": {
+    "refused": "",
+    "exact": 192,
+    "missing": 262,
+    "wrong": 0,
+    "top_missing": 0,
+    "nested_exact": 0,
+    "flat_exact": 192
+   },
+   "yamlcore (1.2)": {
+    "refused": "",
+    "exact": 0,
+    "missing": 2302,
+    "wrong": 0,
+    "top_missing": 109,
+    "nested_exact": 0,
+    "flat_exact": 0
+   },
+   "strictyaml": {
+    "refused": "AnchorTokenDisallowed",
+    "exact": 0,
+    "missing": 0,
+    "wrong": 0,
+    "top_missing": 0,
+    "nested_exact": 0,
+    "flat_exact": 0
+   },
+   "omegaconf": {
+    "refused": "",
+    "exact": 192,
+    "missing": 262,
+    "wrong": 0,
+    "top_missing": 0,
+    "nested_exact": 0,
+    "flat_exact": 192
+   },
+   "js-yaml load": {
+    "refused": "",
+    "exact": 0,
+    "missing": 2302,
+    "wrong": 0,
+    "top_missing": 109,
+    "nested_exact": 0,
+    "flat_exact": 0
+   },
+   "yaml parse": {
+    "refused": "ReferenceError",
+    "exact": 0,
+    "missing": 0,
+    "wrong": 0,
+    "top_missing": 0,
+    "nested_exact": 0,
+    "flat_exact": 0
+   },
+   "yaml merge:true": {
+    "refused": "ReferenceError",
+    "exact": 0,
+    "missing": 0,
+    "wrong": 0,
+    "top_missing": 0,
+    "nested_exact": 0,
+    "flat_exact": 0
+   },
+   "yaml version 1.1": {
+    "refused": "ReferenceError",
+    "exact": 0,
+    "missing": 0,
+    "wrong": 0,
+    "top_missing": 0,
+    "nested_exact": 0,
+    "flat_exact": 0
+   },
+   "yaml merge, no alias cap": {
+    "refused": "",
+    "exact": 192,
+    "missing": 262,
+    "wrong": 0,
+    "top_missing": 0,
+    "nested_exact": 0,
+    "flat_exact": 192
+   },
+   "_meta": {
+    "services": 300,
+    "nested": 108,
+    "settings": 2700
+   }
+  },
+  "fixed": {
+   "PyYAML safe_load (C)": {
+    "refused": "",
+    "exact": 300,
+    "missing": 0,
+    "wrong": 0,
+    "top_missing": 0,
+    "nested_exact": 108,
+    "flat_exact": 192
+   },
+   "PyYAML SafeLoader": {
+    "refused": "",
+    "exact": 300,
+    "missing": 0,
+    "wrong": 0,
+    "top_missing": 0,
+    "nested_exact": 108,
+    "flat_exact": 192
+   },
+   "PyYAML BaseLoader": {
+    "refused": "",
+    "exact": 0,
+    "missing": 2302,
+    "wrong": 222,
+    "top_missing": 109,
+    "nested_exact": 0,
+    "flat_exact": 0
+   },
+   "ruamel round-trip": {
+    "refused": "",
+    "exact": 300,
+    "missing": 0,
+    "wrong": 0,
+    "top_missing": 0,
+    "nested_exact": 108,
+    "flat_exact": 192
+   },
+   "ruamel safe": {
+    "refused": "",
+    "exact": 300,
+    "missing": 0,
+    "wrong": 0,
+    "top_missing": 0,
+    "nested_exact": 108,
+    "flat_exact": 192
+   },
+   "yamlcore (1.2)": {
+    "refused": "",
+    "exact": 0,
+    "missing": 2302,
+    "wrong": 0,
+    "top_missing": 109,
+    "nested_exact": 0,
+    "flat_exact": 0
+   },
+   "strictyaml": {
+    "refused": "AnchorTokenDisallowed",
+    "exact": 0,
+    "missing": 0,
+    "wrong": 0,
+    "top_missing": 0,
+    "nested_exact": 0,
+    "flat_exact": 0
+   },
+   "omegaconf": {
+    "refused": "",
+    "exact": 300,
+    "missing": 0,
+    "wrong": 0,
+    "top_missing": 0,
+    "nested_exact": 108,
+    "flat_exact": 192
+   },
+   "js-yaml load": {
+    "refused": "",
+    "exact": 0,
+    "missing": 2302,
+    "wrong": 0,
+    "top_missing": 109,
+    "nested_exact": 0,
+    "flat_exact": 0
+   },
+   "yaml parse": {
+    "refused": "ReferenceError",
+    "exact": 0,
+    "missing": 0,
+    "wrong": 0,
+    "top_missing": 0,
+    "nested_exact": 0,
+    "flat_exact": 0
+   },
+   "yaml merge:true": {
+    "refused": "ReferenceError",
+    "exact": 0,
+    "missing": 0,
+    "wrong": 0,
+    "top_missing": 0,
+    "nested_exact": 0,
+    "flat_exact": 0
+   },
+   "yaml version 1.1": {
+    "refused": "ReferenceError",
+    "exact": 0,
+    "missing": 0,
+    "wrong": 0,
+    "top_missing": 0,
+    "nested_exact": 0,
+    "flat_exact": 0
+   },
+   "yaml merge, no alias cap": {
+    "refused": "",
+    "exact": 300,
+    "missing": 0,
+    "wrong": 0,
+    "top_missing": 0,
+    "nested_exact": 108,
+    "flat_exact": 192
+   },
+   "_meta": {
+    "services": 300,
+    "nested": 108,
+    "settings": 2700
+   }
+  },
+  "cap": 99,
+  "node": true
+ },
+ "seeds": {
+  "exact": [
+   176,
+   174,
+   184,
+   186,
+   189,
+   181,
+   180,
+   185,
+   178,
+   180,
+   168,
+   158,
+   195,
+   178,
+   185,
+   178,
+   167,
+   177,
+   164,
+   185,
+   195,
+   176,
+   173,
+   174,
+   192,
+   192,
+   191,
+   174,
+   172,
+   199
+  ],
+  "nested": [
+   124,
+   126,
+   116,
+   114,
+   111,
+   119,
+   120,
+   115,
+   122,
+   120,
+   132,
+   142,
+   105,
+   122,
+   115,
+   122,
+   133,
+   123,
+   136,
+   115,
+   105,
+   124,
+   127,
+   126,
+   108,
+   108,
+   109,
+   126,
+   128,
+   101
+  ],
+  "core_exact": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ }
+}

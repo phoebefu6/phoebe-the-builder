@@ -1,0 +1,11 @@
+# Pins read off the interpreter that actually ran this build, not copied from a neighbour.
+# The two JavaScript readers are pinned in package.json (npm ci); without Node they are skipped.
+numpy==1.26.4
+PyYAML==6.0.3
+ruamel.yaml==0.17.21
+yamlcore==0.1.1
+strictyaml==1.7.3
+omegaconf==2.4.0
+matplotlib==3.11.0
+streamlit==1.58.0
+pytest==7.4.0

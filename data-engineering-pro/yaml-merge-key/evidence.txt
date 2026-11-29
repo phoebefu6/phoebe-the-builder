@@ -1,0 +1,56 @@
+yaml-merge-key evidence: 13 YAML readers x 9 merge-key fixtures, plus a 300-service config fleet seeded Generator(217). Every value fictional.
+
+1. What each reader makes of `p` (S = what the YAML 1.1 merge spec says, L = kept << as a plain key and merged nothing, R = refused, O = something else)
+   fixture                 1  2  3  4  5  6  7  8  9 10 11 12 13
+   override after <<       S  S  L  S  S  L  R  S  L  L  S  S  S
+   override before <<      S  S  L  S  S  L  R  S  L  L  S  S  S
+   << list, first wins     S  S  L  S  S  L  R  S  L  L  S  S  S
+   nested override         S  S  L  S  S  L  R  S  L  L  S  S  S
+   explicit null           S  S  L  S  S  L  R  S  L  L  S  S  S
+   quoted '<<' is a key    S  S  L  S  S  S  R  S  S  S  S  S  S
+   two << keys             O  O  L  S  S  S  S  O  S  S  O  O  O
+   << of a list            S  S  L  S  S  L  S  S  L  L  S  S  S
+   anchor redefined        R  R  R  S  S  R  R  R  S  S  S  S  S
+    1 = PyYAML safe_load (C)       7 of 9 as spec
+    2 = PyYAML SafeLoader          7 of 9 as spec
+    3 = PyYAML BaseLoader          0 of 9 as spec
+    4 = ruamel round-trip          9 of 9 as spec
+    5 = ruamel safe                9 of 9 as spec
+    6 = yamlcore (1.2)             2 of 9 as spec
+    7 = strictyaml                 2 of 9 as spec
+    8 = omegaconf                  7 of 9 as spec
+    9 = js-yaml load               3 of 9 as spec
+   10 = yaml parse                 3 of 9 as spec
+   11 = yaml merge:true            8 of 9 as spec
+   12 = yaml version 1.1           8 of 9 as spec
+   13 = yaml merge, no alias cap   8 of 9 as spec
+
+2. Three camps on a plain `<<: *defaults`: merge 8, keep << as a key 4, refuse 1
+   merge:   PyYAML safe_load (C), PyYAML SafeLoader, ruamel round-trip, ruamel safe, omegaconf, yaml merge:true, yaml version 1.1, yaml merge, no alias cap
+   literal: PyYAML BaseLoader, yamlcore (1.2), js-yaml load, yaml parse
+   refuse:  strictyaml
+   nested override under every merging reader: p = {"db": {"host": "prod"}} (port dropped: merge is shallow)
+   two << keys in one mapping: PyYAML safe_load (C) {"a": 2, "b": 2}; PyYAML SafeLoader {"a": 2, "b": 2}; PyYAML BaseLoader {"<<": {"a": "2", "b": "2"}}; ruamel round-trip refused; ruamel safe refused; yamlcore (1.2) refused; strictyaml refused; omegaconf {"a": 2, "b": 2}; js-yaml load refused; yaml parse refused; yaml merge:true {"a": 1, "b": 2}; yaml version 1.1 {"a": 1, "b": 2}; yaml merge, no alias cap {"a": 1, "b": 2}
+   one anchor behind two aliases is ONE object (mutate p.db, q.db changes) in 11 of 12 readers that load it; copies in: omegaconf
+
+3. The fleet: 300 services merge one `defaults` anchor; 108 override one key inside db or cache; 2,700 settings the authors meant
+   reader                        exact  missing  wrong  no timeout   nested exact
+   PyYAML safe_load (C)            192      262      0           0   0 of 108
+   PyYAML SafeLoader               192      262      0           0   0 of 108
+   PyYAML BaseLoader                 0     2302    222         109   0 of 108
+   ruamel round-trip               192      262      0           0   0 of 108
+   ruamel safe                     192      262      0           0   0 of 108
+   yamlcore (1.2)                    0     2302      0         109   0 of 108
+   strictyaml                      refused (AnchorTokenDisallowed)
+   omegaconf                       192      262      0           0   0 of 108
+   js-yaml load                      0     2302      0         109   0 of 108
+   yaml parse                             refused (ReferenceError)
+   yaml merge:true                        refused (ReferenceError)
+   yaml version 1.1                       refused (ReferenceError)
+   yaml merge, no alias cap        192      262      0           0   0 of 108
+   yaml (eemeli) refuses once one anchor is aliased 100 times: it accepts the first 99 services and refuses the file at 100; maxAliasCount: -1 lifts it
+   fix inside YAML (anchor db and cache, merge them at the nested level too): 6 of 13 readers exact on all 300: PyYAML safe_load (C), PyYAML SafeLoader, ruamel round-trip, ruamel safe, omegaconf, yaml merge, no alias cap
+
+4. Over 30 seeds (300 services each)
+   merging reader exact 158-199; every miss is a nested override (yes: exact + nested = 300 in all 30)
+   1.2 reader (yamlcore) exact 0-0
