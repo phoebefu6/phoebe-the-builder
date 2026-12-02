@@ -1,0 +1,54 @@
+path-joiner evidence: 10 path joiners x 12 names, 6 containment guards on 2,000 upload names (Generator(218)) against a real directory tree with a symlink, 4 URL joiners x 6 refs. Every value fictional.
+
+1. Where join('/srv/uploads', name) lands once the OS collapses .. (I = inside, B = the folder itself, E = escapes, R = refused)
+   name                        1  2  3  4  5  6  7  8  9 10
+   plain name                  I  I  I  I  I  I  I  I  I  I
+   nested name                 I  I  I  I  I  I  I  I  I  I
+   absolute second arg         E  E  I  E  E  E  R  I  E  I
+   dot-dot traversal           E  E  E  E  E  E  R  E  E  E
+   dot-dot after a folder      E  E  E  E  E  E  R  E  E  E
+   sibling with same prefix    E  E  E  E  E  E  R  E  E  E
+   backslash traversal         I  I  I  I  E  E  I  I  I  E
+   Windows drive path          I  I  I  I  E  E  I  I  I  I
+   percent-encoded dots        I  I  I  I  I  I  I  I  I  I
+   empty name                  B  B  B  B  B  B  B  B  B  B
+   tilde                       I  I  I  I  I  I  I  I  I  I
+   dots inside a name          I  I  I  I  I  I  I  I  I  I
+    1 = os.path.join (posix)       escapes on 4 of 12
+    2 = pathlib PurePosixPath /    escapes on 4 of 12
+    3 = f-string base/name         escapes on 3 of 12
+    4 = normpath(join)             escapes on 4 of 12
+    5 = ntpath.join (Windows)      escapes on 6 of 12
+    6 = pathlib PureWindowsPath /  escapes on 6 of 12
+    7 = werkzeug safe_join         escapes on 0 of 12
+    8 = node path.join             escapes on 3 of 12
+    9 = node path.resolve          escapes on 4 of 12
+   10 = node path.win32.join       escapes on 4 of 12
+   absolute second arg: os.path.join (posix) -> /etc/passwd; f-string base/name -> /srv/uploads//etc/passwd; node path.join -> /srv/uploads/etc/passwd; node path.resolve -> /etc/passwd
+
+2. Guards on 2,000 names: 1,593 legit, 407 hostile (ground truth = realpath inside realpath(base), symlinks followed)
+   guard                          escaped  legit refused  hostile accepted by kind: absolute (95), traversal (119), traversal after folder (69), sibling prefix (55), symlink (69)
+   startswith(base) on join           312              0     0  119   69   55   69
+   startswith(base) on normpath       124              0     0    0    0   55   69
+   reject '..' and leading /           69            123     0    0    0    0   69
+   commonpath on normpath              69              0     0    0    0    0   69
+   resolve().is_relative_to             0              0     0    0    0    0    0
+   werkzeug safe_join                  69              0     0    0    0    0   69
+   rewriter os.path.basename: 407 of 407 hostile names land inside, 410 of 1,593 legit names changed
+   rewriter werkzeug secure_filename: 407 of 407 hostile names land inside, 668 of 1,593 legit names changed
+
+3. Over 30 seeded streams of 2,000 names: hostile names let out (min-max) and legit names refused
+   startswith(base) on join       escaped 297-372  refused   0-0
+   startswith(base) on normpath   escaped 111-171  refused   0-0
+   reject '..' and leading /      escaped  59-101  refused  89-142
+   commonpath on normpath         escaped  59-101  refused   0-0
+   resolve().is_relative_to       escaped   0-0    refused   0-0
+   werkzeug safe_join             escaped  59-101  refused   0-0
+
+4. URL joiners on base https://cdn.example.com/assets (after the server collapses dot segments)
+   base without slash   urllib urljoin: moved off /assets/; posixpath.join: under /assets/; f-string rstrip('/'): under /assets/; node new URL: moved off /assets/
+   base with slash      urllib urljoin: under /assets/; posixpath.join: under /assets/; f-string rstrip('/'): under /assets/; node new URL: under /assets/
+   leading slash        urllib urljoin: moved off /assets/; posixpath.join: host lost; f-string rstrip('/'): under /assets/; node new URL: moved off /assets/
+   protocol-relative    urllib urljoin: other host; posixpath.join: other host; f-string rstrip('/'): under /assets/; node new URL: other host
+   dot-dot past root    urllib urljoin: moved off /assets/; posixpath.join: moved off /assets/; f-string rstrip('/'): moved off /assets/; node new URL: moved off /assets/
+   absolute URL         urllib urljoin: other host; posixpath.join: under /assets/; f-string rstrip('/'): under /assets/; node new URL: other host
