@@ -216,6 +216,7 @@ TASK_OF = {
     "duplicate-json-keys": "trust",
     "csv-quote-writer": "trust",
     "yaml-merge-key": "trust",
+    "path-joiner": "trust",
     "prompt-linter": "evaluate", "prompt-registry": "evaluate",
     "fewshot-selector": "evaluate", "llm-router": "evaluate",
     "llm-cost-tracker": "evaluate", "token-cost-estimator": "evaluate",

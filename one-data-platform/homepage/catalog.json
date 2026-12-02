@@ -3036,5 +3036,19 @@
     "product_slug": "data-engineering-pro",
     "repo_url": "https://github.com/phoebefu6/phoebe-the-builder/tree/main/data-engineering-pro/yaml-merge-key",
     "colab_url": "https://colab.research.google.com/github/phoebefu6/phoebe-the-builder/blob/main/data-engineering-pro/yaml-merge-key/demo.ipynb"
+  },
+  {
+    "day": 218,
+    "slug": "path-joiner",
+    "name": "The Path Escaped the Directory - os.path.join Drops the Base on an Absolute Name While Node path.join Keeps It, startswith(base) on the Join Lets 312 of 407 Hostile Names Out, normpath Still Passes the Sibling uploads-old, commonpath and werkzeug safe_join Miss All 69 Symlink Names, and a '..' Blacklist Refuses 123 Legit Files",
+    "task": "trust",
+    "task_title": "Prove it is right",
+    "problem": "The upload service saved files at join(base, name) and checked the result started with the upload folder; a file called ../uploads-old/secret.txt passed the check, and so did every name routed through a symlink.",
+    "status": "done",
+    "date": "2026-12-02",
+    "product_line": "Data Engineering Pro",
+    "product_slug": "data-engineering-pro",
+    "repo_url": "https://github.com/phoebefu6/phoebe-the-builder/tree/main/data-engineering-pro/path-joiner",
+    "colab_url": "https://colab.research.google.com/github/phoebefu6/phoebe-the-builder/blob/main/data-engineering-pro/path-joiner/demo.ipynb"
   }
 ]
