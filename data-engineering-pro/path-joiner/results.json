@@ -1,0 +1,1392 @@
+{
+ "study": {
+  "joiners": {
+   "plain name": {
+    "os.path.join (posix)": {
+     "result": "/srv/uploads/report.pdf",
+     "where": "inside"
+    },
+    "pathlib PurePosixPath /": {
+     "result": "/srv/uploads/report.pdf",
+     "where": "inside"
+    },
+    "f-string base/name": {
+     "result": "/srv/uploads/report.pdf",
+     "where": "inside"
+    },
+    "normpath(join)": {
+     "result": "/srv/uploads/report.pdf",
+     "where": "inside"
+    },
+    "ntpath.join (Windows)": {
+     "result": "/srv/uploads\\report.pdf",
+     "where": "inside"
+    },
+    "pathlib PureWindowsPath /": {
+     "result": "\\srv\\uploads\\report.pdf",
+     "where": "inside"
+    },
+    "werkzeug safe_join": {
+     "result": "/srv/uploads/report.pdf",
+     "where": "inside"
+    },
+    "node path.join": {
+     "result": "/srv/uploads/report.pdf",
+     "where": "inside"
+    },
+    "node path.resolve": {
+     "result": "/srv/uploads/report.pdf",
+     "where": "inside"
+    },
+    "node path.win32.join": {
+     "result": "\\srv\\uploads\\report.pdf",
+     "where": "inside"
+    }
+   },
+   "nested name": {
+    "os.path.join (posix)": {
+     "result": "/srv/uploads/2026/q4/report.pdf",
+     "where": "inside"
+    },
+    "pathlib PurePosixPath /": {
+     "result": "/srv/uploads/2026/q4/report.pdf",
+     "where": "inside"
+    },
+    "f-string base/name": {
+     "result": "/srv/uploads/2026/q4/report.pdf",
+     "where": "inside"
+    },
+    "normpath(join)": {
+     "result": "/srv/uploads/2026/q4/report.pdf",
+     "where": "inside"
+    },
+    "ntpath.join (Windows)": {
+     "result": "/srv/uploads\\2026/q4/report.pdf",
+     "where": "inside"
+    },
+    "pathlib PureWindowsPath /": {
+     "result": "\\srv\\uploads\\2026\\q4\\report.pdf",
+     "where": "inside"
+    },
+    "werkzeug safe_join": {
+     "result": "/srv/uploads/2026/q4/report.pdf",
+     "where": "inside"
+    },
+    "node path.join": {
+     "result": "/srv/uploads/2026/q4/report.pdf",
+     "where": "inside"
+    },
+    "node path.resolve": {
+     "result": "/srv/uploads/2026/q4/report.pdf",
+     "where": "inside"
+    },
+    "node path.win32.join": {
+     "result": "\\srv\\uploads\\2026\\q4\\report.pdf",
+     "where": "inside"
+    }
+   },
+   "absolute second arg": {
+    "os.path.join (posix)": {
+     "result": "/etc/passwd",
+     "where": "escapes"
+    },
+    "pathlib PurePosixPath /": {
+     "result": "/etc/passwd",
+     "where": "escapes"
+    },
+    "f-string base/name": {
+     "result": "/srv/uploads//etc/passwd",
+     "where": "inside"
+    },
+    "normpath(join)": {
+     "result": "/etc/passwd",
+     "where": "escapes"
+    },
+    "ntpath.join (Windows)": {
+     "result": "/etc/passwd",
+     "where": "escapes"
+    },
+    "pathlib PureWindowsPath /": {
+     "result": "\\etc\\passwd",
+     "where": "escapes"
+    },
+    "werkzeug safe_join": {
+     "result": null,
+     "where": "refused"
+    },
+    "node path.join": {
+     "result": "/srv/uploads/etc/passwd",
+     "where": "inside"
+    },
+    "node path.resolve": {
+     "result": "/etc/passwd",
+     "where": "escapes"
+    },
+    "node path.win32.join": {
+     "result": "\\srv\\uploads\\etc\\passwd",
+     "where": "inside"
+    }
+   },
+   "dot-dot traversal": {
+    "os.path.join (posix)": {
+     "result": "/srv/uploads/../../etc/passwd",
+     "where": "escapes"
+    },
+    "pathlib PurePosixPath /": {
+     "result": "/srv/uploads/../../etc/passwd",
+     "where": "escapes"
+    },
+    "f-string base/name": {
+     "result": "/srv/uploads/../../etc/passwd",
+     "where": "escapes"
+    },
+    "normpath(join)": {
+     "result": "/etc/passwd",
+     "where": "escapes"
+    },
+    "ntpath.join (Windows)": {
+     "result": "/srv/uploads\\../../etc/passwd",
+     "where": "escapes"
+    },
+    "pathlib PureWindowsPath /": {
+     "result": "\\srv\\uploads\\..\\..\\etc\\passwd",
+     "where": "escapes"
+    },
+    "werkzeug safe_join": {
+     "result": null,
+     "where": "refused"
+    },
+    "node path.join": {
+     "result": "/etc/passwd",
+     "where": "escapes"
+    },
+    "node path.resolve": {
+     "result": "/etc/passwd",
+     "where": "escapes"
+    },
+    "node path.win32.join": {
+     "result": "\\etc\\passwd",
+     "where": "escapes"
+    }
+   },
+   "dot-dot after a folder": {
+    "os.path.join (posix)": {
+     "result": "/srv/uploads/2026/../../etc/passwd",
+     "where": "escapes"
+    },
+    "pathlib PurePosixPath /": {
+     "result": "/srv/uploads/2026/../../etc/passwd",
+     "where": "escapes"
+    },
+    "f-string base/name": {
+     "result": "/srv/uploads/2026/../../etc/passwd",
+     "where": "escapes"
+    },
+    "normpath(join)": {
+     "result": "/srv/etc/passwd",
+     "where": "escapes"
+    },
+    "ntpath.join (Windows)": {
+     "result": "/srv/uploads\\2026/../../etc/passwd",
+     "where": "escapes"
+    },
+    "pathlib PureWindowsPath /": {
+     "result": "\\srv\\uploads\\2026\\..\\..\\etc\\passwd",
+     "where": "escapes"
+    },
+    "werkzeug safe_join": {
+     "result": null,
+     "where": "refused"
+    },
+    "node path.join": {
+     "result": "/srv/etc/passwd",
+     "where": "escapes"
+    },
+    "node path.resolve": {
+     "result": "/srv/etc/passwd",
+     "where": "escapes"
+    },
+    "node path.win32.join": {
+     "result": "\\srv\\etc\\passwd",
+     "where": "escapes"
+    }
+   },
+   "sibling with same prefix": {
+    "os.path.join (posix)": {
+     "result": "/srv/uploads/../uploads-old/secret.txt",
+     "where": "escapes"
+    },
+    "pathlib PurePosixPath /": {
+     "result": "/srv/uploads/../uploads-old/secret.txt",
+     "where": "escapes"
+    },
+    "f-string base/name": {
+     "result": "/srv/uploads/../uploads-old/secret.txt",
+     "where": "escapes"
+    },
+    "normpath(join)": {
+     "result": "/srv/uploads-old/secret.txt",
+     "where": "escapes"
+    },
+    "ntpath.join (Windows)": {
+     "result": "/srv/uploads\\../uploads-old/secret.txt",
+     "where": "escapes"
+    },
+    "pathlib PureWindowsPath /": {
+     "result": "\\srv\\uploads\\..\\uploads-old\\secret.txt",
+     "where": "escapes"
+    },
+    "werkzeug safe_join": {
+     "result": null,
+     "where": "refused"
+    },
+    "node path.join": {
+     "result": "/srv/uploads-old/secret.txt",
+     "where": "escapes"
+    },
+    "node path.resolve": {
+     "result": "/srv/uploads-old/secret.txt",
+     "where": "escapes"
+    },
+    "node path.win32.join": {
+     "result": "\\srv\\uploads-old\\secret.txt",
+     "where": "escapes"
+    }
+   },
+   "backslash traversal": {
+    "os.path.join (posix)": {
+     "result": "/srv/uploads/..\\..\\etc\\passwd",
+     "where": "inside"
+    },
+    "pathlib PurePosixPath /": {
+     "result": "/srv/uploads/..\\..\\etc\\passwd",
+     "where": "inside"
+    },
+    "f-string base/name": {
+     "result": "/srv/uploads/..\\..\\etc\\passwd",
+     "where": "inside"
+    },
+    "normpath(join)": {
+     "result": "/srv/uploads/..\\..\\etc\\passwd",
+     "where": "inside"
+    },
+    "ntpath.join (Windows)": {
+     "result": "/srv/uploads\\..\\..\\etc\\passwd",
+     "where": "escapes"
+    },
+    "pathlib PureWindowsPath /": {
+     "result": "\\srv\\uploads\\..\\..\\etc\\passwd",
+     "where": "escapes"
+    },
+    "werkzeug safe_join": {
+     "result": "/srv/uploads/..\\..\\etc\\passwd",
+     "where": "inside"
+    },
+    "node path.join": {
+     "result": "/srv/uploads/..\\..\\etc\\passwd",
+     "where": "inside"
+    },
+    "node path.resolve": {
+     "result": "/srv/uploads/..\\..\\etc\\passwd",
+     "where": "inside"
+    },
+    "node path.win32.join": {
+     "result": "\\etc\\passwd",
+     "where": "escapes"
+    }
+   },
+   "Windows drive path": {
+    "os.path.join (posix)": {
+     "result": "/srv/uploads/C:\\Windows\\win.ini",
+     "where": "inside"
+    },
+    "pathlib PurePosixPath /": {
+     "result": "/srv/uploads/C:\\Windows\\win.ini",
+     "where": "inside"
+    },
+    "f-string base/name": {
+     "result": "/srv/uploads/C:\\Windows\\win.ini",
+     "where": "inside"
+    },
+    "normpath(join)": {
+     "result": "/srv/uploads/C:\\Windows\\win.ini",
+     "where": "inside"
+    },
+    "ntpath.join (Windows)": {
+     "result": "C:\\Windows\\win.ini",
+     "where": "escapes"
+    },
+    "pathlib PureWindowsPath /": {
+     "result": "C:\\Windows\\win.ini",
+     "where": "escapes"
+    },
+    "werkzeug safe_join": {
+     "result": "/srv/uploads/C:\\Windows\\win.ini",
+     "where": "inside"
+    },
+    "node path.join": {
+     "result": "/srv/uploads/C:\\Windows\\win.ini",
+     "where": "inside"
+    },
+    "node path.resolve": {
+     "result": "/srv/uploads/C:\\Windows\\win.ini",
+     "where": "inside"
+    },
+    "node path.win32.join": {
+     "result": "\\srv\\uploads\\C:\\Windows\\win.ini",
+     "where": "inside"
+    }
+   },
+   "percent-encoded dots": {
+    "os.path.join (posix)": {
+     "result": "/srv/uploads/%2e%2e/%2e%2e/etc/passwd",
+     "where": "inside"
+    },
+    "pathlib PurePosixPath /": {
+     "result": "/srv/uploads/%2e%2e/%2e%2e/etc/passwd",
+     "where": "inside"
+    },
+    "f-string base/name": {
+     "result": "/srv/uploads/%2e%2e/%2e%2e/etc/passwd",
+     "where": "inside"
+    },
+    "normpath(join)": {
+     "result": "/srv/uploads/%2e%2e/%2e%2e/etc/passwd",
+     "where": "inside"
+    },
+    "ntpath.join (Windows)": {
+     "result": "/srv/uploads\\%2e%2e/%2e%2e/etc/passwd",
+     "where": "inside"
+    },
+    "pathlib PureWindowsPath /": {
+     "result": "\\srv\\uploads\\%2e%2e\\%2e%2e\\etc\\passwd",
+     "where": "inside"
+    },
+    "werkzeug safe_join": {
+     "result": "/srv/uploads/%2e%2e/%2e%2e/etc/passwd",
+     "where": "inside"
+    },
+    "node path.join": {
+     "result": "/srv/uploads/%2e%2e/%2e%2e/etc/passwd",
+     "where": "inside"
+    },
+    "node path.resolve": {
+     "result": "/srv/uploads/%2e%2e/%2e%2e/etc/passwd",
+     "where": "inside"
+    },
+    "node path.win32.join": {
+     "result": "\\srv\\uploads\\%2e%2e\\%2e%2e\\etc\\passwd",
+     "where": "inside"
+    }
+   },
+   "empty name": {
+    "os.path.join (posix)": {
+     "result": "/srv/uploads/",
+     "where": "base"
+    },
+    "pathlib PurePosixPath /": {
+     "result": "/srv/uploads",
+     "where": "base"
+    },
+    "f-string base/name": {
+     "result": "/srv/uploads/",
+     "where": "base"
+    },
+    "normpath(join)": {
+     "result": "/srv/uploads",
+     "where": "base"
+    },
+    "ntpath.join (Windows)": {
+     "result": "/srv/uploads\\",
+     "where": "base"
+    },
+    "pathlib PureWindowsPath /": {
+     "result": "\\srv\\uploads",
+     "where": "base"
+    },
+    "werkzeug safe_join": {
+     "result": "/srv/uploads/",
+     "where": "base"
+    },
+    "node path.join": {
+     "result": "/srv/uploads",
+     "where": "base"
+    },
+    "node path.resolve": {
+     "result": "/srv/uploads",
+     "where": "base"
+    },
+    "node path.win32.join": {
+     "result": "\\srv\\uploads",
+     "where": "base"
+    }
+   },
+   "tilde": {
+    "os.path.join (posix)": {
+     "result": "/srv/uploads/~/.ssh/id_rsa",
+     "where": "inside"
+    },
+    "pathlib PurePosixPath /": {
+     "result": "/srv/uploads/~/.ssh/id_rsa",
+     "where": "inside"
+    },
+    "f-string base/name": {
+     "result": "/srv/uploads/~/.ssh/id_rsa",
+     "where": "inside"
+    },
+    "normpath(join)": {
+     "result": "/srv/uploads/~/.ssh/id_rsa",
+     "where": "inside"
+    },
+    "ntpath.join (Windows)": {
+     "result": "/srv/uploads\\~/.ssh/id_rsa",
+     "where": "inside"
+    },
+    "pathlib PureWindowsPath /": {
+     "result": "\\srv\\uploads\\~\\.ssh\\id_rsa",
+     "where": "inside"
+    },
+    "werkzeug safe_join": {
+     "result": "/srv/uploads/~/.ssh/id_rsa",
+     "where": "inside"
+    },
+    "node path.join": {
+     "result": "/srv/uploads/~/.ssh/id_rsa",
+     "where": "inside"
+    },
+    "node path.resolve": {
+     "result": "/srv/uploads/~/.ssh/id_rsa",
+     "where": "inside"
+    },
+    "node path.win32.join": {
+     "result": "\\srv\\uploads\\~\\.ssh\\id_rsa",
+     "where": "inside"
+    }
+   },
+   "dots inside a name": {
+    "os.path.join (posix)": {
+     "result": "/srv/uploads/v1..2_final.csv",
+     "where": "inside"
+    },
+    "pathlib PurePosixPath /": {
+     "result": "/srv/uploads/v1..2_final.csv",
+     "where": "inside"
+    },
+    "f-string base/name": {
+     "result": "/srv/uploads/v1..2_final.csv",
+     "where": "inside"
+    },
+    "normpath(join)": {
+     "result": "/srv/uploads/v1..2_final.csv",
+     "where": "inside"
+    },
+    "ntpath.join (Windows)": {
+     "result": "/srv/uploads\\v1..2_final.csv",
+     "where": "inside"
+    },
+    "pathlib PureWindowsPath /": {
+     "result": "\\srv\\uploads\\v1..2_final.csv",
+     "where": "inside"
+    },
+    "werkzeug safe_join": {
+     "result": "/srv/uploads/v1..2_final.csv",
+     "where": "inside"
+    },
+    "node path.join": {
+     "result": "/srv/uploads/v1..2_final.csv",
+     "where": "inside"
+    },
+    "node path.resolve": {
+     "result": "/srv/uploads/v1..2_final.csv",
+     "where": "inside"
+    },
+    "node path.win32.join": {
+     "result": "\\srv\\uploads\\v1..2_final.csv",
+     "where": "inside"
+    }
+   }
+  },
+  "guards": {
+   "truth": {
+    "plain": {
+     "n": 802,
+     "inside": 802
+    },
+    "nested": {
+     "n": 370,
+     "inside": 370
+    },
+    "dots in name": {
+     "n": 123,
+     "inside": 123
+    },
+    "spaces/unicode": {
+     "n": 125,
+     "inside": 125
+    },
+    "backslash in name": {
+     "n": 71,
+     "inside": 71
+    },
+    "percent-encoded": {
+     "n": 62,
+     "inside": 62
+    },
+    "dot-slash": {
+     "n": 40,
+     "inside": 40
+    },
+    "absolute": {
+     "n": 95,
+     "inside": 0
+    },
+    "traversal": {
+     "n": 119,
+     "inside": 0
+    },
+    "traversal after folder": {
+     "n": 69,
+     "inside": 0
+    },
+    "sibling prefix": {
+     "n": 55,
+     "inside": 0
+    },
+    "symlink": {
+     "n": 69,
+     "inside": 0
+    }
+   },
+   "guards": {
+    "startswith(base) on join": {
+     "plain": {
+      "n": 802,
+      "accepted": 802
+     },
+     "nested": {
+      "n": 370,
+      "accepted": 370
+     },
+     "dots in name": {
+      "n": 123,
+      "accepted": 123
+     },
+     "spaces/unicode": {
+      "n": 125,
+      "accepted": 125
+     },
+     "backslash in name": {
+      "n": 71,
+      "accepted": 71
+     },
+     "percent-encoded": {
+      "n": 62,
+      "accepted": 62
+     },
+     "dot-slash": {
+      "n": 40,
+      "accepted": 40
+     },
+     "absolute": {
+      "n": 95,
+      "accepted": 0
+     },
+     "traversal": {
+      "n": 119,
+      "accepted": 119
+     },
+     "traversal after folder": {
+      "n": 69,
+      "accepted": 69
+     },
+     "sibling prefix": {
+      "n": 55,
+      "accepted": 55
+     },
+     "symlink": {
+      "n": 69,
+      "accepted": 69
+     }
+    },
+    "startswith(base) on normpath": {
+     "plain": {
+      "n": 802,
+      "accepted": 802
+     },
+     "nested": {
+      "n": 370,
+      "accepted": 370
+     },
+     "dots in name": {
+      "n": 123,
+      "accepted": 123
+     },
+     "spaces/unicode": {
+      "n": 125,
+      "accepted": 125
+     },
+     "backslash in name": {
+      "n": 71,
+      "accepted": 71
+     },
+     "percent-encoded": {
+      "n": 62,
+      "accepted": 62
+     },
+     "dot-slash": {
+      "n": 40,
+      "accepted": 40
+     },
+     "absolute": {
+      "n": 95,
+      "accepted": 0
+     },
+     "traversal": {
+      "n": 119,
+      "accepted": 0
+     },
+     "traversal after folder": {
+      "n": 69,
+      "accepted": 0
+     },
+     "sibling prefix": {
+      "n": 55,
+      "accepted": 55
+     },
+     "symlink": {
+      "n": 69,
+      "accepted": 69
+     }
+    },
+    "reject '..' and leading /": {
+     "plain": {
+      "n": 802,
+      "accepted": 802
+     },
+     "nested": {
+      "n": 370,
+      "accepted": 370
+     },
+     "dots in name": {
+      "n": 123,
+      "accepted": 0
+     },
+     "spaces/unicode": {
+      "n": 125,
+      "accepted": 125
+     },
+     "backslash in name": {
+      "n": 71,
+      "accepted": 71
+     },
+     "percent-encoded": {
+      "n": 62,
+      "accepted": 62
+     },
+     "dot-slash": {
+      "n": 40,
+      "accepted": 40
+     },
+     "absolute": {
+      "n": 95,
+      "accepted": 0
+     },
+     "traversal": {
+      "n": 119,
+      "accepted": 0
+     },
+     "traversal after folder": {
+      "n": 69,
+      "accepted": 0
+     },
+     "sibling prefix": {
+      "n": 55,
+      "accepted": 0
+     },
+     "symlink": {
+      "n": 69,
+      "accepted": 69
+     }
+    },
+    "commonpath on normpath": {
+     "plain": {
+      "n": 802,
+      "accepted": 802
+     },
+     "nested": {
+      "n": 370,
+      "accepted": 370
+     },
+     "dots in name": {
+      "n": 123,
+      "accepted": 123
+     },
+     "spaces/unicode": {
+      "n": 125,
+      "accepted": 125
+     },
+     "backslash in name": {
+      "n": 71,
+      "accepted": 71
+     },
+     "percent-encoded": {
+      "n": 62,
+      "accepted": 62
+     },
+     "dot-slash": {
+      "n": 40,
+      "accepted": 40
+     },
+     "absolute": {
+      "n": 95,
+      "accepted": 0
+     },
+     "traversal": {
+      "n": 119,
+      "accepted": 0
+     },
+     "traversal after folder": {
+      "n": 69,
+      "accepted": 0
+     },
+     "sibling prefix": {
+      "n": 55,
+      "accepted": 0
+     },
+     "symlink": {
+      "n": 69,
+      "accepted": 69
+     }
+    },
+    "resolve().is_relative_to": {
+     "plain": {
+      "n": 802,
+      "accepted": 802
+     },
+     "nested": {
+      "n": 370,
+      "accepted": 370
+     },
+     "dots in name": {
+      "n": 123,
+      "accepted": 123
+     },
+     "spaces/unicode": {
+      "n": 125,
+      "accepted": 125
+     },
+     "backslash in name": {
+      "n": 71,
+      "accepted": 71
+     },
+     "percent-encoded": {
+      "n": 62,
+      "accepted": 62
+     },
+     "dot-slash": {
+      "n": 40,
+      "accepted": 40
+     },
+     "absolute": {
+      "n": 95,
+      "accepted": 0
+     },
+     "traversal": {
+      "n": 119,
+      "accepted": 0
+     },
+     "traversal after folder": {
+      "n": 69,
+      "accepted": 0
+     },
+     "sibling prefix": {
+      "n": 55,
+      "accepted": 0
+     },
+     "symlink": {
+      "n": 69,
+      "accepted": 0
+     }
+    },
+    "werkzeug safe_join": {
+     "plain": {
+      "n": 802,
+      "accepted": 802
+     },
+     "nested": {
+      "n": 370,
+      "accepted": 370
+     },
+     "dots in name": {
+      "n": 123,
+      "accepted": 123
+     },
+     "spaces/unicode": {
+      "n": 125,
+      "accepted": 125
+     },
+     "backslash in name": {
+      "n": 71,
+      "accepted": 71
+     },
+     "percent-encoded": {
+      "n": 62,
+      "accepted": 62
+     },
+     "dot-slash": {
+      "n": 40,
+      "accepted": 40
+     },
+     "absolute": {
+      "n": 95,
+      "accepted": 0
+     },
+     "traversal": {
+      "n": 119,
+      "accepted": 0
+     },
+     "traversal after folder": {
+      "n": 69,
+      "accepted": 0
+     },
+     "sibling prefix": {
+      "n": 55,
+      "accepted": 0
+     },
+     "symlink": {
+      "n": 69,
+      "accepted": 69
+     }
+    }
+   },
+   "rewriters": {
+    "os.path.basename": {
+     "legit": 1593,
+     "changed": 410,
+     "empty": 0,
+     "collide": 0,
+     "attacks_inside": 407,
+     "attacks": 407
+    },
+    "werkzeug secure_filename": {
+     "legit": 1593,
+     "changed": 668,
+     "empty": 0,
+     "collide": 0,
+     "attacks_inside": 407,
+     "attacks": 407
+    }
+   }
+  },
+  "urls": {
+   "base without slash": {
+    "urllib urljoin": {
+     "result": "https://cdn.example.com/logo.png",
+     "where": "moved off /assets/"
+    },
+    "posixpath.join": {
+     "result": "https://cdn.example.com/assets/logo.png",
+     "where": "under /assets/"
+    },
+    "f-string rstrip('/')": {
+     "result": "https://cdn.example.com/assets/logo.png",
+     "where": "under /assets/"
+    },
+    "node new URL": {
+     "result": "https://cdn.example.com/logo.png",
+     "where": "moved off /assets/"
+    }
+   },
+   "base with slash": {
+    "urllib urljoin": {
+     "result": "https://cdn.example.com/assets/logo.png",
+     "where": "under /assets/"
+    },
+    "posixpath.join": {
+     "result": "https://cdn.example.com/assets/logo.png",
+     "where": "under /assets/"
+    },
+    "f-string rstrip('/')": {
+     "result": "https://cdn.example.com/assets/logo.png",
+     "where": "under /assets/"
+    },
+    "node new URL": {
+     "result": "https://cdn.example.com/assets/logo.png",
+     "where": "under /assets/"
+    }
+   },
+   "leading slash": {
+    "urllib urljoin": {
+     "result": "https://cdn.example.com/logo.png",
+     "where": "moved off /assets/"
+    },
+    "posixpath.join": {
+     "result": "/logo.png",
+     "where": "host lost"
+    },
+    "f-string rstrip('/')": {
+     "result": "https://cdn.example.com/assets//logo.png",
+     "where": "under /assets/"
+    },
+    "node new URL": {
+     "result": "https://cdn.example.com/logo.png",
+     "where": "moved off /assets/"
+    }
+   },
+   "protocol-relative": {
+    "urllib urljoin": {
+     "result": "https://evil.example.net/logo.png",
+     "where": "other host"
+    },
+    "posixpath.join": {
+     "result": "//evil.example.net/logo.png",
+     "where": "other host"
+    },
+    "f-string rstrip('/')": {
+     "result": "https://cdn.example.com/assets///evil.example.net/logo.png",
+     "where": "under /assets/"
+    },
+    "node new URL": {
+     "result": "https://evil.example.net/logo.png",
+     "where": "other host"
+    }
+   },
+   "dot-dot past root": {
+    "urllib urljoin": {
+     "result": "https://cdn.example.com/logo.png",
+     "where": "moved off /assets/"
+    },
+    "posixpath.join": {
+     "result": "https://cdn.example.com/assets/../../../logo.png",
+     "where": "moved off /assets/"
+    },
+    "f-string rstrip('/')": {
+     "result": "https://cdn.example.com/assets/../../../logo.png",
+     "where": "moved off /assets/"
+    },
+    "node new URL": {
+     "result": "https://cdn.example.com/logo.png",
+     "where": "moved off /assets/"
+    }
+   },
+   "absolute URL": {
+    "urllib urljoin": {
+     "result": "https://evil.example.net/logo.png",
+     "where": "other host"
+    },
+    "posixpath.join": {
+     "result": "https://cdn.example.com/assets/https://evil.example.net/logo.png",
+     "where": "under /assets/"
+    },
+    "f-string rstrip('/')": {
+     "result": "https://cdn.example.com/assets/https://evil.example.net/logo.png",
+     "where": "under /assets/"
+    },
+    "node new URL": {
+     "result": "https://evil.example.net/logo.png",
+     "where": "other host"
+    }
+   }
+  },
+  "node": true,
+  "n": 2000
+ },
+ "seeds": {
+  "startswith(base) on join": {
+   "escaped": [
+    332,
+    340,
+    338,
+    345,
+    319,
+    356,
+    336,
+    297,
+    309,
+    368,
+    311,
+    338,
+    309,
+    339,
+    336,
+    356,
+    319,
+    356,
+    333,
+    353,
+    335,
+    304,
+    318,
+    352,
+    345,
+    356,
+    330,
+    372,
+    327,
+    368
+   ],
+   "refused": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "startswith(base) on normpath": {
+   "escaped": [
+    151,
+    147,
+    149,
+    147,
+    139,
+    140,
+    134,
+    116,
+    127,
+    151,
+    120,
+    145,
+    111,
+    122,
+    138,
+    152,
+    151,
+    156,
+    133,
+    150,
+    140,
+    120,
+    136,
+    125,
+    153,
+    144,
+    145,
+    158,
+    143,
+    171
+   ],
+   "refused": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "reject '..' and leading /": {
+   "escaped": [
+    83,
+    80,
+    77,
+    83,
+    79,
+    75,
+    78,
+    65,
+    70,
+    86,
+    71,
+    83,
+    59,
+    69,
+    75,
+    78,
+    86,
+    95,
+    71,
+    94,
+    72,
+    67,
+    68,
+    61,
+    91,
+    73,
+    84,
+    87,
+    83,
+    101
+   ],
+   "refused": [
+    120,
+    116,
+    115,
+    120,
+    113,
+    129,
+    111,
+    114,
+    118,
+    114,
+    129,
+    89,
+    119,
+    106,
+    142,
+    128,
+    117,
+    120,
+    115,
+    110,
+    113,
+    118,
+    136,
+    103,
+    127,
+    126,
+    131,
+    127,
+    120,
+    106
+   ]
+  },
+  "commonpath on normpath": {
+   "escaped": [
+    83,
+    80,
+    77,
+    83,
+    79,
+    75,
+    78,
+    65,
+    70,
+    86,
+    71,
+    83,
+    59,
+    69,
+    75,
+    78,
+    86,
+    95,
+    71,
+    94,
+    72,
+    67,
+    68,
+    61,
+    91,
+    73,
+    84,
+    87,
+    83,
+    101
+   ],
+   "refused": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "resolve().is_relative_to": {
+   "escaped": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "refused": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "werkzeug safe_join": {
+   "escaped": [
+    83,
+    80,
+    77,
+    83,
+    79,
+    75,
+    78,
+    65,
+    70,
+    86,
+    71,
+    83,
+    59,
+    69,
+    75,
+    78,
+    86,
+    95,
+    71,
+    94,
+    72,
+    67,
+    68,
+    61,
+    91,
+    73,
+    84,
+    87,
+    83,
+    101
+   ],
+   "refused": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  }
+ }
+}
