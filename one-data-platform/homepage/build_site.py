@@ -217,6 +217,7 @@ TASK_OF = {
     "csv-quote-writer": "trust",
     "yaml-merge-key": "trust",
     "path-joiner": "trust",
+    "glob-semantics": "ingest",
     "prompt-linter": "evaluate", "prompt-registry": "evaluate",
     "fewshot-selector": "evaluate", "llm-router": "evaluate",
     "llm-cost-tracker": "evaluate", "token-cost-estimator": "evaluate",

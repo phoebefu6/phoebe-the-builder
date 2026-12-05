@@ -33,6 +33,7 @@ Each one started with something breaking in a real pipeline: a metric that disag
 | [CSV/JSON to Parquet Partitioner](data-engineering-pro/parquet-partitioner/) | Our data lake is a pile of CSVs - convert flat files into hive-partitioned, compressed parquet and prove the query speedup with a stopwatch. |
 | [Incremental / CDC Loader](data-engineering-pro/incremental-loader/) | Full reloads take hours every night - load only what changed with watermark extraction, key upsert, and soft-delete tombstones. |
 | [Streaming Window Aggregator](data-engineering-pro/streaming-aggregator/) | We can't compute rolling metrics live - event-time windows with watermarks in ~100 lines, with the same semantics Flink and Spark charge a cluster for. |
+| [The Wildcard Matched Too Much - One Pattern Through 16 Matchers: macOS bash 3.2 Has No Globstar So **/*.csv Finds 319 of 1,021 CSVs, fnmatch and git ls-files Let * Cross / So data/*.csv Returns 293 for 92 Wanted, Recursive glob Skips 182 Dotfiles That pathlib Keeps, and gitignore Case Follows the Filesystem git init Ran On](data-engineering-pro/glob-semantics/) | The export job said data/.csv in bash and picked up 78 files; ported to Python with fnmatch it picked up 293, and the "every CSV" job written as /.csv… |
 
 
 ---
