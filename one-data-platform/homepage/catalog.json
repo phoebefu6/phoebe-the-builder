@@ -3050,5 +3050,19 @@
     "product_slug": "data-engineering-pro",
     "repo_url": "https://github.com/phoebefu6/phoebe-the-builder/tree/main/data-engineering-pro/path-joiner",
     "colab_url": "https://colab.research.google.com/github/phoebefu6/phoebe-the-builder/blob/main/data-engineering-pro/path-joiner/demo.ipynb"
+  },
+  {
+    "day": 219,
+    "slug": "glob-semantics",
+    "name": "The Wildcard Matched Too Much - One Pattern Through 16 Matchers: macOS bash 3.2 Has No Globstar So **/*.csv Finds 319 of 1,021 CSVs, fnmatch and git ls-files Let * Cross / So data/*.csv Returns 293 for 92 Wanted, Recursive glob Skips 182 Dotfiles That pathlib Keeps, and gitignore Case Follows the Filesystem git init Ran On",
+    "task": "ingest",
+    "task_title": "Move data in",
+    "problem": "The export job said data/.csv in bash and picked up 78 files; ported to Python with fnmatch it picked up 293, and the \"every CSV\" job written as /.csv on a Mac found 319 of 1,021.",
+    "status": "done",
+    "date": "2026-12-05",
+    "product_line": "Data Engineering Pro",
+    "product_slug": "data-engineering-pro",
+    "repo_url": "https://github.com/phoebefu6/phoebe-the-builder/tree/main/data-engineering-pro/glob-semantics",
+    "colab_url": "https://colab.research.google.com/github/phoebefu6/phoebe-the-builder/blob/main/data-engineering-pro/glob-semantics/demo.ipynb"
   }
 ]
