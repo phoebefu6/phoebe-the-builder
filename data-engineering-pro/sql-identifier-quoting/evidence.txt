@@ -1,0 +1,67 @@
+sql-identifier-quoting evidence: 5 real engines, one DDL; then a 300-table warehouse (1,889 columns, Generator(220)) referenced 3 ways, and 30 seeds. Every value fictional.
+   ran on: PostgreSQL 16.2, MySQL 5.7.24, SQLite 3.51.1, DuckDB 1.5.3, sqlglot 30.14.0, Python 3.11.11, Darwin
+
+1. One declaration, what each engine stores, and which references work (ok / x)
+   unquoted Orders(OrderID)
+     engine        column    table       OrderID    orderid    ORDERID  "OrderID"  "orderid"  "ORDERID"   header for orderid
+     PostgreSQL    orderid   orders           ok         ok         ok          x         ok          x   orderid
+     MySQL lctn=2  OrderID   Orders           ok         ok         ok         ok         ok         ok   orderid
+     MySQL lctn=1  OrderID   orders           ok         ok         ok         ok         ok         ok   orderid
+     SQLite        OrderID   Orders           ok         ok         ok         ok         ok         ok   OrderID
+     DuckDB        OrderID   Orders           ok         ok         ok         ok         ok         ok   OrderID
+     table refs orders / Orders / ORDERS / "orders" / "Orders": PostgreSQL ++++-; MySQL lctn=2 +++++; MySQL lctn=1 +++++; SQLite +++++; DuckDB +++++
+   quoted "Orders"("OrderID")
+     engine        column    table       OrderID    orderid    ORDERID  "OrderID"  "orderid"  "ORDERID"   header for orderid
+     PostgreSQL    OrderID   Orders            x          x          x         ok          x          x   (error)
+     MySQL lctn=2  OrderID   Orders           ok         ok         ok         ok         ok         ok   orderid
+     MySQL lctn=1  OrderID   orders           ok         ok         ok         ok         ok         ok   orderid
+     SQLite        OrderID   Orders           ok         ok         ok         ok         ok         ok   OrderID
+     DuckDB        OrderID   Orders           ok         ok         ok         ok         ok         ok   OrderID
+     table refs orders / Orders / ORDERS / "orders" / "Orders": PostgreSQL ----+; MySQL lctn=2 +++++; MySQL lctn=1 +++++; SQLite +++++; DuckDB +++++
+
+2. DDL each engine refuses (MySQL gets backticks for every double quote)
+   twin columns "id" and "ID"        PostgreSQL: ok; MySQL lctn=2: 1060 duplicate column name; MySQL lctn=1: 1060 duplicate column name; SQLite: duplicate column name: ID; DuckDB: Catalog Error: Column with name ID already exists!
+   reserved word order               PostgreSQL: syntax error at or near "order"; MySQL lctn=2: 1064 syntax error; MySQL lctn=1: 1064 syntax error; SQLite: near "order": syntax error; DuckDB: Parser Error: syntax error at or near "order"
+   reserved word user                PostgreSQL: syntax error at or near "user"; MySQL lctn=2: ok; MySQL lctn=1: ok; SQLite: ok; DuckDB: ok
+   reserved word rank                PostgreSQL: ok; MySQL lctn=2: ok; MySQL lctn=1: ok; SQLite: ok; DuckDB: ok
+   reserved word key                 PostgreSQL: ok; MySQL lctn=2: 1064 syntax error; MySQL lctn=1: 1064 syntax error; SQLite: ok; DuckDB: ok
+   reserved word window              PostgreSQL: syntax error at or near "window"; MySQL lctn=2: ok; MySQL lctn=1: ok; SQLite: ok; DuckDB: Parser Error: syntax error at or near "window"
+   quoted with a space "order date"  PostgreSQL: ok; MySQL lctn=2: ok; MySQL lctn=1: ok; SQLite: ok; DuckDB: ok
+   SELECT user FROM a table with a quoted "user" column: PostgreSQL: not the column: 'postgres'; MySQL lctn=2: the column (7); MySQL lctn=1: the column (7); SQLite: the column (7); DuckDB: the column (7)
+   SELECT ID FROM a table with "id" = 1 and "ID" = 2: PostgreSQL: 1; MySQL lctn=2: table refused; MySQL lctn=1: table refused; SQLite: table refused; DuckDB: table refused
+
+3. sqlglot's normalised name vs the column name the engine returns for SELECT *
+   PostgreSQL              unquoted Orders(OrderID): orderid (same); quoted "Orders"("OrderID"): OrderID (same)
+   MySQL lctn=2            unquoted Orders(OrderID): OrderID (same); quoted "Orders"("OrderID"): OrderID (same)
+   MySQL lctn=1            unquoted Orders(OrderID): OrderID (same); quoted "Orders"("OrderID"): OrderID (same)
+   SQLite                  unquoted Orders(OrderID): orderid (engine returns OrderID); quoted "Orders"("OrderID"): orderid (engine returns OrderID)
+   DuckDB                  unquoted Orders(OrderID): orderid (engine returns OrderID); quoted "Orders"("OrderID"): orderid (engine returns OrderID)
+   Snowflake (model only)  unquoted Orders(OrderID): ORDERID; quoted "Orders"("OrderID"): OrderID
+   BigQuery (model only)   unquoted Orders(OrderID): orderid; quoted "Orders"("OrderID"): OrderID
+
+4. 300 tables, 1,889 columns (snake 801, camel 331, camel quoted 360, reserved quoted 113, case twin 161, space quoted 123); 73 tables hold a case twin. ok = got its own value; wrong = another value, no error
+   engine         tables refused  as declared, unquoted               lower-case, unquoted                as declared, quoted                 
+   PostgreSQL                  0  ok 1363 wrong 101 err 425 hdr 1032  ok 1363 wrong 101 err 425 hdr 1032  ok 1558 wrong   0 err 331 hdr 1558  
+   MySQL lctn=2               73  ok 1284 wrong   0 err  51 hdr 1284  ok 1284 wrong   0 err  51 hdr  763  ok 1335 wrong   0 err   0 hdr 1335  
+   MySQL lctn=1               73  ok 1284 wrong   0 err  51 hdr 1284  ok 1284 wrong   0 err  51 hdr  763  ok 1335 wrong   0 err   0 hdr 1335  
+   SQLite                     73  ok 1303 wrong   0 err  32 hdr 1303  ok 1303 wrong   0 err  32 hdr 1303  ok 1335 wrong   0 err   0 hdr 1335  
+   DuckDB                     73  ok 1284 wrong   0 err  51 hdr 1284  ok 1284 wrong   0 err  51 hdr 1284  ok 1335 wrong   0 err   0 hdr 1335  
+   PostgreSQL, as declared, unquoted: wrong {'case twin': 81, 'reserved quoted': 20}, error {'camel quoted': 360, 'reserved quoted': 65}
+   PostgreSQL, lower-case, unquoted: wrong {'case twin': 81, 'reserved quoted': 20}, error {'camel quoted': 360, 'reserved quoted': 65}
+   PostgreSQL, as declared, quoted: wrong {}, error {'camel': 331}
+   MySQL lctn=2, as declared, unquoted: wrong {}, error {'reserved quoted': 51}
+   MySQL lctn=2, lower-case, unquoted: wrong {}, error {'reserved quoted': 51}
+   MySQL lctn=1, as declared, unquoted: wrong {}, error {'reserved quoted': 51}
+   MySQL lctn=1, lower-case, unquoted: wrong {}, error {'reserved quoted': 51}
+   SQLite, as declared, unquoted: wrong {}, error {'reserved quoted': 32}
+   SQLite, lower-case, unquoted: wrong {}, error {'reserved quoted': 32}
+   DuckDB, as declared, unquoted: wrong {}, error {'reserved quoted': 51}
+   DuckDB, lower-case, unquoted: wrong {}, error {'reserved quoted': 51}
+   hdr = result column header equals the declared spelling (what a DataFrame built from it is keyed by)
+
+5. Over 30 seeded warehouses: tables refused, and references wrong / refused (min-max)
+   PostgreSQL     refused   0-0     as declared, unquoted: wrong 83-119, err 388-467  lower-case, unquoted: wrong 83-119, err 388-467  as declared, quoted: wrong 0-0, err 298-361
+   MySQL lctn=2   refused  66-94    as declared, unquoted: wrong 0-0, err 32-68  lower-case, unquoted: wrong 0-0, err 32-68  as declared, quoted: wrong 0-0, err 0-0
+   MySQL lctn=1   refused  66-94    as declared, unquoted: wrong 0-0, err 32-68  lower-case, unquoted: wrong 0-0, err 32-68  as declared, quoted: wrong 0-0, err 0-0
+   SQLite         refused  66-94    as declared, unquoted: wrong 0-0, err 18-39  lower-case, unquoted: wrong 0-0, err 18-39  as declared, quoted: wrong 0-0, err 0-0
+   DuckDB         refused  66-94    as declared, unquoted: wrong 0-0, err 31-66  lower-case, unquoted: wrong 0-0, err 31-66  as declared, quoted: wrong 0-0, err 0-0
