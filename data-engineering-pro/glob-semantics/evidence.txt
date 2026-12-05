@@ -1,0 +1,145 @@
+glob-semantics evidence: 16 matchers x 7 patterns on a 13-file tree, then 2 job intents on a 2,000-file repo (Generator(219), 1,021 CSVs) and 30 seeds. Every value fictional.
+   ran on: Python 3.11.11, pathspec 1.0.4, /bin/bash 3.2.57, zsh 5.9, git 2.54.0, Darwin; filesystem case-insensitive: True
+
+1. Files each matcher returns (519 of 840 pattern x matcher-pair cells disagree)
+   pattern '*.csv': 3 different answers
+      1 files <- bash 3.2; bash nullglob; bash dotglob; bash nocaseglob; zsh; zsh GLOB_DOTS; glob.glob; glob recursive; glob +hidden; pathlib.glob; git :(glob)
+              sales.csv
+      8 files <- fnmatch; pathspec (gitignore); git ls-files; git ignore case=false
+              build/out.csv, data/.cache/tmp.csv, data/.draft.csv, data/[2026].csv, data/archive/2025/q4.csv, data/archive/old.csv, data/sales.csv, sales.csv
+      9 files <- git ignore (fs case)
+              build/out.csv, data/.cache/tmp.csv, data/.draft.csv, data/Report.CSV, data/[2026].csv, data/archive/2025/q4.csv, data/archive/old.csv, data/sales.csv, sales.csv
+   pattern 'data/*.csv': 5 different answers
+      3 files <- bash dotglob; zsh GLOB_DOTS; glob +hidden; pathlib.glob; pathspec (gitignore); git :(glob); git ignore case=false
+              data/.draft.csv, data/[2026].csv, data/sales.csv
+      2 files <- bash 3.2; bash nullglob; zsh; glob.glob; glob recursive
+              data/[2026].csv, data/sales.csv
+      6 files <- fnmatch; git ls-files
+              data/.cache/tmp.csv, data/.draft.csv, data/[2026].csv, data/archive/2025/q4.csv, data/archive/old.csv, data/sales.csv
+      3 files <- bash nocaseglob
+              data/Report.CSV, data/[2026].csv, data/sales.csv
+      4 files <- git ignore (fs case)
+              data/.draft.csv, data/Report.CSV, data/[2026].csv, data/sales.csv
+   pattern '**/*.csv': 7 different answers
+      8 files <- zsh GLOB_DOTS; glob +hidden; pathlib.glob; pathspec (gitignore); git :(glob); git ignore case=false
+              build/out.csv, data/.cache/tmp.csv, data/.draft.csv, data/[2026].csv, data/archive/2025/q4.csv, data/archive/old.csv, data/sales.csv, sales.csv
+      3 files <- bash 3.2; bash nullglob; glob.glob
+              build/out.csv, data/[2026].csv, data/sales.csv
+      6 files <- zsh; glob recursive
+              build/out.csv, data/[2026].csv, data/archive/2025/q4.csv, data/archive/old.csv, data/sales.csv, sales.csv
+      7 files <- fnmatch; git ls-files
+              build/out.csv, data/.cache/tmp.csv, data/.draft.csv, data/[2026].csv, data/archive/2025/q4.csv, data/archive/old.csv, data/sales.csv
+      4 files <- bash dotglob
+              build/out.csv, data/.draft.csv, data/[2026].csv, data/sales.csv
+      4 files <- bash nocaseglob
+              build/out.csv, data/Report.CSV, data/[2026].csv, data/sales.csv
+      9 files <- git ignore (fs case)
+              build/out.csv, data/.cache/tmp.csv, data/.draft.csv, data/Report.CSV, data/[2026].csv, data/archive/2025/q4.csv, data/archive/old.csv, data/sales.csv, sales.csv
+   pattern 'data/**': 5 different answers
+      8 files <- glob +hidden; fnmatch; pathspec (gitignore); git ls-files; git :(glob); git ignore (fs case); git ignore case=false
+              data/.cache/tmp.csv, data/.draft.csv, data/Report.CSV, data/[2026].csv, data/archive/2025/q4.csv, data/archive/old.csv, data/notes.txt, data/sales.csv
+      4 files <- bash 3.2; bash nullglob; bash nocaseglob; zsh; glob.glob
+              data/Report.CSV, data/[2026].csv, data/notes.txt, data/sales.csv
+      5 files <- bash dotglob; zsh GLOB_DOTS
+              data/.draft.csv, data/Report.CSV, data/[2026].csv, data/notes.txt, data/sales.csv
+      6 files <- glob recursive
+              data/Report.CSV, data/[2026].csv, data/archive/2025/q4.csv, data/archive/old.csv, data/notes.txt, data/sales.csv
+      0 files <- pathlib.glob
+              (nothing)
+   pattern 'data/[2026].csv': 3 different answers
+      0 files <- bash nullglob; bash dotglob; bash nocaseglob; zsh GLOB_DOTS; glob.glob; glob recursive; glob +hidden; pathlib.glob; fnmatch; pathspec (gitignore); git ignore (fs case); git ignore case=false
+              (nothing)
+      1 files <- bash 3.2; git ls-files; git :(glob)
+              data/[2026].csv
+      0 files <- zsh
+              ERROR (no matches found: data/[2026].csv)
+   pattern '*.CSV': 5 different answers
+      0 files <- bash 3.2; bash nullglob; bash dotglob; zsh GLOB_DOTS; glob.glob; glob recursive; glob +hidden; pathlib.glob; git :(glob)
+              (nothing)
+      1 files <- fnmatch; pathspec (gitignore); git ls-files; git ignore case=false
+              data/Report.CSV
+      1 files <- bash nocaseglob
+              sales.csv
+      0 files <- zsh
+              ERROR (no matches found: *.CSV)
+      9 files <- git ignore (fs case)
+              build/out.csv, data/.cache/tmp.csv, data/.draft.csv, data/Report.CSV, data/[2026].csv, data/archive/2025/q4.csv, data/archive/old.csv, data/sales.csv, sales.csv
+   pattern '**/app.log': 2 different answers
+      2 files <- zsh; zsh GLOB_DOTS; glob recursive; glob +hidden; pathlib.glob; fnmatch; pathspec (gitignore); git ls-files; git :(glob); git ignore (fs case); git ignore case=false
+              logs/app.log, logs/debug/app.log
+      1 files <- bash 3.2; bash nullglob; bash dotglob; bash nocaseglob; glob.glob
+              logs/app.log
+
+2. Intent 'every CSV' as '**/*.csv': 1021 files wanted (data top 78, hidden file 87, in hidden dir 95, nested 561, top level 96, upper-case .CSV 104)
+   matcher                  matched  missed  extra  missed / extra by kind
+   bash 3.2                     319     702      0  -87 hidden file; -95 in hidden dir; -320 nested; -96 top level; -104 upper-case .CSV
+   bash nullglob                319     702      0  -87 hidden file; -95 in hidden dir; -320 nested; -96 top level; -104 upper-case .CSV
+   bash dotglob                 361     660      0  -45 hidden file; -95 in hidden dir; -320 nested; -96 top level; -104 upper-case .CSV
+   bash nocaseglob              378     643      0  -87 hidden file; -95 in hidden dir; -320 nested; -96 top level; -45 upper-case .CSV
+   zsh                          735     286      0  -87 hidden file; -95 in hidden dir; -104 upper-case .CSV
+   zsh GLOB_DOTS                917     104      0  -104 upper-case .CSV
+   glob.glob                    319     702      0  -87 hidden file; -95 in hidden dir; -320 nested; -96 top level; -104 upper-case .CSV
+   glob recursive               735     286      0  -87 hidden file; -95 in hidden dir; -104 upper-case .CSV
+   glob +hidden                 917     104      0  -104 upper-case .CSV
+   pathlib.glob                 917     104      0  -104 upper-case .CSV
+   fnmatch                      821     200      0  -96 top level; -104 upper-case .CSV
+   pathspec (gitignore)         917     104      0  -104 upper-case .CSV
+   git ls-files                 821     200      0  -96 top level; -104 upper-case .CSV
+   git :(glob)                  917     104      0  -104 upper-case .CSV
+   git ignore (fs case)        1021       0      0  exact
+   git ignore case=false        917     104      0  -104 upper-case .CSV
+
+3. Intent 'CSVs directly in data/' as 'data/*.csv': 92 files wanted (data top 78, upper-case .CSV 14)
+   matcher                  matched  missed  extra  missed / extra by kind
+   bash 3.2                      78      14      0  -14 upper-case .CSV
+   bash nullglob                 78      14      0  -14 upper-case .CSV
+   bash dotglob                  85      14      7  -14 upper-case .CSV; +7 hidden file
+   bash nocaseglob               92       0      0  exact
+   zsh                           78      14      0  -14 upper-case .CSV
+   zsh GLOB_DOTS                 85      14      7  -14 upper-case .CSV; +7 hidden file
+   glob.glob                     78      14      0  -14 upper-case .CSV
+   glob recursive                78      14      0  -14 upper-case .CSV
+   glob +hidden                  85      14      7  -14 upper-case .CSV; +7 hidden file
+   pathlib.glob                  85      14      7  -14 upper-case .CSV; +7 hidden file
+   fnmatch                      293      14    215  -14 upper-case .CSV; +30 hidden file; +34 in hidden dir; +151 nested
+   pathspec (gitignore)          85      14      7  -14 upper-case .CSV; +7 hidden file
+   git ls-files                 293      14    215  -14 upper-case .CSV; +30 hidden file; +34 in hidden dir; +151 nested
+   git :(glob)                   85      14      7  -14 upper-case .CSV; +7 hidden file
+   git ignore (fs case)          99       0      7  +7 hidden file
+   git ignore case=false         85      14      7  -14 upper-case .CSV; +7 hidden file
+
+4. Over 30 seeded repos of 2,000 files: files missed and extra (min-max), exact = runs with zero of both
+   every CSV
+     bash 3.2                 missed  631-706  extra   0-0    exact  0/30
+     bash nullglob            missed  631-706  extra   0-0    exact  0/30
+     bash dotglob             missed  593-664  extra   0-0    exact  0/30
+     bash nocaseglob          missed  585-663  extra   0-0    exact  0/30
+     zsh                      missed  234-294  extra   0-0    exact  0/30
+     zsh GLOB_DOTS            missed   81-120  extra   0-0    exact  0/30
+     glob.glob                missed  631-706  extra   0-0    exact  0/30
+     glob recursive           missed  234-294  extra   0-0    exact  0/30
+     glob +hidden             missed   81-120  extra   0-0    exact  0/30
+     pathlib.glob             missed   81-120  extra   0-0    exact  0/30
+     fnmatch                  missed  153-200  extra   0-0    exact  0/30
+     pathspec (gitignore)     missed   81-120  extra   0-0    exact  0/30
+     git ls-files             missed  153-200  extra   0-0    exact  0/30
+     git :(glob)              missed   81-120  extra   0-0    exact  0/30
+     git ignore (fs case)     missed    0-0    extra   0-0    exact 30/30
+     git ignore case=false    missed   81-120  extra   0-0    exact  0/30
+   CSVs directly in data/
+     bash 3.2                 missed    6-21   extra   0-0    exact  0/30
+     bash nullglob            missed    6-21   extra   0-0    exact  0/30
+     bash dotglob             missed    6-21   extra   5-16   exact  0/30
+     bash nocaseglob          missed    0-0    extra   0-0    exact 30/30
+     zsh                      missed    6-21   extra   0-0    exact  0/30
+     zsh GLOB_DOTS            missed    6-21   extra   5-16   exact  0/30
+     glob.glob                missed    6-21   extra   0-0    exact  0/30
+     glob recursive           missed    6-21   extra   0-0    exact  0/30
+     glob +hidden             missed    6-21   extra   5-16   exact  0/30
+     pathlib.glob             missed    6-21   extra   5-16   exact  0/30
+     fnmatch                  missed    6-21   extra 201-254  exact  0/30
+     pathspec (gitignore)     missed    6-21   extra   5-16   exact  0/30
+     git ls-files             missed    6-21   extra 201-254  exact  0/30
+     git :(glob)              missed    6-21   extra   5-16   exact  0/30
+     git ignore (fs case)     missed    0-0    extra   5-16   exact  0/30
+     git ignore case=false    missed    6-21   extra   5-16   exact  0/30

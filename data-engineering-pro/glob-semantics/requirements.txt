@@ -1,0 +1,7 @@
+# Pins read off the interpreter that actually ran this build, not copied from a neighbour.
+# The shell and git matchers need /bin/bash, zsh and git on the PATH (no pip packages); without zsh its rows error.
+numpy==1.26.4
+pathspec==1.0.4
+matplotlib==3.11.0
+streamlit==1.58.0
+pytest==7.4.0
