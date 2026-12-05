@@ -218,6 +218,7 @@ TASK_OF = {
     "yaml-merge-key": "trust",
     "path-joiner": "trust",
     "glob-semantics": "ingest",
+    "sql-identifier-quoting": "trust",
     "prompt-linter": "evaluate", "prompt-registry": "evaluate",
     "fewshot-selector": "evaluate", "llm-router": "evaluate",
     "llm-cost-tracker": "evaluate", "token-cost-estimator": "evaluate",
