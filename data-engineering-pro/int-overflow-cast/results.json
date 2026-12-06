@@ -1,0 +1,8886 @@
+{
+ "versions": "numpy 1.26.4, pandas 2.1.4, pyarrow 14.0.2, polars 1.41.2, Node v22.6.0, SQLite 3.51.1, DuckDB 1.5.3, PostgreSQL 16.2, MySQL 5.7.24, Python 3.11.11, Darwin arm64",
+ "notes": {
+  "Python int": "no fixed width: the control",
+  "ctypes": "c_int32(v).value",
+  "struct.pack": "pack then unpack",
+  "numpy": "astype, array + 1, .sum(), np.cumsum",
+  "pandas": "Series.astype('int32'), + 1, .sum(), .cumsum()",
+  "pandas nullable": "astype('Int32'): the masked extension types",
+  "pyarrow": "cast (safe), pc.add, pc.sum, pc.cumulative_sum",
+  "pyarrow checked": "add_checked, cumulative_sum_checked",
+  "polars": "cast (strict), + 1, .sum(), .cum_sum()",
+  "polars strict=False": "cast(strict=False)",
+  "Node typed arrays": "new Int32Array(1)[0] = v; BigInt64Array for 64-bit",
+  "SQLite": "one 8-byte INTEGER; overflow turns REAL",
+  "DuckDB": "INTEGER, BIGINT, UINTEGER, UBIGINT",
+  "PostgreSQL": "integer, bigint; no unsigned types",
+  "MySQL strict": "5.7 default sql_mode (STRICT_TRANS_TABLES)",
+  "MySQL sql_mode=''": "the legacy mode many old servers still run"
+ },
+ "matrix": {
+  "Python int": {
+   "int32 <- 2,147,483,648": {
+    "outcome": "exact",
+    "raw": 2147483648,
+    "warned": false
+   },
+   "int32 <- -2,147,483,649": {
+    "outcome": "exact",
+    "raw": -2147483649,
+    "warned": false
+   },
+   "uint32 <- -1": {
+    "outcome": "exact",
+    "raw": -1,
+    "warned": false
+   },
+   "uint64 <- -1": {
+    "outcome": "exact",
+    "raw": -1,
+    "warned": false
+   },
+   "int64 <- 2^63": {
+    "outcome": "exact",
+    "raw": 9223372036854775808,
+    "warned": false
+   },
+   "int32 <- 3.0e9 (float)": {
+    "outcome": "exact",
+    "raw": 3000000000,
+    "warned": false
+   },
+   "int64 <- 1e19 (float)": {
+    "outcome": "exact",
+    "raw": 10000000000000000000,
+    "warned": false
+   },
+   "int64 <- NaN (float)": {
+    "outcome": "error",
+    "raw": "ValueError: cannot convert float NaN to integer",
+    "warned": false
+   },
+   "int32 max + 1": {
+    "outcome": "exact",
+    "raw": 2147483648,
+    "warned": false
+   },
+   "int64 max + 1": {
+    "outcome": "exact",
+    "raw": 9223372036854775808,
+    "warned": false
+   },
+   "sum of int32 past 2^31": {
+    "outcome": "exact",
+    "raw": 3221225472,
+    "warned": false
+   },
+   "sum of int64 past 2^63": {
+    "outcome": "exact",
+    "raw": 13835058055282163712,
+    "warned": false
+   },
+   "running total, int32": {
+    "outcome": "exact",
+    "raw": 3221225472,
+    "warned": false
+   }
+  },
+  "ctypes": {
+   "int32 <- 2,147,483,648": {
+    "outcome": "wrap",
+    "raw": -2147483648,
+    "warned": false
+   },
+   "int32 <- -2,147,483,649": {
+    "outcome": "wrap",
+    "raw": 2147483647,
+    "warned": false
+   },
+   "uint32 <- -1": {
+    "outcome": "wrap",
+    "raw": 4294967295,
+    "warned": false
+   },
+   "uint64 <- -1": {
+    "outcome": "wrap",
+    "raw": 18446744073709551615,
+    "warned": false
+   },
+   "int64 <- 2^63": {
+    "outcome": "wrap",
+    "raw": -9223372036854775808,
+    "warned": false
+   },
+   "int32 <- 3.0e9 (float)": {
+    "outcome": "error",
+    "raw": "TypeError: 'float' object cannot be interpreted as an integer",
+    "warned": false
+   },
+   "int64 <- 1e19 (float)": {
+    "outcome": "error",
+    "raw": "TypeError: 'float' object cannot be interpreted as an integer",
+    "warned": false
+   },
+   "int64 <- NaN (float)": {
+    "outcome": "error",
+    "raw": "TypeError: 'float' object cannot be interpreted as an integer",
+    "warned": false
+   },
+   "int32 max + 1": {
+    "outcome": "n/a",
+    "raw": null,
+    "warned": false
+   },
+   "int64 max + 1": {
+    "outcome": "n/a",
+    "raw": null,
+    "warned": false
+   },
+   "sum of int32 past 2^31": {
+    "outcome": "n/a",
+    "raw": null,
+    "warned": false
+   },
+   "sum of int64 past 2^63": {
+    "outcome": "n/a",
+    "raw": null,
+    "warned": false
+   },
+   "running total, int32": {
+    "outcome": "n/a",
+    "raw": null,
+    "warned": false
+   }
+  },
+  "struct.pack": {
+   "int32 <- 2,147,483,648": {
+    "outcome": "error",
+    "raw": "error: 'i' format requires -2147483648 <= number <= 2147483647",
+    "warned": false
+   },
+   "int32 <- -2,147,483,649": {
+    "outcome": "error",
+    "raw": "error: 'i' format requires -2147483648 <= number <= 2147483647",
+    "warned": false
+   },
+   "uint32 <- -1": {
+    "outcome": "error",
+    "raw": "error: argument out of range",
+    "warned": false
+   },
+   "uint64 <- -1": {
+    "outcome": "error",
+    "raw": "error: argument out of range",
+    "warned": false
+   },
+   "int64 <- 2^63": {
+    "outcome": "error",
+    "raw": "error: argument out of range",
+    "warned": false
+   },
+   "int32 <- 3.0e9 (float)": {
+    "outcome": "error",
+    "raw": "error: required argument is not an integer",
+    "warned": false
+   },
+   "int64 <- 1e19 (float)": {
+    "outcome": "error",
+    "raw": "error: required argument is not an integer",
+    "warned": false
+   },
+   "int64 <- NaN (float)": {
+    "outcome": "error",
+    "raw": "error: required argument is not an integer",
+    "warned": false
+   },
+   "int32 max + 1": {
+    "outcome": "n/a",
+    "raw": null,
+    "warned": false
+   },
+   "int64 max + 1": {
+    "outcome": "n/a",
+    "raw": null,
+    "warned": false
+   },
+   "sum of int32 past 2^31": {
+    "outcome": "n/a",
+    "raw": null,
+    "warned": false
+   },
+   "sum of int64 past 2^63": {
+    "outcome": "n/a",
+    "raw": null,
+    "warned": false
+   },
+   "running total, int32": {
+    "outcome": "n/a",
+    "raw": null,
+    "warned": false
+   }
+  },
+  "numpy": {
+   "int32 <- 2,147,483,648": {
+    "outcome": "wrap",
+    "raw": -2147483648,
+    "warned": false
+   },
+   "int32 <- -2,147,483,649": {
+    "outcome": "wrap",
+    "raw": 2147483647,
+    "warned": false
+   },
+   "uint32 <- -1": {
+    "outcome": "wrap",
+    "raw": 4294967295,
+    "warned": false
+   },
+   "uint64 <- -1": {
+    "outcome": "wrap",
+    "raw": 18446744073709551615,
+    "warned": false
+   },
+   "int64 <- 2^63": {
+    "outcome": "wrap",
+    "raw": -9223372036854775808,
+    "warned": false
+   },
+   "int32 <- 3.0e9 (float)": {
+    "outcome": "saturate",
+    "raw": 2147483647,
+    "warned": true
+   },
+   "int64 <- 1e19 (float)": {
+    "outcome": "saturate",
+    "raw": 9223372036854775807,
+    "warned": true
+   },
+   "int64 <- NaN (float)": {
+    "outcome": "invented",
+    "raw": 0,
+    "warned": true
+   },
+   "int32 max + 1": {
+    "outcome": "wrap",
+    "raw": -2147483648,
+    "warned": false
+   },
+   "int64 max + 1": {
+    "outcome": "wrap",
+    "raw": -9223372036854775808,
+    "warned": false
+   },
+   "sum of int32 past 2^31": {
+    "outcome": "exact",
+    "raw": 3221225472,
+    "warned": false
+   },
+   "sum of int64 past 2^63": {
+    "outcome": "wrap",
+    "raw": -4611686018427387904,
+    "warned": false
+   },
+   "running total, int32": {
+    "outcome": "exact",
+    "raw": 3221225472,
+    "warned": false
+   }
+  },
+  "pandas": {
+   "int32 <- 2,147,483,648": {
+    "outcome": "wrap",
+    "raw": -2147483648,
+    "warned": false
+   },
+   "int32 <- -2,147,483,649": {
+    "outcome": "wrap",
+    "raw": 2147483647,
+    "warned": false
+   },
+   "uint32 <- -1": {
+    "outcome": "wrap",
+    "raw": 4294967295,
+    "warned": false
+   },
+   "uint64 <- -1": {
+    "outcome": "wrap",
+    "raw": 18446744073709551615,
+    "warned": false
+   },
+   "int64 <- 2^63": {
+    "outcome": "wrap",
+    "raw": -9223372036854775808,
+    "warned": false
+   },
+   "int32 <- 3.0e9 (float)": {
+    "outcome": "saturate",
+    "raw": 2147483647,
+    "warned": false
+   },
+   "int64 <- 1e19 (float)": {
+    "outcome": "saturate",
+    "raw": 9223372036854775807,
+    "warned": false
+   },
+   "int64 <- NaN (float)": {
+    "outcome": "error",
+    "raw": "IntCastingNaNError: Cannot convert non-finite values (NA or inf) to integer",
+    "warned": false
+   },
+   "int32 max + 1": {
+    "outcome": "wrap",
+    "raw": -2147483648,
+    "warned": false
+   },
+   "int64 max + 1": {
+    "outcome": "wrap",
+    "raw": -9223372036854775808,
+    "warned": false
+   },
+   "sum of int32 past 2^31": {
+    "outcome": "exact",
+    "raw": 3221225472,
+    "warned": false
+   },
+   "sum of int64 past 2^63": {
+    "outcome": "wrap",
+    "raw": -4611686018427387904,
+    "warned": false
+   },
+   "running total, int32": {
+    "outcome": "exact",
+    "raw": 3221225472,
+    "warned": false
+   }
+  },
+  "pandas nullable": {
+   "int32 <- 2,147,483,648": {
+    "outcome": "error",
+    "raw": "TypeError: cannot safely cast non-equivalent int64 to int32",
+    "warned": false
+   },
+   "int32 <- -2,147,483,649": {
+    "outcome": "error",
+    "raw": "TypeError: cannot safely cast non-equivalent int64 to int32",
+    "warned": false
+   },
+   "uint32 <- -1": {
+    "outcome": "error",
+    "raw": "TypeError: cannot safely cast non-equivalent int64 to uint32",
+    "warned": false
+   },
+   "uint64 <- -1": {
+    "outcome": "error",
+    "raw": "TypeError: cannot safely cast non-equivalent int64 to uint64",
+    "warned": false
+   },
+   "int64 <- 2^63": {
+    "outcome": "error",
+    "raw": "TypeError: cannot safely cast non-equivalent uint64 to int64",
+    "warned": false
+   },
+   "int32 <- 3.0e9 (float)": {
+    "outcome": "error",
+    "raw": "TypeError: cannot safely cast non-equivalent float64 to int32",
+    "warned": true
+   },
+   "int64 <- 1e19 (float)": {
+    "outcome": "error",
+    "raw": "TypeError: cannot safely cast non-equivalent float64 to int64",
+    "warned": true
+   },
+   "int64 <- NaN (float)": {
+    "outcome": "null",
+    "raw": null,
+    "warned": false
+   },
+   "int32 max + 1": {
+    "outcome": "wrap",
+    "raw": -2147483648,
+    "warned": false
+   },
+   "int64 max + 1": {
+    "outcome": "wrap",
+    "raw": -9223372036854775808,
+    "warned": false
+   },
+   "sum of int32 past 2^31": {
+    "outcome": "exact",
+    "raw": 3221225472,
+    "warned": false
+   },
+   "sum of int64 past 2^63": {
+    "outcome": "wrap",
+    "raw": -4611686018427387904,
+    "warned": false
+   },
+   "running total, int32": {
+    "outcome": "exact",
+    "raw": 3221225472,
+    "warned": false
+   }
+  },
+  "pyarrow": {
+   "int32 <- 2,147,483,648": {
+    "outcome": "error",
+    "raw": "ArrowInvalid: Integer value 2147483648 not in range: -2147483648 to 2147483647",
+    "warned": false
+   },
+   "int32 <- -2,147,483,649": {
+    "outcome": "error",
+    "raw": "ArrowInvalid: Integer value -2147483649 not in range: -2147483648 to 2147483647",
+    "warned": false
+   },
+   "uint32 <- -1": {
+    "outcome": "error",
+    "raw": "ArrowInvalid: Integer value -1 not in range: 0 to 4294967295",
+    "warned": false
+   },
+   "uint64 <- -1": {
+    "outcome": "error",
+    "raw": "ArrowInvalid: Integer value -1 not in range: 0 to 9223372036854775807",
+    "warned": false
+   },
+   "int64 <- 2^63": {
+    "outcome": "error",
+    "raw": "OverflowError: Python int too large to convert to C long",
+    "warned": false
+   },
+   "int32 <- 3.0e9 (float)": {
+    "outcome": "error",
+    "raw": "ArrowInvalid: Float value 3e+09 was truncated converting to int32",
+    "warned": false
+   },
+   "int64 <- 1e19 (float)": {
+    "outcome": "error",
+    "raw": "ArrowInvalid: Float value 1e+19 was truncated converting to int64",
+    "warned": false
+   },
+   "int64 <- NaN (float)": {
+    "outcome": "error",
+    "raw": "ArrowInvalid: Float value nan was truncated converting to int64",
+    "warned": false
+   },
+   "int32 max + 1": {
+    "outcome": "wrap",
+    "raw": -2147483648,
+    "warned": false
+   },
+   "int64 max + 1": {
+    "outcome": "wrap",
+    "raw": -9223372036854775808,
+    "warned": false
+   },
+   "sum of int32 past 2^31": {
+    "outcome": "exact",
+    "raw": 3221225472,
+    "warned": false
+   },
+   "sum of int64 past 2^63": {
+    "outcome": "wrap",
+    "raw": -4611686018427387904,
+    "warned": false
+   },
+   "running total, int32": {
+    "outcome": "wrap",
+    "raw": -1073741824,
+    "warned": false
+   }
+  },
+  "pyarrow checked": {
+   "int32 <- 2,147,483,648": {
+    "outcome": "error",
+    "raw": "ArrowInvalid: Integer value 2147483648 not in range: -2147483648 to 2147483647",
+    "warned": false
+   },
+   "int32 <- -2,147,483,649": {
+    "outcome": "error",
+    "raw": "ArrowInvalid: Integer value -2147483649 not in range: -2147483648 to 2147483647",
+    "warned": false
+   },
+   "uint32 <- -1": {
+    "outcome": "error",
+    "raw": "ArrowInvalid: Integer value -1 not in range: 0 to 4294967295",
+    "warned": false
+   },
+   "uint64 <- -1": {
+    "outcome": "error",
+    "raw": "ArrowInvalid: Integer value -1 not in range: 0 to 9223372036854775807",
+    "warned": false
+   },
+   "int64 <- 2^63": {
+    "outcome": "error",
+    "raw": "OverflowError: Python int too large to convert to C long",
+    "warned": false
+   },
+   "int32 <- 3.0e9 (float)": {
+    "outcome": "error",
+    "raw": "ArrowInvalid: Float value 3e+09 was truncated converting to int32",
+    "warned": false
+   },
+   "int64 <- 1e19 (float)": {
+    "outcome": "error",
+    "raw": "ArrowInvalid: Float value 1e+19 was truncated converting to int64",
+    "warned": false
+   },
+   "int64 <- NaN (float)": {
+    "outcome": "error",
+    "raw": "ArrowInvalid: Float value nan was truncated converting to int64",
+    "warned": false
+   },
+   "int32 max + 1": {
+    "outcome": "error",
+    "raw": "ArrowInvalid: overflow",
+    "warned": false
+   },
+   "int64 max + 1": {
+    "outcome": "error",
+    "raw": "ArrowInvalid: overflow",
+    "warned": false
+   },
+   "sum of int32 past 2^31": {
+    "outcome": "exact",
+    "raw": 3221225472,
+    "warned": false
+   },
+   "sum of int64 past 2^63": {
+    "outcome": "wrap",
+    "raw": -4611686018427387904,
+    "warned": false
+   },
+   "running total, int32": {
+    "outcome": "error",
+    "raw": "ArrowInvalid: overflow",
+    "warned": false
+   }
+  },
+  "polars": {
+   "int32 <- 2,147,483,648": {
+    "outcome": "error",
+    "raw": "InvalidOperationError: conversion from `i64` to `i32` failed in column '' for 1 out of 1 values: [2147483648]",
+    "warned": false
+   },
+   "int32 <- -2,147,483,649": {
+    "outcome": "error",
+    "raw": "InvalidOperationError: conversion from `i64` to `i32` failed in column '' for 1 out of 1 values: [-2147483649]",
+    "warned": false
+   },
+   "uint32 <- -1": {
+    "outcome": "error",
+    "raw": "InvalidOperationError: conversion from `i64` to `u32` failed in column '' for 1 out of 1 values: [-1]",
+    "warned": false
+   },
+   "uint64 <- -1": {
+    "outcome": "error",
+    "raw": "InvalidOperationError: conversion from `i64` to `u64` failed in column '' for 1 out of 1 values: [-1]",
+    "warned": false
+   },
+   "int64 <- 2^63": {
+    "outcome": "error",
+    "raw": "InvalidOperationError: conversion from `u64` to `i64` failed in column '' for 1 out of 1 values: [922337203685477",
+    "warned": false
+   },
+   "int32 <- 3.0e9 (float)": {
+    "outcome": "error",
+    "raw": "InvalidOperationError: conversion from `f64` to `i32` failed in column '' for 1 out of 1 values: [3.0000e9]",
+    "warned": false
+   },
+   "int64 <- 1e19 (float)": {
+    "outcome": "error",
+    "raw": "InvalidOperationError: conversion from `f64` to `i64` failed in column '' for 1 out of 1 values: [1.0000e19]",
+    "warned": false
+   },
+   "int64 <- NaN (float)": {
+    "outcome": "error",
+    "raw": "InvalidOperationError: conversion from `f64` to `i64` failed in column '' for 1 out of 1 values: [NaN]",
+    "warned": false
+   },
+   "int32 max + 1": {
+    "outcome": "wrap",
+    "raw": -2147483648,
+    "warned": false
+   },
+   "int64 max + 1": {
+    "outcome": "wrap",
+    "raw": -9223372036854775808,
+    "warned": false
+   },
+   "sum of int32 past 2^31": {
+    "outcome": "wrap",
+    "raw": -1073741824,
+    "warned": false
+   },
+   "sum of int64 past 2^63": {
+    "outcome": "wrap",
+    "raw": -4611686018427387904,
+    "warned": false
+   },
+   "running total, int32": {
+    "outcome": "wrap",
+    "raw": -1073741824,
+    "warned": false
+   }
+  },
+  "polars strict=False": {
+   "int32 <- 2,147,483,648": {
+    "outcome": "null",
+    "raw": null,
+    "warned": false
+   },
+   "int32 <- -2,147,483,649": {
+    "outcome": "null",
+    "raw": null,
+    "warned": false
+   },
+   "uint32 <- -1": {
+    "outcome": "null",
+    "raw": null,
+    "warned": false
+   },
+   "uint64 <- -1": {
+    "outcome": "null",
+    "raw": null,
+    "warned": false
+   },
+   "int64 <- 2^63": {
+    "outcome": "null",
+    "raw": null,
+    "warned": false
+   },
+   "int32 <- 3.0e9 (float)": {
+    "outcome": "null",
+    "raw": null,
+    "warned": false
+   },
+   "int64 <- 1e19 (float)": {
+    "outcome": "null",
+    "raw": null,
+    "warned": false
+   },
+   "int64 <- NaN (float)": {
+    "outcome": "null",
+    "raw": null,
+    "warned": false
+   },
+   "int32 max + 1": {
+    "outcome": "wrap",
+    "raw": -2147483648,
+    "warned": false
+   },
+   "int64 max + 1": {
+    "outcome": "wrap",
+    "raw": -9223372036854775808,
+    "warned": false
+   },
+   "sum of int32 past 2^31": {
+    "outcome": "wrap",
+    "raw": -1073741824,
+    "warned": false
+   },
+   "sum of int64 past 2^63": {
+    "outcome": "wrap",
+    "raw": -4611686018427387904,
+    "warned": false
+   },
+   "running total, int32": {
+    "outcome": "wrap",
+    "raw": -1073741824,
+    "warned": false
+   }
+  },
+  "Node typed arrays": {
+   "int32 <- 2,147,483,648": {
+    "outcome": "wrap",
+    "raw": -2147483648,
+    "warned": false
+   },
+   "int32 <- -2,147,483,649": {
+    "outcome": "wrap",
+    "raw": 2147483647,
+    "warned": false
+   },
+   "uint32 <- -1": {
+    "outcome": "wrap",
+    "raw": 4294967295,
+    "warned": false
+   },
+   "uint64 <- -1": {
+    "outcome": "wrap",
+    "raw": 18446744073709551615,
+    "warned": false
+   },
+   "int64 <- 2^63": {
+    "outcome": "wrap",
+    "raw": -9223372036854775808,
+    "warned": false
+   },
+   "int32 <- 3.0e9 (float)": {
+    "outcome": "wrap",
+    "raw": -1294967296,
+    "warned": false
+   },
+   "int64 <- 1e19 (float)": {
+    "outcome": "error",
+    "raw": "TypeError: TypeError: Cannot convert 10000000000000000000 to a BigInt",
+    "warned": false
+   },
+   "int64 <- NaN (float)": {
+    "outcome": "error",
+    "raw": "TypeError: TypeError: Cannot convert NaN to a BigInt",
+    "warned": false
+   },
+   "int32 max + 1": {
+    "outcome": "n/a",
+    "raw": null,
+    "warned": false
+   },
+   "int64 max + 1": {
+    "outcome": "n/a",
+    "raw": null,
+    "warned": false
+   },
+   "sum of int32 past 2^31": {
+    "outcome": "n/a",
+    "raw": null,
+    "warned": false
+   },
+   "sum of int64 past 2^63": {
+    "outcome": "n/a",
+    "raw": null,
+    "warned": false
+   },
+   "running total, int32": {
+    "outcome": "n/a",
+    "raw": null,
+    "warned": false
+   }
+  },
+  "SQLite": {
+   "int32 <- 2,147,483,648": {
+    "outcome": "exact",
+    "raw": 2147483648,
+    "warned": false
+   },
+   "int32 <- -2,147,483,649": {
+    "outcome": "exact",
+    "raw": -2147483649,
+    "warned": false
+   },
+   "uint32 <- -1": {
+    "outcome": "n/a",
+    "raw": null,
+    "warned": false
+   },
+   "uint64 <- -1": {
+    "outcome": "n/a",
+    "raw": null,
+    "warned": false
+   },
+   "int64 <- 2^63": {
+    "outcome": "float",
+    "raw": 9.223372036854776e+18,
+    "warned": false
+   },
+   "int32 <- 3.0e9 (float)": {
+    "outcome": "exact",
+    "raw": 3000000000,
+    "warned": false
+   },
+   "int64 <- 1e19 (float)": {
+    "outcome": "float",
+    "raw": 1e+19,
+    "warned": false
+   },
+   "int64 <- NaN (float)": {
+    "outcome": "null",
+    "raw": null,
+    "warned": false
+   },
+   "int32 max + 1": {
+    "outcome": "exact",
+    "raw": 2147483648,
+    "warned": false
+   },
+   "int64 max + 1": {
+    "outcome": "float",
+    "raw": 9.223372036854776e+18,
+    "warned": false
+   },
+   "sum of int32 past 2^31": {
+    "outcome": "exact",
+    "raw": 3221225472,
+    "warned": false
+   },
+   "sum of int64 past 2^63": {
+    "outcome": "error",
+    "raw": "OperationalError: integer overflow",
+    "warned": false
+   },
+   "running total, int32": {
+    "outcome": "exact",
+    "raw": 3221225472,
+    "warned": false
+   }
+  },
+  "DuckDB": {
+   "int32 <- 2,147,483,648": {
+    "outcome": "error",
+    "raw": "ConversionException: Conversion Error: Type INT64 with value 2147483648 can't be cast because the value is out ",
+    "warned": false
+   },
+   "int32 <- -2,147,483,649": {
+    "outcome": "error",
+    "raw": "ConversionException: Conversion Error: Type INT64 with value -2147483649 can't be cast because the value is out",
+    "warned": false
+   },
+   "uint32 <- -1": {
+    "outcome": "error",
+    "raw": "ConversionException: Conversion Error: Type INT32 with value -1 can't be cast because the value is out of range",
+    "warned": false
+   },
+   "uint64 <- -1": {
+    "outcome": "error",
+    "raw": "ConversionException: Conversion Error: Type INT32 with value -1 can't be cast because the value is out of range",
+    "warned": false
+   },
+   "int64 <- 2^63": {
+    "outcome": "error",
+    "raw": "ConversionException: Conversion Error: Type INT128 with value 9223372036854775808 can't be cast because the val",
+    "warned": false
+   },
+   "int32 <- 3.0e9 (float)": {
+    "outcome": "error",
+    "raw": "ConversionException: Conversion Error: Type DOUBLE with value 3000000000.0 can't be cast because the value is o",
+    "warned": false
+   },
+   "int64 <- 1e19 (float)": {
+    "outcome": "error",
+    "raw": "ConversionException: Conversion Error: Type DOUBLE with value 1e+19 can't be cast because the value is out of r",
+    "warned": false
+   },
+   "int64 <- NaN (float)": {
+    "outcome": "error",
+    "raw": "ConversionException: Conversion Error: Type DOUBLE with value nan can't be cast because the value is out of ran",
+    "warned": false
+   },
+   "int32 max + 1": {
+    "outcome": "error",
+    "raw": "OutOfRangeException: Out of Range Error: Overflow in addition of INT32 (2147483647 + 1)!",
+    "warned": false
+   },
+   "int64 max + 1": {
+    "outcome": "error",
+    "raw": "OutOfRangeException: Out of Range Error: Overflow in addition of INT64 (9223372036854775807 + 1)!",
+    "warned": false
+   },
+   "sum of int32 past 2^31": {
+    "outcome": "exact",
+    "raw": 3221225472,
+    "warned": false
+   },
+   "sum of int64 past 2^63": {
+    "outcome": "exact",
+    "raw": 13835058055282163712,
+    "warned": false
+   },
+   "running total, int32": {
+    "outcome": "exact",
+    "raw": 3221225472,
+    "warned": false
+   }
+  },
+  "PostgreSQL": {
+   "int32 <- 2,147,483,648": {
+    "outcome": "error",
+    "raw": "NumericValueOutOfRange: integer out of range",
+    "warned": false
+   },
+   "int32 <- -2,147,483,649": {
+    "outcome": "error",
+    "raw": "NumericValueOutOfRange: integer out of range",
+    "warned": false
+   },
+   "uint32 <- -1": {
+    "outcome": "n/a",
+    "raw": null,
+    "warned": false
+   },
+   "uint64 <- -1": {
+    "outcome": "n/a",
+    "raw": null,
+    "warned": false
+   },
+   "int64 <- 2^63": {
+    "outcome": "error",
+    "raw": "NumericValueOutOfRange: bigint out of range",
+    "warned": false
+   },
+   "int32 <- 3.0e9 (float)": {
+    "outcome": "error",
+    "raw": "NumericValueOutOfRange: integer out of range",
+    "warned": false
+   },
+   "int64 <- 1e19 (float)": {
+    "outcome": "error",
+    "raw": "NumericValueOutOfRange: bigint out of range",
+    "warned": false
+   },
+   "int64 <- NaN (float)": {
+    "outcome": "error",
+    "raw": "NumericValueOutOfRange: bigint out of range",
+    "warned": false
+   },
+   "int32 max + 1": {
+    "outcome": "error",
+    "raw": "NumericValueOutOfRange: integer out of range",
+    "warned": false
+   },
+   "int64 max + 1": {
+    "outcome": "error",
+    "raw": "NumericValueOutOfRange: bigint out of range",
+    "warned": false
+   },
+   "sum of int32 past 2^31": {
+    "outcome": "exact",
+    "raw": 3221225472,
+    "warned": false
+   },
+   "sum of int64 past 2^63": {
+    "outcome": "exact",
+    "raw": 13835058055282163712,
+    "warned": false
+   },
+   "running total, int32": {
+    "outcome": "exact",
+    "raw": 3221225472,
+    "warned": false
+   }
+  },
+  "MySQL strict": {
+   "int32 <- 2,147,483,648": {
+    "outcome": "error",
+    "raw": "DataError: (1264, '')",
+    "warned": false
+   },
+   "int32 <- -2,147,483,649": {
+    "outcome": "error",
+    "raw": "DataError: (1264, '')",
+    "warned": false
+   },
+   "uint32 <- -1": {
+    "outcome": "error",
+    "raw": "DataError: (1264, '')",
+    "warned": false
+   },
+   "uint64 <- -1": {
+    "outcome": "error",
+    "raw": "DataError: (1264, '')",
+    "warned": false
+   },
+   "int64 <- 2^63": {
+    "outcome": "error",
+    "raw": "DataError: (1264, '')",
+    "warned": false
+   },
+   "int32 <- 3.0e9 (float)": {
+    "outcome": "error",
+    "raw": "DataError: (1264, '')",
+    "warned": false
+   },
+   "int64 <- 1e19 (float)": {
+    "outcome": "error",
+    "raw": "DataError: (1264, '')",
+    "warned": false
+   },
+   "int64 <- NaN (float)": {
+    "outcome": "n/a",
+    "raw": null,
+    "warned": false
+   },
+   "int32 max + 1": {
+    "outcome": "exact",
+    "raw": 2147483648,
+    "warned": false
+   },
+   "int64 max + 1": {
+    "outcome": "error",
+    "raw": "OperationalError: (1690, 'Unknown error 1690')",
+    "warned": false
+   },
+   "sum of int32 past 2^31": {
+    "outcome": "exact",
+    "raw": 3221225472,
+    "warned": false
+   },
+   "sum of int64 past 2^63": {
+    "outcome": "exact",
+    "raw": 13835058055282163712,
+    "warned": false
+   },
+   "running total, int32": {
+    "outcome": "n/a",
+    "raw": null,
+    "warned": false
+   }
+  },
+  "MySQL sql_mode=''": {
+   "int32 <- 2,147,483,648": {
+    "outcome": "saturate",
+    "raw": 2147483647,
+    "warned": true
+   },
+   "int32 <- -2,147,483,649": {
+    "outcome": "saturate",
+    "raw": -2147483648,
+    "warned": true
+   },
+   "uint32 <- -1": {
+    "outcome": "saturate",
+    "raw": 0,
+    "warned": true
+   },
+   "uint64 <- -1": {
+    "outcome": "saturate",
+    "raw": 0,
+    "warned": true
+   },
+   "int64 <- 2^63": {
+    "outcome": "saturate",
+    "raw": 9223372036854775807,
+    "warned": true
+   },
+   "int32 <- 3.0e9 (float)": {
+    "outcome": "saturate",
+    "raw": 2147483647,
+    "warned": true
+   },
+   "int64 <- 1e19 (float)": {
+    "outcome": "saturate",
+    "raw": 9223372036854775807,
+    "warned": true
+   },
+   "int64 <- NaN (float)": {
+    "outcome": "n/a",
+    "raw": null,
+    "warned": false
+   },
+   "int32 max + 1": {
+    "outcome": "exact",
+    "raw": 2147483648,
+    "warned": false
+   },
+   "int64 max + 1": {
+    "outcome": "error",
+    "raw": "OperationalError: (1690, 'Unknown error 1690')",
+    "warned": false
+   },
+   "sum of int32 past 2^31": {
+    "outcome": "exact",
+    "raw": 3221225472,
+    "warned": false
+   },
+   "sum of int64 past 2^63": {
+    "outcome": "exact",
+    "raw": 13835058055282163712,
+    "warned": false
+   },
+   "running total, int32": {
+    "outcome": "n/a",
+    "raw": null,
+    "warned": false
+   }
+  }
+ },
+ "extras": {
+  "mysql_strict_cast_minus1_unsigned": 18446744073709551615,
+  "mysql_strict_int_plus_1_type": "BIGINT arithmetic",
+  "pyarrow_infer_2_63": "OverflowError: Python int too large to convert to C long"
+ },
+ "scenario": {
+  "Python int": {
+   "sites": 300,
+   "over": 67,
+   "total": {
+    "exact": 300
+   },
+   "running": {
+    "wrong": 0,
+    "went_negative": 0,
+    "error": 0,
+    "first_wrong_day": null
+   },
+   "load": {
+    "exact": 300
+   }
+  },
+  "ctypes": {
+   "sites": 300,
+   "over": 67,
+   "total": {
+    "n/a": 300
+   },
+   "running": {
+    "n/a": 300
+   },
+   "load": {
+    "exact": 233,
+    "wrap": 67
+   }
+  },
+  "struct.pack": {
+   "sites": 300,
+   "over": 67,
+   "total": {
+    "n/a": 300
+   },
+   "running": {
+    "n/a": 300
+   },
+   "load": {
+    "exact": 233,
+    "error": 67
+   }
+  },
+  "numpy": {
+   "sites": 300,
+   "over": 67,
+   "total": {
+    "exact": 300
+   },
+   "running": {
+    "wrong": 0,
+    "went_negative": 0,
+    "error": 0,
+    "first_wrong_day": null
+   },
+   "load": {
+    "exact": 233,
+    "wrap": 67
+   }
+  },
+  "pandas": {
+   "sites": 300,
+   "over": 67,
+   "total": {
+    "exact": 300
+   },
+   "running": {
+    "wrong": 0,
+    "went_negative": 0,
+    "error": 0,
+    "first_wrong_day": null
+   },
+   "load": {
+    "exact": 233,
+    "wrap": 67
+   }
+  },
+  "pandas nullable": {
+   "sites": 300,
+   "over": 67,
+   "total": {
+    "exact": 300
+   },
+   "running": {
+    "wrong": 0,
+    "went_negative": 0,
+    "error": 0,
+    "first_wrong_day": null
+   },
+   "load": {
+    "error (whole load)": 300
+   }
+  },
+  "pyarrow": {
+   "sites": 300,
+   "over": 67,
+   "total": {
+    "exact": 300
+   },
+   "running": {
+    "wrong": 67,
+    "went_negative": 67,
+    "error": 0,
+    "first_wrong_day": 274
+   },
+   "load": {
+    "error (whole load)": 300
+   }
+  },
+  "pyarrow checked": {
+   "sites": 300,
+   "over": 67,
+   "total": {
+    "exact": 300
+   },
+   "running": {
+    "wrong": 0,
+    "went_negative": 0,
+    "error": 67,
+    "first_wrong_day": null
+   },
+   "load": {
+    "error (whole load)": 300
+   }
+  },
+  "polars": {
+   "sites": 300,
+   "over": 67,
+   "total": {
+    "exact": 233,
+    "wrap": 67
+   },
+   "running": {
+    "wrong": 67,
+    "went_negative": 67,
+    "error": 0,
+    "first_wrong_day": 274
+   },
+   "load": {
+    "error (whole load)": 300
+   }
+  },
+  "polars strict=False": {
+   "sites": 300,
+   "over": 67,
+   "total": {
+    "exact": 233,
+    "wrap": 67
+   },
+   "running": {
+    "wrong": 67,
+    "went_negative": 67,
+    "error": 0,
+    "first_wrong_day": 274
+   },
+   "load": {
+    "exact": 233,
+    "null": 67
+   }
+  },
+  "Node typed arrays": {
+   "sites": 300,
+   "over": 67,
+   "total": {
+    "n/a": 300
+   },
+   "running": {
+    "n/a": 300
+   },
+   "load": {
+    "exact": 233,
+    "wrap": 67
+   }
+  },
+  "SQLite": {
+   "sites": 300,
+   "over": 67,
+   "total": {
+    "exact": 300
+   },
+   "running": {
+    "wrong": 0,
+    "went_negative": 0,
+    "error": 0,
+    "first_wrong_day": null
+   },
+   "load": {
+    "exact": 300
+   }
+  },
+  "DuckDB": {
+   "sites": 300,
+   "over": 67,
+   "total": {
+    "exact": 300
+   },
+   "running": {
+    "wrong": 0,
+    "went_negative": 0,
+    "error": 0,
+    "first_wrong_day": null
+   },
+   "load": {
+    "error (whole load)": 300
+   }
+  },
+  "PostgreSQL": {
+   "sites": 300,
+   "over": 67,
+   "total": {
+    "exact": 300
+   },
+   "running": {
+    "wrong": 0,
+    "went_negative": 0,
+    "error": 0,
+    "first_wrong_day": null
+   },
+   "load": {
+    "error (whole load)": 300
+   }
+  },
+  "MySQL strict": {
+   "sites": 300,
+   "over": 67,
+   "total": {
+    "exact": 300
+   },
+   "running": {
+    "n/a": 300
+   },
+   "load": {
+    "error (whole load)": 300
+   }
+  },
+  "MySQL sql_mode=''": {
+   "sites": 300,
+   "over": 67,
+   "total": {
+    "exact": 300
+   },
+   "running": {
+    "n/a": 300
+   },
+   "load": {
+    "exact": 233,
+    "saturate": 67
+   }
+  }
+ },
+ "seeds": {
+  "Python int": [
+   {
+    "sites": 300,
+    "over": 29,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 49,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 55,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 65,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 51,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 62,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 40,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 61,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 60,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 36,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 48,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 53,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 59,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 61,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 63,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 53,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 47,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 52,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 58,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 43,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 45,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 54,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 61,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 46,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 55,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 56,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 59,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 53,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 55,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 54,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 300
+    }
+   }
+  ],
+  "ctypes": [
+   {
+    "sites": 300,
+    "over": 29,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 271,
+     "wrap": 29
+    }
+   },
+   {
+    "sites": 300,
+    "over": 49,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 251,
+     "wrap": 49
+    }
+   },
+   {
+    "sites": 300,
+    "over": 55,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 245,
+     "wrap": 55
+    }
+   },
+   {
+    "sites": 300,
+    "over": 65,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 235,
+     "wrap": 65
+    }
+   },
+   {
+    "sites": 300,
+    "over": 51,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 249,
+     "wrap": 51
+    }
+   },
+   {
+    "sites": 300,
+    "over": 62,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 238,
+     "wrap": 62
+    }
+   },
+   {
+    "sites": 300,
+    "over": 40,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 260,
+     "wrap": 40
+    }
+   },
+   {
+    "sites": 300,
+    "over": 61,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 239,
+     "wrap": 61
+    }
+   },
+   {
+    "sites": 300,
+    "over": 60,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 240,
+     "wrap": 60
+    }
+   },
+   {
+    "sites": 300,
+    "over": 36,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 264,
+     "wrap": 36
+    }
+   },
+   {
+    "sites": 300,
+    "over": 48,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 252,
+     "wrap": 48
+    }
+   },
+   {
+    "sites": 300,
+    "over": 53,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 247,
+     "wrap": 53
+    }
+   },
+   {
+    "sites": 300,
+    "over": 59,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 241,
+     "wrap": 59
+    }
+   },
+   {
+    "sites": 300,
+    "over": 61,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 239,
+     "wrap": 61
+    }
+   },
+   {
+    "sites": 300,
+    "over": 63,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 237,
+     "wrap": 63
+    }
+   },
+   {
+    "sites": 300,
+    "over": 53,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 247,
+     "wrap": 53
+    }
+   },
+   {
+    "sites": 300,
+    "over": 47,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 253,
+     "wrap": 47
+    }
+   },
+   {
+    "sites": 300,
+    "over": 52,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 248,
+     "wrap": 52
+    }
+   },
+   {
+    "sites": 300,
+    "over": 58,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 242,
+     "wrap": 58
+    }
+   },
+   {
+    "sites": 300,
+    "over": 43,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 257,
+     "wrap": 43
+    }
+   },
+   {
+    "sites": 300,
+    "over": 45,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 255,
+     "wrap": 45
+    }
+   },
+   {
+    "sites": 300,
+    "over": 54,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 246,
+     "wrap": 54
+    }
+   },
+   {
+    "sites": 300,
+    "over": 61,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 239,
+     "wrap": 61
+    }
+   },
+   {
+    "sites": 300,
+    "over": 46,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 254,
+     "wrap": 46
+    }
+   },
+   {
+    "sites": 300,
+    "over": 55,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 245,
+     "wrap": 55
+    }
+   },
+   {
+    "sites": 300,
+    "over": 56,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 244,
+     "wrap": 56
+    }
+   },
+   {
+    "sites": 300,
+    "over": 59,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 241,
+     "wrap": 59
+    }
+   },
+   {
+    "sites": 300,
+    "over": 53,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 247,
+     "wrap": 53
+    }
+   },
+   {
+    "sites": 300,
+    "over": 55,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 245,
+     "wrap": 55
+    }
+   },
+   {
+    "sites": 300,
+    "over": 54,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 246,
+     "wrap": 54
+    }
+   }
+  ],
+  "struct.pack": [
+   {
+    "sites": 300,
+    "over": 29,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 271,
+     "error": 29
+    }
+   },
+   {
+    "sites": 300,
+    "over": 49,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 251,
+     "error": 49
+    }
+   },
+   {
+    "sites": 300,
+    "over": 55,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 245,
+     "error": 55
+    }
+   },
+   {
+    "sites": 300,
+    "over": 65,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 235,
+     "error": 65
+    }
+   },
+   {
+    "sites": 300,
+    "over": 51,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 249,
+     "error": 51
+    }
+   },
+   {
+    "sites": 300,
+    "over": 62,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 238,
+     "error": 62
+    }
+   },
+   {
+    "sites": 300,
+    "over": 40,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 260,
+     "error": 40
+    }
+   },
+   {
+    "sites": 300,
+    "over": 61,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 239,
+     "error": 61
+    }
+   },
+   {
+    "sites": 300,
+    "over": 60,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 240,
+     "error": 60
+    }
+   },
+   {
+    "sites": 300,
+    "over": 36,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 264,
+     "error": 36
+    }
+   },
+   {
+    "sites": 300,
+    "over": 48,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 252,
+     "error": 48
+    }
+   },
+   {
+    "sites": 300,
+    "over": 53,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 247,
+     "error": 53
+    }
+   },
+   {
+    "sites": 300,
+    "over": 59,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 241,
+     "error": 59
+    }
+   },
+   {
+    "sites": 300,
+    "over": 61,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 239,
+     "error": 61
+    }
+   },
+   {
+    "sites": 300,
+    "over": 63,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 237,
+     "error": 63
+    }
+   },
+   {
+    "sites": 300,
+    "over": 53,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 247,
+     "error": 53
+    }
+   },
+   {
+    "sites": 300,
+    "over": 47,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 253,
+     "error": 47
+    }
+   },
+   {
+    "sites": 300,
+    "over": 52,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 248,
+     "error": 52
+    }
+   },
+   {
+    "sites": 300,
+    "over": 58,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 242,
+     "error": 58
+    }
+   },
+   {
+    "sites": 300,
+    "over": 43,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 257,
+     "error": 43
+    }
+   },
+   {
+    "sites": 300,
+    "over": 45,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 255,
+     "error": 45
+    }
+   },
+   {
+    "sites": 300,
+    "over": 54,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 246,
+     "error": 54
+    }
+   },
+   {
+    "sites": 300,
+    "over": 61,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 239,
+     "error": 61
+    }
+   },
+   {
+    "sites": 300,
+    "over": 46,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 254,
+     "error": 46
+    }
+   },
+   {
+    "sites": 300,
+    "over": 55,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 245,
+     "error": 55
+    }
+   },
+   {
+    "sites": 300,
+    "over": 56,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 244,
+     "error": 56
+    }
+   },
+   {
+    "sites": 300,
+    "over": 59,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 241,
+     "error": 59
+    }
+   },
+   {
+    "sites": 300,
+    "over": 53,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 247,
+     "error": 53
+    }
+   },
+   {
+    "sites": 300,
+    "over": 55,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 245,
+     "error": 55
+    }
+   },
+   {
+    "sites": 300,
+    "over": 54,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 246,
+     "error": 54
+    }
+   }
+  ],
+  "numpy": [
+   {
+    "sites": 300,
+    "over": 29,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 271,
+     "wrap": 29
+    }
+   },
+   {
+    "sites": 300,
+    "over": 49,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 251,
+     "wrap": 49
+    }
+   },
+   {
+    "sites": 300,
+    "over": 55,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 245,
+     "wrap": 55
+    }
+   },
+   {
+    "sites": 300,
+    "over": 65,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 235,
+     "wrap": 65
+    }
+   },
+   {
+    "sites": 300,
+    "over": 51,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 249,
+     "wrap": 51
+    }
+   },
+   {
+    "sites": 300,
+    "over": 62,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 238,
+     "wrap": 62
+    }
+   },
+   {
+    "sites": 300,
+    "over": 40,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 260,
+     "wrap": 40
+    }
+   },
+   {
+    "sites": 300,
+    "over": 61,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 239,
+     "wrap": 61
+    }
+   },
+   {
+    "sites": 300,
+    "over": 60,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 240,
+     "wrap": 60
+    }
+   },
+   {
+    "sites": 300,
+    "over": 36,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 264,
+     "wrap": 36
+    }
+   },
+   {
+    "sites": 300,
+    "over": 48,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 252,
+     "wrap": 48
+    }
+   },
+   {
+    "sites": 300,
+    "over": 53,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 247,
+     "wrap": 53
+    }
+   },
+   {
+    "sites": 300,
+    "over": 59,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 241,
+     "wrap": 59
+    }
+   },
+   {
+    "sites": 300,
+    "over": 61,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 239,
+     "wrap": 61
+    }
+   },
+   {
+    "sites": 300,
+    "over": 63,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 237,
+     "wrap": 63
+    }
+   },
+   {
+    "sites": 300,
+    "over": 53,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 247,
+     "wrap": 53
+    }
+   },
+   {
+    "sites": 300,
+    "over": 47,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 253,
+     "wrap": 47
+    }
+   },
+   {
+    "sites": 300,
+    "over": 52,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 248,
+     "wrap": 52
+    }
+   },
+   {
+    "sites": 300,
+    "over": 58,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 242,
+     "wrap": 58
+    }
+   },
+   {
+    "sites": 300,
+    "over": 43,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 257,
+     "wrap": 43
+    }
+   },
+   {
+    "sites": 300,
+    "over": 45,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 255,
+     "wrap": 45
+    }
+   },
+   {
+    "sites": 300,
+    "over": 54,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 246,
+     "wrap": 54
+    }
+   },
+   {
+    "sites": 300,
+    "over": 61,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 239,
+     "wrap": 61
+    }
+   },
+   {
+    "sites": 300,
+    "over": 46,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 254,
+     "wrap": 46
+    }
+   },
+   {
+    "sites": 300,
+    "over": 55,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 245,
+     "wrap": 55
+    }
+   },
+   {
+    "sites": 300,
+    "over": 56,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 244,
+     "wrap": 56
+    }
+   },
+   {
+    "sites": 300,
+    "over": 59,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 241,
+     "wrap": 59
+    }
+   },
+   {
+    "sites": 300,
+    "over": 53,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 247,
+     "wrap": 53
+    }
+   },
+   {
+    "sites": 300,
+    "over": 55,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 245,
+     "wrap": 55
+    }
+   },
+   {
+    "sites": 300,
+    "over": 54,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 246,
+     "wrap": 54
+    }
+   }
+  ],
+  "pandas": [
+   {
+    "sites": 300,
+    "over": 29,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 271,
+     "wrap": 29
+    }
+   },
+   {
+    "sites": 300,
+    "over": 49,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 251,
+     "wrap": 49
+    }
+   },
+   {
+    "sites": 300,
+    "over": 55,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 245,
+     "wrap": 55
+    }
+   },
+   {
+    "sites": 300,
+    "over": 65,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 235,
+     "wrap": 65
+    }
+   },
+   {
+    "sites": 300,
+    "over": 51,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 249,
+     "wrap": 51
+    }
+   },
+   {
+    "sites": 300,
+    "over": 62,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 238,
+     "wrap": 62
+    }
+   },
+   {
+    "sites": 300,
+    "over": 40,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 260,
+     "wrap": 40
+    }
+   },
+   {
+    "sites": 300,
+    "over": 61,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 239,
+     "wrap": 61
+    }
+   },
+   {
+    "sites": 300,
+    "over": 60,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 240,
+     "wrap": 60
+    }
+   },
+   {
+    "sites": 300,
+    "over": 36,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 264,
+     "wrap": 36
+    }
+   },
+   {
+    "sites": 300,
+    "over": 48,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 252,
+     "wrap": 48
+    }
+   },
+   {
+    "sites": 300,
+    "over": 53,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 247,
+     "wrap": 53
+    }
+   },
+   {
+    "sites": 300,
+    "over": 59,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 241,
+     "wrap": 59
+    }
+   },
+   {
+    "sites": 300,
+    "over": 61,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 239,
+     "wrap": 61
+    }
+   },
+   {
+    "sites": 300,
+    "over": 63,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 237,
+     "wrap": 63
+    }
+   },
+   {
+    "sites": 300,
+    "over": 53,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 247,
+     "wrap": 53
+    }
+   },
+   {
+    "sites": 300,
+    "over": 47,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 253,
+     "wrap": 47
+    }
+   },
+   {
+    "sites": 300,
+    "over": 52,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 248,
+     "wrap": 52
+    }
+   },
+   {
+    "sites": 300,
+    "over": 58,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 242,
+     "wrap": 58
+    }
+   },
+   {
+    "sites": 300,
+    "over": 43,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 257,
+     "wrap": 43
+    }
+   },
+   {
+    "sites": 300,
+    "over": 45,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 255,
+     "wrap": 45
+    }
+   },
+   {
+    "sites": 300,
+    "over": 54,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 246,
+     "wrap": 54
+    }
+   },
+   {
+    "sites": 300,
+    "over": 61,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 239,
+     "wrap": 61
+    }
+   },
+   {
+    "sites": 300,
+    "over": 46,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 254,
+     "wrap": 46
+    }
+   },
+   {
+    "sites": 300,
+    "over": 55,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 245,
+     "wrap": 55
+    }
+   },
+   {
+    "sites": 300,
+    "over": 56,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 244,
+     "wrap": 56
+    }
+   },
+   {
+    "sites": 300,
+    "over": 59,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 241,
+     "wrap": 59
+    }
+   },
+   {
+    "sites": 300,
+    "over": 53,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 247,
+     "wrap": 53
+    }
+   },
+   {
+    "sites": 300,
+    "over": 55,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 245,
+     "wrap": 55
+    }
+   },
+   {
+    "sites": 300,
+    "over": 54,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 246,
+     "wrap": 54
+    }
+   }
+  ],
+  "pandas nullable": [
+   {
+    "sites": 300,
+    "over": 29,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 49,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 55,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 65,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 51,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 62,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 40,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 61,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 60,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 36,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 48,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 53,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 59,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 61,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 63,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 53,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 47,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 52,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 58,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 43,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 45,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 54,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 61,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 46,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 55,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 56,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 59,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 53,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 55,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 54,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   }
+  ],
+  "pyarrow": [
+   {
+    "sites": 300,
+    "over": 29,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 29,
+     "went_negative": 29,
+     "error": 0,
+     "first_wrong_day": 225
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 49,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 49,
+     "went_negative": 49,
+     "error": 0,
+     "first_wrong_day": 249
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 55,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 55,
+     "went_negative": 55,
+     "error": 0,
+     "first_wrong_day": 225
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 65,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 65,
+     "went_negative": 65,
+     "error": 0,
+     "first_wrong_day": 247
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 51,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 51,
+     "went_negative": 51,
+     "error": 0,
+     "first_wrong_day": 248
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 62,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 62,
+     "went_negative": 62,
+     "error": 0,
+     "first_wrong_day": 254
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 40,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 40,
+     "went_negative": 40,
+     "error": 0,
+     "first_wrong_day": 269
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 61,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 61,
+     "went_negative": 61,
+     "error": 0,
+     "first_wrong_day": 214
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 60,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 60,
+     "went_negative": 60,
+     "error": 0,
+     "first_wrong_day": 262
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 36,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 36,
+     "went_negative": 36,
+     "error": 0,
+     "first_wrong_day": 281
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 48,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 48,
+     "went_negative": 48,
+     "error": 0,
+     "first_wrong_day": 254
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 53,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 53,
+     "went_negative": 53,
+     "error": 0,
+     "first_wrong_day": 257
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 59,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 59,
+     "went_negative": 59,
+     "error": 0,
+     "first_wrong_day": 243
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 61,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 61,
+     "went_negative": 61,
+     "error": 0,
+     "first_wrong_day": 259
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 63,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 63,
+     "went_negative": 63,
+     "error": 0,
+     "first_wrong_day": 275
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 53,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 53,
+     "went_negative": 53,
+     "error": 0,
+     "first_wrong_day": 252
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 47,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 47,
+     "went_negative": 47,
+     "error": 0,
+     "first_wrong_day": 262
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 52,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 52,
+     "went_negative": 52,
+     "error": 0,
+     "first_wrong_day": 222
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 58,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 58,
+     "went_negative": 58,
+     "error": 0,
+     "first_wrong_day": 270
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 43,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 43,
+     "went_negative": 43,
+     "error": 0,
+     "first_wrong_day": 255
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 45,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 45,
+     "went_negative": 45,
+     "error": 0,
+     "first_wrong_day": 267
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 54,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 54,
+     "went_negative": 54,
+     "error": 0,
+     "first_wrong_day": 245
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 61,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 61,
+     "went_negative": 61,
+     "error": 0,
+     "first_wrong_day": 240
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 46,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 46,
+     "went_negative": 46,
+     "error": 0,
+     "first_wrong_day": 242
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 55,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 55,
+     "went_negative": 55,
+     "error": 0,
+     "first_wrong_day": 212
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 56,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 56,
+     "went_negative": 56,
+     "error": 0,
+     "first_wrong_day": 237
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 59,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 59,
+     "went_negative": 59,
+     "error": 0,
+     "first_wrong_day": 247
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 53,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 53,
+     "went_negative": 53,
+     "error": 0,
+     "first_wrong_day": 269
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 55,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 55,
+     "went_negative": 55,
+     "error": 0,
+     "first_wrong_day": 252
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 54,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 54,
+     "went_negative": 54,
+     "error": 0,
+     "first_wrong_day": 227
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   }
+  ],
+  "pyarrow checked": [
+   {
+    "sites": 300,
+    "over": 29,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 29,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 49,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 49,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 55,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 55,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 65,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 65,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 51,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 51,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 62,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 62,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 40,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 40,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 61,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 61,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 60,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 60,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 36,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 36,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 48,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 48,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 53,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 53,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 59,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 59,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 61,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 61,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 63,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 63,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 53,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 53,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 47,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 47,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 52,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 52,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 58,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 58,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 43,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 43,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 45,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 45,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 54,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 54,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 61,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 61,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 46,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 46,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 55,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 55,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 56,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 56,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 59,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 59,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 53,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 53,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 55,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 55,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 54,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 54,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   }
+  ],
+  "polars": [
+   {
+    "sites": 300,
+    "over": 29,
+    "total": {
+     "exact": 271,
+     "wrap": 29
+    },
+    "running": {
+     "wrong": 29,
+     "went_negative": 29,
+     "error": 0,
+     "first_wrong_day": 225
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 49,
+    "total": {
+     "exact": 251,
+     "wrap": 49
+    },
+    "running": {
+     "wrong": 49,
+     "went_negative": 49,
+     "error": 0,
+     "first_wrong_day": 249
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 55,
+    "total": {
+     "exact": 245,
+     "wrap": 55
+    },
+    "running": {
+     "wrong": 55,
+     "went_negative": 55,
+     "error": 0,
+     "first_wrong_day": 225
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 65,
+    "total": {
+     "exact": 235,
+     "wrap": 65
+    },
+    "running": {
+     "wrong": 65,
+     "went_negative": 65,
+     "error": 0,
+     "first_wrong_day": 247
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 51,
+    "total": {
+     "exact": 249,
+     "wrap": 51
+    },
+    "running": {
+     "wrong": 51,
+     "went_negative": 51,
+     "error": 0,
+     "first_wrong_day": 248
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 62,
+    "total": {
+     "exact": 238,
+     "wrap": 62
+    },
+    "running": {
+     "wrong": 62,
+     "went_negative": 62,
+     "error": 0,
+     "first_wrong_day": 254
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 40,
+    "total": {
+     "exact": 260,
+     "wrap": 40
+    },
+    "running": {
+     "wrong": 40,
+     "went_negative": 40,
+     "error": 0,
+     "first_wrong_day": 269
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 61,
+    "total": {
+     "exact": 239,
+     "wrap": 61
+    },
+    "running": {
+     "wrong": 61,
+     "went_negative": 61,
+     "error": 0,
+     "first_wrong_day": 214
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 60,
+    "total": {
+     "exact": 240,
+     "wrap": 60
+    },
+    "running": {
+     "wrong": 60,
+     "went_negative": 60,
+     "error": 0,
+     "first_wrong_day": 262
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 36,
+    "total": {
+     "exact": 264,
+     "wrap": 36
+    },
+    "running": {
+     "wrong": 36,
+     "went_negative": 36,
+     "error": 0,
+     "first_wrong_day": 281
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 48,
+    "total": {
+     "exact": 252,
+     "wrap": 48
+    },
+    "running": {
+     "wrong": 48,
+     "went_negative": 48,
+     "error": 0,
+     "first_wrong_day": 254
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 53,
+    "total": {
+     "exact": 247,
+     "wrap": 53
+    },
+    "running": {
+     "wrong": 53,
+     "went_negative": 53,
+     "error": 0,
+     "first_wrong_day": 257
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 59,
+    "total": {
+     "exact": 241,
+     "wrap": 59
+    },
+    "running": {
+     "wrong": 59,
+     "went_negative": 59,
+     "error": 0,
+     "first_wrong_day": 243
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 61,
+    "total": {
+     "exact": 239,
+     "wrap": 61
+    },
+    "running": {
+     "wrong": 61,
+     "went_negative": 61,
+     "error": 0,
+     "first_wrong_day": 259
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 63,
+    "total": {
+     "exact": 237,
+     "wrap": 63
+    },
+    "running": {
+     "wrong": 63,
+     "went_negative": 63,
+     "error": 0,
+     "first_wrong_day": 275
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 53,
+    "total": {
+     "exact": 247,
+     "wrap": 53
+    },
+    "running": {
+     "wrong": 53,
+     "went_negative": 53,
+     "error": 0,
+     "first_wrong_day": 252
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 47,
+    "total": {
+     "exact": 253,
+     "wrap": 47
+    },
+    "running": {
+     "wrong": 47,
+     "went_negative": 47,
+     "error": 0,
+     "first_wrong_day": 262
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 52,
+    "total": {
+     "exact": 248,
+     "wrap": 52
+    },
+    "running": {
+     "wrong": 52,
+     "went_negative": 52,
+     "error": 0,
+     "first_wrong_day": 222
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 58,
+    "total": {
+     "exact": 242,
+     "wrap": 58
+    },
+    "running": {
+     "wrong": 58,
+     "went_negative": 58,
+     "error": 0,
+     "first_wrong_day": 270
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 43,
+    "total": {
+     "exact": 257,
+     "wrap": 43
+    },
+    "running": {
+     "wrong": 43,
+     "went_negative": 43,
+     "error": 0,
+     "first_wrong_day": 255
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 45,
+    "total": {
+     "exact": 255,
+     "wrap": 45
+    },
+    "running": {
+     "wrong": 45,
+     "went_negative": 45,
+     "error": 0,
+     "first_wrong_day": 267
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 54,
+    "total": {
+     "exact": 246,
+     "wrap": 54
+    },
+    "running": {
+     "wrong": 54,
+     "went_negative": 54,
+     "error": 0,
+     "first_wrong_day": 245
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 61,
+    "total": {
+     "exact": 239,
+     "wrap": 61
+    },
+    "running": {
+     "wrong": 61,
+     "went_negative": 61,
+     "error": 0,
+     "first_wrong_day": 240
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 46,
+    "total": {
+     "exact": 254,
+     "wrap": 46
+    },
+    "running": {
+     "wrong": 46,
+     "went_negative": 46,
+     "error": 0,
+     "first_wrong_day": 242
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 55,
+    "total": {
+     "exact": 245,
+     "wrap": 55
+    },
+    "running": {
+     "wrong": 55,
+     "went_negative": 55,
+     "error": 0,
+     "first_wrong_day": 212
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 56,
+    "total": {
+     "exact": 244,
+     "wrap": 56
+    },
+    "running": {
+     "wrong": 56,
+     "went_negative": 56,
+     "error": 0,
+     "first_wrong_day": 237
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 59,
+    "total": {
+     "exact": 241,
+     "wrap": 59
+    },
+    "running": {
+     "wrong": 59,
+     "went_negative": 59,
+     "error": 0,
+     "first_wrong_day": 247
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 53,
+    "total": {
+     "exact": 247,
+     "wrap": 53
+    },
+    "running": {
+     "wrong": 53,
+     "went_negative": 53,
+     "error": 0,
+     "first_wrong_day": 269
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 55,
+    "total": {
+     "exact": 245,
+     "wrap": 55
+    },
+    "running": {
+     "wrong": 55,
+     "went_negative": 55,
+     "error": 0,
+     "first_wrong_day": 252
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 54,
+    "total": {
+     "exact": 246,
+     "wrap": 54
+    },
+    "running": {
+     "wrong": 54,
+     "went_negative": 54,
+     "error": 0,
+     "first_wrong_day": 227
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   }
+  ],
+  "polars strict=False": [
+   {
+    "sites": 300,
+    "over": 29,
+    "total": {
+     "exact": 271,
+     "wrap": 29
+    },
+    "running": {
+     "wrong": 29,
+     "went_negative": 29,
+     "error": 0,
+     "first_wrong_day": 225
+    },
+    "load": {
+     "exact": 271,
+     "null": 29
+    }
+   },
+   {
+    "sites": 300,
+    "over": 49,
+    "total": {
+     "exact": 251,
+     "wrap": 49
+    },
+    "running": {
+     "wrong": 49,
+     "went_negative": 49,
+     "error": 0,
+     "first_wrong_day": 249
+    },
+    "load": {
+     "exact": 251,
+     "null": 49
+    }
+   },
+   {
+    "sites": 300,
+    "over": 55,
+    "total": {
+     "exact": 245,
+     "wrap": 55
+    },
+    "running": {
+     "wrong": 55,
+     "went_negative": 55,
+     "error": 0,
+     "first_wrong_day": 225
+    },
+    "load": {
+     "exact": 245,
+     "null": 55
+    }
+   },
+   {
+    "sites": 300,
+    "over": 65,
+    "total": {
+     "exact": 235,
+     "wrap": 65
+    },
+    "running": {
+     "wrong": 65,
+     "went_negative": 65,
+     "error": 0,
+     "first_wrong_day": 247
+    },
+    "load": {
+     "exact": 235,
+     "null": 65
+    }
+   },
+   {
+    "sites": 300,
+    "over": 51,
+    "total": {
+     "exact": 249,
+     "wrap": 51
+    },
+    "running": {
+     "wrong": 51,
+     "went_negative": 51,
+     "error": 0,
+     "first_wrong_day": 248
+    },
+    "load": {
+     "exact": 249,
+     "null": 51
+    }
+   },
+   {
+    "sites": 300,
+    "over": 62,
+    "total": {
+     "exact": 238,
+     "wrap": 62
+    },
+    "running": {
+     "wrong": 62,
+     "went_negative": 62,
+     "error": 0,
+     "first_wrong_day": 254
+    },
+    "load": {
+     "exact": 238,
+     "null": 62
+    }
+   },
+   {
+    "sites": 300,
+    "over": 40,
+    "total": {
+     "exact": 260,
+     "wrap": 40
+    },
+    "running": {
+     "wrong": 40,
+     "went_negative": 40,
+     "error": 0,
+     "first_wrong_day": 269
+    },
+    "load": {
+     "exact": 260,
+     "null": 40
+    }
+   },
+   {
+    "sites": 300,
+    "over": 61,
+    "total": {
+     "exact": 239,
+     "wrap": 61
+    },
+    "running": {
+     "wrong": 61,
+     "went_negative": 61,
+     "error": 0,
+     "first_wrong_day": 214
+    },
+    "load": {
+     "exact": 239,
+     "null": 61
+    }
+   },
+   {
+    "sites": 300,
+    "over": 60,
+    "total": {
+     "exact": 240,
+     "wrap": 60
+    },
+    "running": {
+     "wrong": 60,
+     "went_negative": 60,
+     "error": 0,
+     "first_wrong_day": 262
+    },
+    "load": {
+     "exact": 240,
+     "null": 60
+    }
+   },
+   {
+    "sites": 300,
+    "over": 36,
+    "total": {
+     "exact": 264,
+     "wrap": 36
+    },
+    "running": {
+     "wrong": 36,
+     "went_negative": 36,
+     "error": 0,
+     "first_wrong_day": 281
+    },
+    "load": {
+     "exact": 264,
+     "null": 36
+    }
+   },
+   {
+    "sites": 300,
+    "over": 48,
+    "total": {
+     "exact": 252,
+     "wrap": 48
+    },
+    "running": {
+     "wrong": 48,
+     "went_negative": 48,
+     "error": 0,
+     "first_wrong_day": 254
+    },
+    "load": {
+     "exact": 252,
+     "null": 48
+    }
+   },
+   {
+    "sites": 300,
+    "over": 53,
+    "total": {
+     "exact": 247,
+     "wrap": 53
+    },
+    "running": {
+     "wrong": 53,
+     "went_negative": 53,
+     "error": 0,
+     "first_wrong_day": 257
+    },
+    "load": {
+     "exact": 247,
+     "null": 53
+    }
+   },
+   {
+    "sites": 300,
+    "over": 59,
+    "total": {
+     "exact": 241,
+     "wrap": 59
+    },
+    "running": {
+     "wrong": 59,
+     "went_negative": 59,
+     "error": 0,
+     "first_wrong_day": 243
+    },
+    "load": {
+     "exact": 241,
+     "null": 59
+    }
+   },
+   {
+    "sites": 300,
+    "over": 61,
+    "total": {
+     "exact": 239,
+     "wrap": 61
+    },
+    "running": {
+     "wrong": 61,
+     "went_negative": 61,
+     "error": 0,
+     "first_wrong_day": 259
+    },
+    "load": {
+     "exact": 239,
+     "null": 61
+    }
+   },
+   {
+    "sites": 300,
+    "over": 63,
+    "total": {
+     "exact": 237,
+     "wrap": 63
+    },
+    "running": {
+     "wrong": 63,
+     "went_negative": 63,
+     "error": 0,
+     "first_wrong_day": 275
+    },
+    "load": {
+     "exact": 237,
+     "null": 63
+    }
+   },
+   {
+    "sites": 300,
+    "over": 53,
+    "total": {
+     "exact": 247,
+     "wrap": 53
+    },
+    "running": {
+     "wrong": 53,
+     "went_negative": 53,
+     "error": 0,
+     "first_wrong_day": 252
+    },
+    "load": {
+     "exact": 247,
+     "null": 53
+    }
+   },
+   {
+    "sites": 300,
+    "over": 47,
+    "total": {
+     "exact": 253,
+     "wrap": 47
+    },
+    "running": {
+     "wrong": 47,
+     "went_negative": 47,
+     "error": 0,
+     "first_wrong_day": 262
+    },
+    "load": {
+     "exact": 253,
+     "null": 47
+    }
+   },
+   {
+    "sites": 300,
+    "over": 52,
+    "total": {
+     "exact": 248,
+     "wrap": 52
+    },
+    "running": {
+     "wrong": 52,
+     "went_negative": 52,
+     "error": 0,
+     "first_wrong_day": 222
+    },
+    "load": {
+     "exact": 248,
+     "null": 52
+    }
+   },
+   {
+    "sites": 300,
+    "over": 58,
+    "total": {
+     "exact": 242,
+     "wrap": 58
+    },
+    "running": {
+     "wrong": 58,
+     "went_negative": 58,
+     "error": 0,
+     "first_wrong_day": 270
+    },
+    "load": {
+     "exact": 242,
+     "null": 58
+    }
+   },
+   {
+    "sites": 300,
+    "over": 43,
+    "total": {
+     "exact": 257,
+     "wrap": 43
+    },
+    "running": {
+     "wrong": 43,
+     "went_negative": 43,
+     "error": 0,
+     "first_wrong_day": 255
+    },
+    "load": {
+     "exact": 257,
+     "null": 43
+    }
+   },
+   {
+    "sites": 300,
+    "over": 45,
+    "total": {
+     "exact": 255,
+     "wrap": 45
+    },
+    "running": {
+     "wrong": 45,
+     "went_negative": 45,
+     "error": 0,
+     "first_wrong_day": 267
+    },
+    "load": {
+     "exact": 255,
+     "null": 45
+    }
+   },
+   {
+    "sites": 300,
+    "over": 54,
+    "total": {
+     "exact": 246,
+     "wrap": 54
+    },
+    "running": {
+     "wrong": 54,
+     "went_negative": 54,
+     "error": 0,
+     "first_wrong_day": 245
+    },
+    "load": {
+     "exact": 246,
+     "null": 54
+    }
+   },
+   {
+    "sites": 300,
+    "over": 61,
+    "total": {
+     "exact": 239,
+     "wrap": 61
+    },
+    "running": {
+     "wrong": 61,
+     "went_negative": 61,
+     "error": 0,
+     "first_wrong_day": 240
+    },
+    "load": {
+     "exact": 239,
+     "null": 61
+    }
+   },
+   {
+    "sites": 300,
+    "over": 46,
+    "total": {
+     "exact": 254,
+     "wrap": 46
+    },
+    "running": {
+     "wrong": 46,
+     "went_negative": 46,
+     "error": 0,
+     "first_wrong_day": 242
+    },
+    "load": {
+     "exact": 254,
+     "null": 46
+    }
+   },
+   {
+    "sites": 300,
+    "over": 55,
+    "total": {
+     "exact": 245,
+     "wrap": 55
+    },
+    "running": {
+     "wrong": 55,
+     "went_negative": 55,
+     "error": 0,
+     "first_wrong_day": 212
+    },
+    "load": {
+     "exact": 245,
+     "null": 55
+    }
+   },
+   {
+    "sites": 300,
+    "over": 56,
+    "total": {
+     "exact": 244,
+     "wrap": 56
+    },
+    "running": {
+     "wrong": 56,
+     "went_negative": 56,
+     "error": 0,
+     "first_wrong_day": 237
+    },
+    "load": {
+     "exact": 244,
+     "null": 56
+    }
+   },
+   {
+    "sites": 300,
+    "over": 59,
+    "total": {
+     "exact": 241,
+     "wrap": 59
+    },
+    "running": {
+     "wrong": 59,
+     "went_negative": 59,
+     "error": 0,
+     "first_wrong_day": 247
+    },
+    "load": {
+     "exact": 241,
+     "null": 59
+    }
+   },
+   {
+    "sites": 300,
+    "over": 53,
+    "total": {
+     "exact": 247,
+     "wrap": 53
+    },
+    "running": {
+     "wrong": 53,
+     "went_negative": 53,
+     "error": 0,
+     "first_wrong_day": 269
+    },
+    "load": {
+     "exact": 247,
+     "null": 53
+    }
+   },
+   {
+    "sites": 300,
+    "over": 55,
+    "total": {
+     "exact": 245,
+     "wrap": 55
+    },
+    "running": {
+     "wrong": 55,
+     "went_negative": 55,
+     "error": 0,
+     "first_wrong_day": 252
+    },
+    "load": {
+     "exact": 245,
+     "null": 55
+    }
+   },
+   {
+    "sites": 300,
+    "over": 54,
+    "total": {
+     "exact": 246,
+     "wrap": 54
+    },
+    "running": {
+     "wrong": 54,
+     "went_negative": 54,
+     "error": 0,
+     "first_wrong_day": 227
+    },
+    "load": {
+     "exact": 246,
+     "null": 54
+    }
+   }
+  ],
+  "Node typed arrays": [
+   {
+    "sites": 300,
+    "over": 29,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 271,
+     "wrap": 29
+    }
+   },
+   {
+    "sites": 300,
+    "over": 49,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 251,
+     "wrap": 49
+    }
+   },
+   {
+    "sites": 300,
+    "over": 55,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 245,
+     "wrap": 55
+    }
+   },
+   {
+    "sites": 300,
+    "over": 65,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 235,
+     "wrap": 65
+    }
+   },
+   {
+    "sites": 300,
+    "over": 51,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 249,
+     "wrap": 51
+    }
+   },
+   {
+    "sites": 300,
+    "over": 62,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 238,
+     "wrap": 62
+    }
+   },
+   {
+    "sites": 300,
+    "over": 40,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 260,
+     "wrap": 40
+    }
+   },
+   {
+    "sites": 300,
+    "over": 61,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 239,
+     "wrap": 61
+    }
+   },
+   {
+    "sites": 300,
+    "over": 60,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 240,
+     "wrap": 60
+    }
+   },
+   {
+    "sites": 300,
+    "over": 36,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 264,
+     "wrap": 36
+    }
+   },
+   {
+    "sites": 300,
+    "over": 48,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 252,
+     "wrap": 48
+    }
+   },
+   {
+    "sites": 300,
+    "over": 53,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 247,
+     "wrap": 53
+    }
+   },
+   {
+    "sites": 300,
+    "over": 59,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 241,
+     "wrap": 59
+    }
+   },
+   {
+    "sites": 300,
+    "over": 61,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 239,
+     "wrap": 61
+    }
+   },
+   {
+    "sites": 300,
+    "over": 63,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 237,
+     "wrap": 63
+    }
+   },
+   {
+    "sites": 300,
+    "over": 53,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 247,
+     "wrap": 53
+    }
+   },
+   {
+    "sites": 300,
+    "over": 47,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 253,
+     "wrap": 47
+    }
+   },
+   {
+    "sites": 300,
+    "over": 52,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 248,
+     "wrap": 52
+    }
+   },
+   {
+    "sites": 300,
+    "over": 58,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 242,
+     "wrap": 58
+    }
+   },
+   {
+    "sites": 300,
+    "over": 43,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 257,
+     "wrap": 43
+    }
+   },
+   {
+    "sites": 300,
+    "over": 45,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 255,
+     "wrap": 45
+    }
+   },
+   {
+    "sites": 300,
+    "over": 54,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 246,
+     "wrap": 54
+    }
+   },
+   {
+    "sites": 300,
+    "over": 61,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 239,
+     "wrap": 61
+    }
+   },
+   {
+    "sites": 300,
+    "over": 46,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 254,
+     "wrap": 46
+    }
+   },
+   {
+    "sites": 300,
+    "over": 55,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 245,
+     "wrap": 55
+    }
+   },
+   {
+    "sites": 300,
+    "over": 56,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 244,
+     "wrap": 56
+    }
+   },
+   {
+    "sites": 300,
+    "over": 59,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 241,
+     "wrap": 59
+    }
+   },
+   {
+    "sites": 300,
+    "over": 53,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 247,
+     "wrap": 53
+    }
+   },
+   {
+    "sites": 300,
+    "over": 55,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 245,
+     "wrap": 55
+    }
+   },
+   {
+    "sites": 300,
+    "over": 54,
+    "total": {
+     "n/a": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 246,
+     "wrap": 54
+    }
+   }
+  ],
+  "SQLite": [
+   {
+    "sites": 300,
+    "over": 29,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 49,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 55,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 65,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 51,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 62,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 40,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 61,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 60,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 36,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 48,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 53,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 59,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 61,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 63,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 53,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 47,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 52,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 58,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 43,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 45,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 54,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 61,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 46,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 55,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 56,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 59,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 53,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 55,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 54,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "exact": 300
+    }
+   }
+  ],
+  "DuckDB": [
+   {
+    "sites": 300,
+    "over": 29,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 49,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 55,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 65,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 51,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 62,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 40,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 61,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 60,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 36,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 48,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 53,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 59,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 61,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 63,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 53,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 47,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 52,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 58,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 43,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 45,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 54,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 61,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 46,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 55,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 56,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 59,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 53,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 55,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 54,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   }
+  ],
+  "PostgreSQL": [
+   {
+    "sites": 300,
+    "over": 29,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 49,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 55,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 65,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 51,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 62,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 40,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 61,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 60,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 36,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 48,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 53,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 59,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 61,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 63,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 53,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 47,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 52,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 58,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 43,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 45,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 54,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 61,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 46,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 55,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 56,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 59,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 53,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 55,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 54,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "wrong": 0,
+     "went_negative": 0,
+     "error": 0,
+     "first_wrong_day": null
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   }
+  ],
+  "MySQL strict": [
+   {
+    "sites": 300,
+    "over": 29,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 49,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 55,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 65,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 51,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 62,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 40,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 61,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 60,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 36,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 48,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 53,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 59,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 61,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 63,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 53,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 47,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 52,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 58,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 43,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 45,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 54,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 61,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 46,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 55,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 56,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 59,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 53,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 55,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   },
+   {
+    "sites": 300,
+    "over": 54,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "error (whole load)": 300
+    }
+   }
+  ],
+  "MySQL sql_mode=''": [
+   {
+    "sites": 300,
+    "over": 29,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 271,
+     "saturate": 29
+    }
+   },
+   {
+    "sites": 300,
+    "over": 49,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 251,
+     "saturate": 49
+    }
+   },
+   {
+    "sites": 300,
+    "over": 55,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 245,
+     "saturate": 55
+    }
+   },
+   {
+    "sites": 300,
+    "over": 65,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 235,
+     "saturate": 65
+    }
+   },
+   {
+    "sites": 300,
+    "over": 51,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 249,
+     "saturate": 51
+    }
+   },
+   {
+    "sites": 300,
+    "over": 62,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 238,
+     "saturate": 62
+    }
+   },
+   {
+    "sites": 300,
+    "over": 40,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 260,
+     "saturate": 40
+    }
+   },
+   {
+    "sites": 300,
+    "over": 61,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 239,
+     "saturate": 61
+    }
+   },
+   {
+    "sites": 300,
+    "over": 60,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 240,
+     "saturate": 60
+    }
+   },
+   {
+    "sites": 300,
+    "over": 36,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 264,
+     "saturate": 36
+    }
+   },
+   {
+    "sites": 300,
+    "over": 48,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 252,
+     "saturate": 48
+    }
+   },
+   {
+    "sites": 300,
+    "over": 53,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 247,
+     "saturate": 53
+    }
+   },
+   {
+    "sites": 300,
+    "over": 59,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 241,
+     "saturate": 59
+    }
+   },
+   {
+    "sites": 300,
+    "over": 61,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 239,
+     "saturate": 61
+    }
+   },
+   {
+    "sites": 300,
+    "over": 63,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 237,
+     "saturate": 63
+    }
+   },
+   {
+    "sites": 300,
+    "over": 53,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 247,
+     "saturate": 53
+    }
+   },
+   {
+    "sites": 300,
+    "over": 47,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 253,
+     "saturate": 47
+    }
+   },
+   {
+    "sites": 300,
+    "over": 52,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 248,
+     "saturate": 52
+    }
+   },
+   {
+    "sites": 300,
+    "over": 58,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 242,
+     "saturate": 58
+    }
+   },
+   {
+    "sites": 300,
+    "over": 43,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 257,
+     "saturate": 43
+    }
+   },
+   {
+    "sites": 300,
+    "over": 45,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 255,
+     "saturate": 45
+    }
+   },
+   {
+    "sites": 300,
+    "over": 54,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 246,
+     "saturate": 54
+    }
+   },
+   {
+    "sites": 300,
+    "over": 61,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 239,
+     "saturate": 61
+    }
+   },
+   {
+    "sites": 300,
+    "over": 46,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 254,
+     "saturate": 46
+    }
+   },
+   {
+    "sites": 300,
+    "over": 55,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 245,
+     "saturate": 55
+    }
+   },
+   {
+    "sites": 300,
+    "over": 56,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 244,
+     "saturate": 56
+    }
+   },
+   {
+    "sites": 300,
+    "over": 59,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 241,
+     "saturate": 59
+    }
+   },
+   {
+    "sites": 300,
+    "over": 53,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 247,
+     "saturate": 53
+    }
+   },
+   {
+    "sites": 300,
+    "over": 55,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 245,
+     "saturate": 55
+    }
+   },
+   {
+    "sites": 300,
+    "over": 54,
+    "total": {
+     "exact": 300
+    },
+    "running": {
+     "n/a": 300
+    },
+    "load": {
+     "exact": 246,
+     "saturate": 54
+    }
+   }
+  ]
+ }
+}

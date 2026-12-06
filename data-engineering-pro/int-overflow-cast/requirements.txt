@@ -1,0 +1,14 @@
+# Pins read off the interpreter that actually ran this build, not copied from a neighbour.
+# MySQL needs a mysqld binary (set MYSQLD=/path/to/mysqld; default is the conda-forge one); Node is optional.
+# Without either, those tools are skipped. pgserver ships its own PostgreSQL 16 binaries.
+numpy==1.26.4
+pandas==2.1.4
+pyarrow==14.0.2
+polars==1.41.2
+duckdb==1.5.3
+pgserver==0.1.4
+psycopg[binary]==3.3.9
+PyMySQL==1.2.4
+matplotlib==3.11.0
+streamlit==1.58.0
+pytest==7.4.0
