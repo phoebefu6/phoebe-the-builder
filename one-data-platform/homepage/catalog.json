@@ -3078,5 +3078,19 @@
     "product_slug": "data-engineering-pro",
     "repo_url": "https://github.com/phoebefu6/phoebe-the-builder/tree/main/data-engineering-pro/sql-identifier-quoting",
     "colab_url": "https://colab.research.google.com/github/phoebefu6/phoebe-the-builder/blob/main/data-engineering-pro/sql-identifier-quoting/demo.ipynb"
+  },
+  {
+    "day": 221,
+    "slug": "int-overflow-cast",
+    "name": "The Count Went Negative - 13 Out-of-Range Integer Operations Through 16 Real Tools: 2,147,483,648 Into int32 Is Wrapped by 4, Clamped by MySQL's Legacy Mode, Nulled by polars strict=False and Refused by 8, pyarrow and polars Refuse the Cast Then Wrap max + 1, polars Keeps Int32 for a Sum So 67 of 300 Sites' Yearly Page Views Come Back Negative, and One Overflowing Total Refuses All 300 Rows in PostgreSQL, DuckDB and MySQL Strict",
+    "task": "trust",
+    "task_title": "Prove it is right",
+    "problem": "A year of daily page views fit in an int32 column every day, and the annual total came back negative for 67 of 300 sites; the same value one past the limit is wrapped, clamped, nulled or refused depending only on which tool touched it.",
+    "status": "done",
+    "date": "2026-12-06",
+    "product_line": "Data Engineering Pro",
+    "product_slug": "data-engineering-pro",
+    "repo_url": "https://github.com/phoebefu6/phoebe-the-builder/tree/main/data-engineering-pro/int-overflow-cast",
+    "colab_url": "https://colab.research.google.com/github/phoebefu6/phoebe-the-builder/blob/main/data-engineering-pro/int-overflow-cast/demo.ipynb"
   }
 ]

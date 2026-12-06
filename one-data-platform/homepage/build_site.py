@@ -219,6 +219,7 @@ TASK_OF = {
     "path-joiner": "trust",
     "glob-semantics": "ingest",
     "sql-identifier-quoting": "trust",
+    "int-overflow-cast": "trust",
     "prompt-linter": "evaluate", "prompt-registry": "evaluate",
     "fewshot-selector": "evaluate", "llm-router": "evaluate",
     "llm-cost-tracker": "evaluate", "token-cost-estimator": "evaluate",
