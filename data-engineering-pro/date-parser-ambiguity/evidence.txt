@@ -1,0 +1,424 @@
+date-parser-ambiguity evidence - dateutil 2.9.0.post0, pandas 2.1.4, polars 1.41.2, pyarrow 14.0.2, arrow 1.2.3, Node v22.6.0, SQLite 3.51.1, DuckDB 1.5.3, PostgreSQL 16.2, MySQL 5.7.24, Python 3.11.11, Darwin arm64
+run date 2026-12-07 (a reader that fills a missing field from today shows it here)
+
+1) ONE STRING, EACH READER (outcome: returned value)
+  date.fromisoformat  [Python's ISO-only reader (the control)]
+      03/04/2026    error       ValueError: Invalid isoformat string: '03/04/2026'
+      13/04/2026    error       ValueError: Invalid isoformat string: '13/04/2026'
+      04/13/2026    error       ValueError: Invalid isoformat string: '04/13/2026'
+      2026-03-04    as written  2026-03-04
+      20260304      as written  2026-03-04
+      03.04.2026    error       ValueError: Invalid isoformat string: '03.04.2026'
+      4 March 2026  error       ValueError: Invalid isoformat string: '4 March 2026'
+      04/03/26      error       ValueError: Invalid isoformat string: '04/03/26'
+      04/03/69      error       ValueError: Invalid isoformat string: '04/03/69'
+      March 2026    error       ValueError: Invalid isoformat string: 'March 2026'
+      2026-03       error       ValueError: Invalid isoformat string: '2026-03'
+      March 4       error       ValueError: Invalid isoformat string: 'March 4'
+      2026          error       ValueError: Invalid isoformat string: '2026'
+      15            error       ValueError: Invalid isoformat string: '15'
+      2026-02-30    error       ValueError: day is out of range for month
+      31/04/2026    error       ValueError: Invalid isoformat string: '31/04/2026'
+  dateutil  [parser.parse(s), the default]
+      03/04/2026    MDY         2026-03-04
+      13/04/2026    DMY         2026-04-13
+      04/13/2026    MDY         2026-04-13
+      2026-03-04    as written  2026-03-04
+      20260304      as written  2026-03-04
+      03.04.2026    MDY         2026-03-04
+      4 March 2026  as written  2026-03-04
+      04/03/26      MDY         2026-04-03
+      04/03/69      MDY         2069-04-03
+      March 2026    filled      2026-03-07
+      2026-03       filled      2026-03-07
+      March 4       filled      2026-03-04
+      2026          filled      2026-12-07
+      15            filled      2026-12-15
+      2026-02-30    error       ParserError: day is out of range for month: 2026-02-30
+      31/04/2026    error       ParserError: day is out of range for month: 31/04/2026
+  dateutil dayfirst=True  [parser.parse(s, dayfirst=True)]
+      03/04/2026    DMY         2026-04-03
+      13/04/2026    DMY         2026-04-13
+      04/13/2026    MDY         2026-04-13
+      2026-03-04    misread     2026-04-03
+      20260304      misread     2026-04-03
+      03.04.2026    DMY         2026-04-03
+      4 March 2026  as written  2026-03-04
+      04/03/26      DMY         2026-03-04
+      04/03/69      DMY         2069-03-04
+      March 2026    filled      2026-03-07
+      2026-03       filled      2026-03-07
+      March 4       filled      2026-03-04
+      2026          filled      2026-12-07
+      15            filled      2026-12-15
+      2026-02-30    error       ParserError: day is out of range for month: 2026-02-30
+      31/04/2026    error       ParserError: day is out of range for month: 31/04/2026
+  pandas  [to_datetime(col): format guessed from the first value]
+      03/04/2026    MDY         2026-03-04
+      13/04/2026    DMY         2026-04-13
+      04/13/2026    MDY         2026-04-13
+      2026-03-04    as written  2026-03-04
+      20260304      as written  2026-03-04
+      03.04.2026    MDY         2026-03-04
+      4 March 2026  as written  2026-03-04
+      04/03/26      MDY         2026-04-03
+      04/03/69      MDY         2069-04-03
+      March 2026    filled      2026-03-01
+      2026-03       filled      2026-03-01
+      March 4       error       OutOfBoundsDatetime: Out of bounds nanosecond timestamp: March 4, at position 0
+      2026          filled      2026-01-01
+      15            error       ValueError: Given date string "15" not likely a datetime, at position 0
+      2026-02-30    error       DateParseError: day is out of range for month: 2026-02-30, at position 0
+      31/04/2026    error       ValueError: day is out of range for month, at position 0
+  pandas dayfirst=True  [to_datetime(col, dayfirst=True)]
+      03/04/2026    DMY         2026-04-03
+      13/04/2026    DMY         2026-04-13
+      04/13/2026    MDY         2026-04-13
+      2026-03-04    misread     2026-04-03
+      20260304      as written  2026-03-04
+      03.04.2026    DMY         2026-04-03
+      4 March 2026  as written  2026-03-04
+      04/03/26      DMY         2026-03-04
+      04/03/69      DMY         2069-03-04
+      March 2026    filled      2026-03-01
+      2026-03       filled      2026-03-01
+      March 4       error       OutOfBoundsDatetime: Out of bounds nanosecond timestamp: March 4, at position 0
+      2026          filled      2026-01-01
+      15            error       ValueError: Given date string "15" not likely a datetime, at position 0
+      2026-02-30    error       DateParseError: day is out of range for month: 2026-02-30, at position 0
+      31/04/2026    error       ValueError: day is out of range for month, at position 0
+  polars  [str.to_date(): format inferred, no month-first slash pattern]
+      03/04/2026    DMY         2026-04-03
+      13/04/2026    DMY         2026-04-13
+      04/13/2026    error       ComputeError: could not find an appropriate format to parse dates, please define a format
+      2026-03-04    as written  2026-03-04
+      20260304      error       ComputeError: could not find an appropriate format to parse dates, please define a format
+      03.04.2026    DMY         2026-04-03
+      4 March 2026  error       ComputeError: could not find an appropriate format to parse dates, please define a format
+      04/03/26      misread     0026-03-04
+      04/03/69      misread     0069-03-04
+      March 2026    error       ComputeError: could not find an appropriate format to parse dates, please define a format
+      2026-03       error       ComputeError: could not find an appropriate format to parse dates, please define a format
+      March 4       error       ComputeError: could not find an appropriate format to parse dates, please define a format
+      2026          error       ComputeError: could not find an appropriate format to parse dates, please define a format
+      15            error       ComputeError: could not find an appropriate format to parse dates, please define a format
+      2026-02-30    error       ComputeError: could not find an appropriate format to parse dates, please define a format
+      31/04/2026    error       ComputeError: could not find an appropriate format to parse dates, please define a format
+  pyarrow  [cast(string -> date32)]
+      03/04/2026    error       ArrowInvalid: Failed to parse string: '03/04/2026' as a scalar of type date32[day]
+      13/04/2026    error       ArrowInvalid: Failed to parse string: '13/04/2026' as a scalar of type date32[day]
+      04/13/2026    error       ArrowInvalid: Failed to parse string: '04/13/2026' as a scalar of type date32[day]
+      2026-03-04    as written  2026-03-04
+      20260304      error       ArrowInvalid: Failed to parse string: '20260304' as a scalar of type date32[day]
+      03.04.2026    error       ArrowInvalid: Failed to parse string: '03.04.2026' as a scalar of type date32[day]
+      4 March 2026  error       ArrowInvalid: Failed to parse string: '4 March 2026' as a scalar of type date32[day]
+      04/03/26      error       ArrowInvalid: Failed to parse string: '04/03/26' as a scalar of type date32[day]
+      04/03/69      error       ArrowInvalid: Failed to parse string: '04/03/69' as a scalar of type date32[day]
+      March 2026    error       ArrowInvalid: Failed to parse string: 'March 2026' as a scalar of type date32[day]
+      2026-03       error       ArrowInvalid: Failed to parse string: '2026-03' as a scalar of type date32[day]
+      March 4       error       ArrowInvalid: Failed to parse string: 'March 4' as a scalar of type date32[day]
+      2026          error       ArrowInvalid: Failed to parse string: '2026' as a scalar of type date32[day]
+      15            error       ArrowInvalid: Failed to parse string: '15' as a scalar of type date32[day]
+      2026-02-30    error       ArrowInvalid: Failed to parse string: '2026-02-30' as a scalar of type date32[day]
+      31/04/2026    error       ArrowInvalid: Failed to parse string: '31/04/2026' as a scalar of type date32[day]
+  arrow  [arrow.get(s)]
+      03/04/2026    error       ParserError: Could not match input '03/04/2026' to any of the following formats: YYYY-MM-DD, 
+      13/04/2026    error       ParserError: Could not match input '13/04/2026' to any of the following formats: YYYY-MM-DD, 
+      04/13/2026    error       ParserError: Could not match input '04/13/2026' to any of the following formats: YYYY-MM-DD, 
+      2026-03-04    as written  2026-03-04
+      20260304      as written  2026-03-04
+      03.04.2026    error       ParserError: Could not match input '03.04.2026' to any of the following formats: YYYY-MM-DD, 
+      4 March 2026  error       ParserError: Expected an ISO 8601-like string, but was given '4 March 2026'. Try passing in a
+      04/03/26      error       ParserError: Could not match input '04/03/26' to any of the following formats: YYYY-MM-DD, YY
+      04/03/69      error       ParserError: Could not match input '04/03/69' to any of the following formats: YYYY-MM-DD, YY
+      March 2026    error       ParserError: Could not match input 'March 2026' to any of the following formats: YYYY-MM-DD H
+      2026-03       filled      2026-03-01
+      March 4       error       ParserError: Invalid time component provided. Please specify a format or provide a valid time
+      2026          filled      2026-01-01
+      15            error       ParserError: Could not match input '15' to any of the following formats: YYYY-MM-DD, YYYY-M-D
+      2026-02-30    error       ValueError: day is out of range for month
+      31/04/2026    error       ParserError: Could not match input '31/04/2026' to any of the following formats: YYYY-MM-DD, 
+  SQLite  [date(s); ISO text or a Julian day number]
+      03/04/2026    null        None
+      13/04/2026    null        None
+      04/13/2026    null        None
+      2026-03-04    as written  2026-03-04
+      20260304      null        None
+      03.04.2026    null        None
+      4 March 2026  null        None
+      04/03/26      null        None
+      04/03/69      null        None
+      March 2026    null        None
+      2026-03       null        None
+      March 4       null        None
+      2026          misread     before year 1
+      15            misread     before year 1
+      2026-02-30    rolled      2026-03-02
+      31/04/2026    null        None
+  DuckDB  [CAST(s AS DATE) on the column]
+      03/04/2026    error       ConversionException: Conversion Error: invalid date field format: "03/04/2026", expected format is (Y
+      13/04/2026    error       ConversionException: Conversion Error: invalid date field format: "13/04/2026", expected format is (Y
+      04/13/2026    error       ConversionException: Conversion Error: invalid date field format: "04/13/2026", expected format is (Y
+      2026-03-04    as written  2026-03-04
+      20260304      error       ConversionException: Conversion Error: invalid date field format: "20260304", expected format is (YYY
+      03.04.2026    error       ConversionException: Conversion Error: invalid date field format: "03.04.2026", expected format is (Y
+      4 March 2026  error       ConversionException: Conversion Error: invalid date field format: "4 March 2026", expected format is 
+      04/03/26      misread     0004-03-26
+      04/03/69      error       ConversionException: Conversion Error: date field value out of range: "04/03/69" when casting from so
+      March 2026    error       ConversionException: Conversion Error: invalid date field format: "March 2026", expected format is (Y
+      2026-03       error       ConversionException: Conversion Error: invalid date field format: "2026-03", expected format is (YYYY
+      March 4       error       ConversionException: Conversion Error: invalid date field format: "March 4", expected format is (YYYY
+      2026          error       ConversionException: Conversion Error: invalid date field format: "2026", expected format is (YYYY-MM
+      15            error       ConversionException: Conversion Error: invalid date field format: "15", expected format is (YYYY-MM-D
+      2026-02-30    error       ConversionException: Conversion Error: date field value out of range: "2026-02-30" when casting from 
+      31/04/2026    error       ConversionException: Conversion Error: invalid date field format: "31/04/2026", expected format is (Y
+  DuckDB read_csv  [read_csv auto-detect sniffs the date format]
+      03/04/2026    DMY         2026-04-03
+      13/04/2026    DMY         2026-04-13
+      04/13/2026    MDY         2026-04-13
+      2026-03-04    as written  2026-03-04
+      20260304      error       ValueError: column sniffed as BIGINT, not a date
+      03.04.2026    DMY         2026-04-03
+      4 March 2026  error       ValueError: column sniffed as VARCHAR, not a date
+      04/03/26      misread     2004-03-26
+      04/03/69      DMY 19xx    1969-03-04
+      March 2026    error       ValueError: column sniffed as VARCHAR, not a date
+      2026-03       error       ValueError: column sniffed as VARCHAR, not a date
+      March 4       error       ValueError: column sniffed as VARCHAR, not a date
+      2026          error       ValueError: column sniffed as BIGINT, not a date
+      15            error       ValueError: column sniffed as BIGINT, not a date
+      2026-02-30    error       ValueError: column sniffed as VARCHAR, not a date
+      31/04/2026    error       ValueError: column sniffed as VARCHAR, not a date
+  Node new Date (Singapore)  [new Date(s), local date, TZ=Asia/Singapore]
+      03/04/2026    MDY         2026-03-04
+      13/04/2026    null        None
+      04/13/2026    MDY         2026-04-13
+      2026-03-04    as written  2026-03-04
+      20260304      null        None
+      03.04.2026    MDY         2026-03-04
+      4 March 2026  as written  2026-03-04
+      04/03/26      MDY         2026-04-03
+      04/03/69      MDY 19xx    1969-04-03
+      March 2026    filled      2026-03-01
+      2026-03       filled      2026-03-01
+      March 4       filled      2001-03-04
+      2026          filled      2026-01-01
+      15            null        None
+      2026-02-30    rolled      2026-03-02
+      31/04/2026    null        None
+  Node new Date (New York)  [new Date(s), local date, TZ=America/New_York]
+      03/04/2026    MDY         2026-03-04
+      13/04/2026    null        None
+      04/13/2026    MDY         2026-04-13
+      2026-03-04    misread     2026-03-03
+      20260304      null        None
+      03.04.2026    MDY         2026-03-04
+      4 March 2026  as written  2026-03-04
+      04/03/26      MDY         2026-04-03
+      04/03/69      MDY 19xx    1969-04-03
+      March 2026    filled      2026-03-01
+      2026-03       filled      2026-02-28
+      March 4       filled      2001-03-04
+      2026          filled      2025-12-31
+      15            null        None
+      2026-02-30    rolled      2026-03-01
+      31/04/2026    null        None
+  PostgreSQL MDY  [DateStyle 'ISO, MDY' (the default)]
+      03/04/2026    MDY         2026-03-04
+      13/04/2026    error       DatetimeFieldOverflow: date/time field value out of range: "13/04/2026"
+      04/13/2026    MDY         2026-04-13
+      2026-03-04    as written  2026-03-04
+      20260304      as written  2026-03-04
+      03.04.2026    MDY         2026-03-04
+      4 March 2026  as written  2026-03-04
+      04/03/26      MDY         2026-04-03
+      04/03/69      MDY         2069-04-03
+      March 2026    error       InvalidDatetimeFormat: invalid input syntax for type date: "March 2026"
+      2026-03       error       InvalidDatetimeFormat: invalid input syntax for type date: "2026-03"
+      March 4       error       InvalidDatetimeFormat: invalid input syntax for type date: "March 4"
+      2026          error       InvalidDatetimeFormat: invalid input syntax for type date: "2026"
+      15            error       DatetimeFieldOverflow: date/time field value out of range: "15"
+      2026-02-30    error       DatetimeFieldOverflow: date/time field value out of range: "2026-02-30"
+      31/04/2026    error       DatetimeFieldOverflow: date/time field value out of range: "31/04/2026"
+  PostgreSQL DMY  [DateStyle 'ISO, DMY']
+      03/04/2026    DMY         2026-04-03
+      13/04/2026    DMY         2026-04-13
+      04/13/2026    error       DatetimeFieldOverflow: date/time field value out of range: "04/13/2026"
+      2026-03-04    as written  2026-03-04
+      20260304      as written  2026-03-04
+      03.04.2026    DMY         2026-04-03
+      4 March 2026  as written  2026-03-04
+      04/03/26      DMY         2026-03-04
+      04/03/69      DMY         2069-03-04
+      March 2026    error       InvalidDatetimeFormat: invalid input syntax for type date: "March 2026"
+      2026-03       error       InvalidDatetimeFormat: invalid input syntax for type date: "2026-03"
+      March 4       error       InvalidDatetimeFormat: invalid input syntax for type date: "March 4"
+      2026          error       InvalidDatetimeFormat: invalid input syntax for type date: "2026"
+      15            error       InvalidDatetimeFormat: invalid input syntax for type date: "15"
+      2026-02-30    error       DatetimeFieldOverflow: date/time field value out of range: "2026-02-30"
+      31/04/2026    error       DatetimeFieldOverflow: date/time field value out of range: "31/04/2026"
+  MySQL strict  [INSERT into a DATE column, 5.7 default sql_mode]
+      03/04/2026    error       OperationalError: (1292, '')
+      13/04/2026    error       OperationalError: (1292, '')
+      04/13/2026    error       OperationalError: (1292, '')
+      2026-03-04    as written  2026-03-04
+      20260304      as written  2026-03-04
+      03.04.2026    error       OperationalError: (1292, '')
+      4 March 2026  error       OperationalError: (1292, '')
+      04/03/26      misread     2004-03-26
+      04/03/69      error       OperationalError: (1292, '')
+      March 2026    error       OperationalError: (1292, '')
+      2026-03       error       OperationalError: (1292, '')
+      March 4       error       OperationalError: (1292, '')
+      2026          error       OperationalError: (1292, '')
+      15            error       OperationalError: (1292, '')
+      2026-02-30    error       OperationalError: (1292, '')
+      31/04/2026    error       OperationalError: (1292, '')
+  MySQL sql_mode=''  [INSERT into a DATE column, legacy mode]
+      03/04/2026    null        None
+      13/04/2026    null        None
+      04/13/2026    null        None
+      2026-03-04    as written  2026-03-04
+      20260304      as written  2026-03-04
+      03.04.2026    null        None
+      4 March 2026  null        None
+      04/03/26      misread     2004-03-26
+      04/03/69      null        None
+      March 2026    null        None
+      2026-03       null        None
+      March 4       null        None
+      2026          null        None
+      15            null        None
+      2026-02-30    null        None
+      31/04/2026    null        None
+
+   outcome counts per string (readers out of 17):
+      03/04/2026    MDY 5, DMY 5, null 2, error 5
+      13/04/2026    DMY 7, null 4, error 6
+      04/13/2026    MDY 8, null 2, error 7
+      2026-03-04    as written 14, misread 3
+      20260304      as written 9, misread 1, null 3, error 4
+      03.04.2026    MDY 5, DMY 5, null 2, error 5
+      4 March 2026  as written 8, null 2, error 7
+      04/03/26      MDY 5, DMY 3, misread 5, null 1, error 3
+      04/03/69      MDY 3, DMY 3, MDY 19xx 2, DMY 19xx 1, misread 1, null 2, error 5
+      March 2026    filled 6, null 2, error 9
+      2026-03       filled 7, null 2, error 8
+      March 4       filled 4, null 2, error 11
+      2026          filled 7, misread 1, null 1, error 8
+      15            filled 2, misread 1, null 3, error 11
+      2026-02-30    rolled 3, null 1, error 13
+      31/04/2026    null 4, error 13
+
+2) ORDER FILE, Generator(222): 2,000 fictional 2026 orders, first row 2026-05-30, 36.1% of rows have a day of 12 or less (day != month)
+  UK dd/mm/yyyy
+      date.fromisoformat         right     0  wrong     0  empty 2,000  revenue in the wrong month 0.0%
+      dateutil                   right 1,277  wrong   723  empty     0  revenue in the wrong month 35.4%
+      dateutil dayfirst=True     right 2,000  wrong     0  empty     0  revenue in the wrong month 0.0%
+      pandas                     right 2,000  wrong     0  empty     0  revenue in the wrong month 0.0%
+      pandas dayfirst=True       right 2,000  wrong     0  empty     0  revenue in the wrong month 0.0%
+      polars                     right 2,000  wrong     0  empty     0  revenue in the wrong month 0.0%
+      pyarrow                    WHOLE LOAD REFUSED  (ArrowInvalid: Failed to parse string: '05/05/2026' as a scalar of type date32[day])
+      arrow                      right     0  wrong     0  empty 2,000  revenue in the wrong month 0.0%
+      SQLite                     right     0  wrong     0  empty 2,000  revenue in the wrong month 0.0%
+      DuckDB                     WHOLE LOAD REFUSED  (ConversionException: Conversion Error: invalid date field format: "30/05/2026", expected format is (YYYY-MM-DD))
+      DuckDB read_csv            right 2,000  wrong     0  empty     0  revenue in the wrong month 0.0%
+      Node new Date (Singapore)  right    68  wrong   723  empty 1,209  revenue in the wrong month 35.4%
+      Node new Date (New York)   right    68  wrong   723  empty 1,209  revenue in the wrong month 35.4%
+      PostgreSQL MDY             WHOLE LOAD REFUSED  (DatetimeFieldOverflow: date/time field value out of range: "30/05/2026")
+      PostgreSQL DMY             right 2,000  wrong     0  empty     0  revenue in the wrong month 0.0%
+      MySQL strict               WHOLE LOAD REFUSED  (OperationalError: (1292, ''))
+      MySQL sql_mode=''          right     0  wrong     0  empty 2,000  revenue in the wrong month 0.0%
+  US mm/dd/yyyy
+      date.fromisoformat         right     0  wrong     0  empty 2,000  revenue in the wrong month 0.0%
+      dateutil                   right 2,000  wrong     0  empty     0  revenue in the wrong month 0.0%
+      dateutil dayfirst=True     right 1,277  wrong   723  empty     0  revenue in the wrong month 35.4%
+      pandas                     right 2,000  wrong     0  empty     0  revenue in the wrong month 0.0%
+      pandas dayfirst=True       right 2,000  wrong     0  empty     0  revenue in the wrong month 0.0%
+      polars                     WHOLE LOAD REFUSED  (InvalidOperationError: conversion from `str` to `date` failed in column '' for 1209 out of 2000 values: ["05/30/2)
+      pyarrow                    WHOLE LOAD REFUSED  (ArrowInvalid: Failed to parse string: '05/05/2026' as a scalar of type date32[day])
+      arrow                      right     0  wrong     0  empty 2,000  revenue in the wrong month 0.0%
+      SQLite                     right     0  wrong     0  empty 2,000  revenue in the wrong month 0.0%
+      DuckDB                     WHOLE LOAD REFUSED  (ConversionException: Conversion Error: invalid date field format: "05/30/2026", expected format is (YYYY-MM-DD))
+      DuckDB read_csv            right 2,000  wrong     0  empty     0  revenue in the wrong month 0.0%
+      Node new Date (Singapore)  right 2,000  wrong     0  empty     0  revenue in the wrong month 0.0%
+      Node new Date (New York)   right 2,000  wrong     0  empty     0  revenue in the wrong month 0.0%
+      PostgreSQL MDY             right 2,000  wrong     0  empty     0  revenue in the wrong month 0.0%
+      PostgreSQL DMY             WHOLE LOAD REFUSED  (DatetimeFieldOverflow: date/time field value out of range: "05/30/2026")
+      MySQL strict               WHOLE LOAD REFUSED  (OperationalError: (1292, ''))
+      MySQL sql_mode=''          right     0  wrong     0  empty 2,000  revenue in the wrong month 0.0%
+  ISO yyyy-mm-dd
+      date.fromisoformat         right 2,000  wrong     0  empty     0  revenue in the wrong month 0.0%
+      dateutil                   right 2,000  wrong     0  empty     0  revenue in the wrong month 0.0%
+      dateutil dayfirst=True     right 1,277  wrong   723  empty     0  revenue in the wrong month 35.4%
+      pandas                     right 2,000  wrong     0  empty     0  revenue in the wrong month 0.0%
+      pandas dayfirst=True       right 2,000  wrong     0  empty     0  revenue in the wrong month 0.0%
+      polars                     right 2,000  wrong     0  empty     0  revenue in the wrong month 0.0%
+      pyarrow                    right 2,000  wrong     0  empty     0  revenue in the wrong month 0.0%
+      arrow                      right 2,000  wrong     0  empty     0  revenue in the wrong month 0.0%
+      SQLite                     right 2,000  wrong     0  empty     0  revenue in the wrong month 0.0%
+      DuckDB                     right 2,000  wrong     0  empty     0  revenue in the wrong month 0.0%
+      DuckDB read_csv            right 2,000  wrong     0  empty     0  revenue in the wrong month 0.0%
+      Node new Date (Singapore)  right 2,000  wrong     0  empty     0  revenue in the wrong month 0.0%
+      Node new Date (New York)   right     0  wrong 2,000  empty     0  revenue in the wrong month 4.0%
+      PostgreSQL MDY             right 2,000  wrong     0  empty     0  revenue in the wrong month 0.0%
+      PostgreSQL DMY             right 2,000  wrong     0  empty     0  revenue in the wrong month 0.0%
+      MySQL strict               right 2,000  wrong     0  empty     0  revenue in the wrong month 0.0%
+      MySQL sql_mode=''          right 2,000  wrong     0  empty     0  revenue in the wrong month 0.0%
+
+3) 30 SEEDS (1-30): ambiguous rows 33.2%-38.0%; first row ambiguous in 16 of 30
+  UK dd/mm/yyyy
+      date.fromisoformat         refused  0 of 30; when loaded: right 0, wrong 0, empty 2,000, wrong-month revenue 0.0%-0.0%
+      dateutil                   refused  0 of 30; when loaded: right 1,239-1,335, wrong 665-761, empty 0, wrong-month revenue 32.7%-39.1%
+      dateutil dayfirst=True     refused  0 of 30; when loaded: right 2,000, wrong 0, empty 0, wrong-month revenue 0.0%-0.0%
+      pandas                     refused 16 of 30; when loaded: right 2,000, wrong 0, empty 0, wrong-month revenue 0.0%-0.0%
+      pandas dayfirst=True       refused  0 of 30; when loaded: right 2,000, wrong 0, empty 0, wrong-month revenue 0.0%-0.0%
+      polars                     refused  0 of 30; when loaded: right 2,000, wrong 0, empty 0, wrong-month revenue 0.0%-0.0%
+      pyarrow                    refused 30 of 30
+      arrow                      refused  0 of 30; when loaded: right 0, wrong 0, empty 2,000, wrong-month revenue 0.0%-0.0%
+      SQLite                     refused  0 of 30; when loaded: right 0, wrong 0, empty 2,000, wrong-month revenue 0.0%-0.0%
+      DuckDB                     refused 30 of 30
+      DuckDB read_csv            refused  0 of 30; when loaded: right 2,000, wrong 0, empty 0, wrong-month revenue 0.0%-0.0%
+      Node new Date (Singapore)  refused  0 of 30; when loaded: right 54-86, wrong 665-761, empty 1,178-1,272, wrong-month revenue 32.7%-39.1%
+      Node new Date (New York)   refused  0 of 30; when loaded: right 54-86, wrong 665-761, empty 1,178-1,272, wrong-month revenue 32.7%-39.1%
+      PostgreSQL MDY             refused 30 of 30
+      PostgreSQL DMY             refused  0 of 30; when loaded: right 2,000, wrong 0, empty 0, wrong-month revenue 0.0%-0.0%
+      MySQL strict               refused 30 of 30
+      MySQL sql_mode=''          refused  0 of 30; when loaded: right 0, wrong 0, empty 2,000, wrong-month revenue 0.0%-0.0%
+      pandas refused exactly when the first row was ambiguous: True
+  US mm/dd/yyyy
+      date.fromisoformat         refused  0 of 30; when loaded: right 0, wrong 0, empty 2,000, wrong-month revenue 0.0%-0.0%
+      dateutil                   refused  0 of 30; when loaded: right 2,000, wrong 0, empty 0, wrong-month revenue 0.0%-0.0%
+      dateutil dayfirst=True     refused  0 of 30; when loaded: right 1,239-1,335, wrong 665-761, empty 0, wrong-month revenue 32.7%-39.1%
+      pandas                     refused  0 of 30; when loaded: right 2,000, wrong 0, empty 0, wrong-month revenue 0.0%-0.0%
+      pandas dayfirst=True       refused 16 of 30; when loaded: right 2,000, wrong 0, empty 0, wrong-month revenue 0.0%-0.0%
+      polars                     refused 30 of 30
+      pyarrow                    refused 30 of 30
+      arrow                      refused  0 of 30; when loaded: right 0, wrong 0, empty 2,000, wrong-month revenue 0.0%-0.0%
+      SQLite                     refused  0 of 30; when loaded: right 0, wrong 0, empty 2,000, wrong-month revenue 0.0%-0.0%
+      DuckDB                     refused 30 of 30
+      DuckDB read_csv            refused  0 of 30; when loaded: right 2,000, wrong 0, empty 0, wrong-month revenue 0.0%-0.0%
+      Node new Date (Singapore)  refused  0 of 30; when loaded: right 2,000, wrong 0, empty 0, wrong-month revenue 0.0%-0.0%
+      Node new Date (New York)   refused  0 of 30; when loaded: right 2,000, wrong 0, empty 0, wrong-month revenue 0.0%-0.0%
+      PostgreSQL MDY             refused  0 of 30; when loaded: right 2,000, wrong 0, empty 0, wrong-month revenue 0.0%-0.0%
+      PostgreSQL DMY             refused 30 of 30
+      MySQL strict               refused 30 of 30
+      MySQL sql_mode=''          refused  0 of 30; when loaded: right 0, wrong 0, empty 2,000, wrong-month revenue 0.0%-0.0%
+  ISO yyyy-mm-dd
+      date.fromisoformat         refused  0 of 30; when loaded: right 2,000, wrong 0, empty 0, wrong-month revenue 0.0%-0.0%
+      dateutil                   refused  0 of 30; when loaded: right 2,000, wrong 0, empty 0, wrong-month revenue 0.0%-0.0%
+      dateutil dayfirst=True     refused  0 of 30; when loaded: right 1,239-1,335, wrong 665-761, empty 0, wrong-month revenue 32.7%-39.1%
+      pandas                     refused  0 of 30; when loaded: right 2,000, wrong 0, empty 0, wrong-month revenue 0.0%-0.0%
+      pandas dayfirst=True       refused 16 of 30; when loaded: right 2,000, wrong 0, empty 0, wrong-month revenue 0.0%-0.0%
+      polars                     refused  0 of 30; when loaded: right 2,000, wrong 0, empty 0, wrong-month revenue 0.0%-0.0%
+      pyarrow                    refused  0 of 30; when loaded: right 2,000, wrong 0, empty 0, wrong-month revenue 0.0%-0.0%
+      arrow                      refused  0 of 30; when loaded: right 2,000, wrong 0, empty 0, wrong-month revenue 0.0%-0.0%
+      SQLite                     refused  0 of 30; when loaded: right 2,000, wrong 0, empty 0, wrong-month revenue 0.0%-0.0%
+      DuckDB                     refused  0 of 30; when loaded: right 2,000, wrong 0, empty 0, wrong-month revenue 0.0%-0.0%
+      DuckDB read_csv            refused  0 of 30; when loaded: right 2,000, wrong 0, empty 0, wrong-month revenue 0.0%-0.0%
+      Node new Date (Singapore)  refused  0 of 30; when loaded: right 2,000, wrong 0, empty 0, wrong-month revenue 0.0%-0.0%
+      Node new Date (New York)   refused  0 of 30; when loaded: right 0, wrong 2,000, empty 0, wrong-month revenue 1.9%-4.0%
+      PostgreSQL MDY             refused  0 of 30; when loaded: right 2,000, wrong 0, empty 0, wrong-month revenue 0.0%-0.0%
+      PostgreSQL DMY             refused  0 of 30; when loaded: right 2,000, wrong 0, empty 0, wrong-month revenue 0.0%-0.0%
+      MySQL strict               refused  0 of 30; when loaded: right 2,000, wrong 0, empty 0, wrong-month revenue 0.0%-0.0%
+      MySQL sql_mode=''          refused  0 of 30; when loaded: right 2,000, wrong 0, empty 0, wrong-month revenue 0.0%-0.0%
