@@ -4,6 +4,7 @@
 numpy==1.26.4
 pandas==2.1.4
 polars==1.41.2
+pyarrow==14.0.2  # streamlit dataframes need it; unpinned, CI pulls a pyarrow that wants NumPy 2
 arrow==1.2.3
 duckdb==1.5.3
 pgserver==0.1.4
