@@ -1,0 +1,353 @@
+epoch-unit-guess evidence - pandas 2.1.4, polars 1.41.2, arrow 1.2.3, Node v22.6.0, SQLite 3.51.1, DuckDB 1.5.3, PostgreSQL 16.2, MySQL 5.7.24, Python 3.11.11, Darwin arm64
+
+1) ONE INSTANT WRITTEN IN FOUR UNITS, EACH READER'S DEFAULT CALL (outcome: what came back)
+  instant 2026-12-08 00:00:00 UTC = 1,796,688,000 s
+    datetime.fromtimestamp  [datetime.fromtimestamp(v, tz=UTC); documented as seconds]
+        written as s   right          2026-12-08 00:00:00
+        written as ms  error          ValueError: year 58904 is out of range
+        written as us  error          ValueError: year 56936746 is out of range
+        written as ns  error          OSError: [Errno 84] Value too large to be stored in data type
+    pandas to_datetime  [pd.to_datetime(v), no unit= (the default is ns)]
+        written as s   too early      1970-01-01 00:00:01
+        written as ms  too early      1970-01-01 00:29:56
+        written as us  too early      1970-01-21 19:04:48
+        written as ns  right          2026-12-08 00:00:00
+    pandas read_json  [pd.read_json on a column named created_at (it guesses the unit)]
+        written as s   right          2026-12-08 00:00:00
+        written as ms  right          2026-12-08 00:00:00
+        written as us  right          2026-12-08 00:00:00
+        written as ns  right          2026-12-08 00:00:00
+    polars from_epoch  [pl.from_epoch(col), no time_unit= (the default is s)]
+        written as s   right          2026-12-08 00:00:00
+        written as ms  error          ValueError: year 58904 is out of range
+        written as us  error          ValueError: year 235003 is out of range
+        written as ns  error          ValueError: year -201663 is out of range
+    polars cast Datetime  [pl.Series([v]).cast(pl.Datetime) (the default is us)]
+        written as s   too early      1970-01-01 00:29:56
+        written as ms  too early      1970-01-21 19:04:48
+        written as us  right          2026-12-08 00:00:00
+        written as ns  error          ValueError: year 58904 is out of range
+    arrow.get  [arrow.get(v) (it guesses s, ms or us from the size)]
+        written as s   right          2026-12-08 00:00:00
+        written as ms  right          2026-12-08 00:00:00
+        written as us  right          2026-12-08 00:00:00
+        written as ns  error          ValueError: The specified timestamp 1.796688e+18 is too large.
+    Node new Date  [new Date(v).toISOString(); documented as ms]
+        written as s   too early      1970-01-21 19:04:48
+        written as ms  right          2026-12-08 00:00:00
+        written as us  too late       +058904-10-11T00:00:00.000Z
+        written as ns  null           
+    SQLite datetime(v)  [a bare number is a Julian day]
+        written as s   null           
+        written as ms  null           
+        written as us  null           
+        written as ns  null           
+    SQLite datetime(v, 'unixepoch')  [documented as seconds]
+        written as s   right          2026-12-08 00:00:00
+        written as ms  null           
+        written as us  null           
+        written as ns  null           
+    SQLite datetime(v, 'auto')  [it guesses Julian day or seconds from the size]
+        written as s   right          2026-12-08 00:00:00
+        written as ms  null           
+        written as us  null           
+        written as ns  null           
+    DuckDB to_timestamp  [documented as seconds]
+        written as s   right          2026-12-08 00:00:00
+        written as ms  too late       58904-10-11 00:00:00+00
+        written as us  error          ConversionException: Conversion Error: Epoch seconds out of range for TIMESTAMP WITH TIME Z
+        written as ns  error          ConversionException: Conversion Error: Epoch seconds out of range for TIMESTAMP WITH TIME Z
+    DuckDB epoch_ms  [documented as ms]
+        written as s   too early      1970-01-21 19:04:48
+        written as ms  right          2026-12-08 00:00:00
+        written as us  too late       58904-10-11 00:00:00
+        written as ns  error          ConversionException: Conversion Error: Could not convert Timestamp(MS) to Timestamp(US)
+    DuckDB make_timestamp  [documented as us]
+        written as s   too early      1970-01-01 00:29:56
+        written as ms  too early      1970-01-21 19:04:48
+        written as us  right          2026-12-08 00:00:00
+        written as ns  too late       58904-10-11 00:00:00
+    PostgreSQL to_timestamp  [to_timestamp(v)::text, TIME ZONE UTC; documented as seconds]
+        written as s   right          2026-12-08 00:00:00
+        written as ms  too late       58904-10-11 00:00:00+00
+        written as us  error          DatetimeFieldOverflow: timestamp out of range: "1.79669e+15"
+        written as ns  error          DatetimeFieldOverflow: timestamp out of range: "1.79669e+18"
+    MySQL FROM_UNIXTIME  [FROM_UNIXTIME(v), time_zone +00:00; documented as seconds]
+        written as s   right          2026-12-08 00:00:00
+        written as ms  null           
+        written as us  null           
+        written as ns  null           
+    outcome counts per unit (readers out of 15):
+        written as s   null 1, right 9, too early 5
+        written as ms  error 2, null 4, right 4, too early 3, too late 2
+        written as us  error 4, null 4, right 4, too early 1, too late 2
+        written as ns  error 7, null 5, right 2, too late 1
+
+  instant 1970-06-15 00:00:00 UTC = 14,256,000 s
+    datetime.fromtimestamp  [datetime.fromtimestamp(v, tz=UTC); documented as seconds]
+        written as s   right          1970-06-15 00:00:00
+        written as ms  too late       2421-10-03 00:00:00
+        written as us  error          ValueError: year 453724 is out of range
+        written as ns  error          ValueError: year 451756626 is out of range
+    pandas to_datetime  [pd.to_datetime(v), no unit= (the default is ns)]
+        written as s   too early      1970-01-01 00:00:00
+        written as ms  too early      1970-01-01 00:00:14
+        written as us  too early      1970-01-01 03:57:36
+        written as ns  right          1970-06-15 00:00:00
+    pandas read_json  [pd.read_json on a column named created_at (it guesses the unit)]
+        written as s   not converted  left as an integer
+        written as ms  right          1970-06-15 00:00:00
+        written as us  right          1970-06-15 00:00:00
+        written as ns  right          1970-06-15 00:00:00
+    polars from_epoch  [pl.from_epoch(col), no time_unit= (the default is s)]
+        written as s   right          1970-06-15 00:00:00
+        written as ms  too late       2421-10-03 00:00:00
+        written as us  error          ValueError: year -130830 is out of range
+        written as ns  error          ValueError: year -103654 is out of range
+    polars cast Datetime  [pl.Series([v]).cast(pl.Datetime) (the default is us)]
+        written as s   too early      1970-01-01 00:00:14
+        written as ms  too early      1970-01-01 03:57:36
+        written as us  right          1970-06-15 00:00:00
+        written as ns  too late       2421-10-03 00:00:00
+    arrow.get  [arrow.get(v) (it guesses s, ms or us from the size)]
+        written as s   right          1970-06-15 00:00:00
+        written as ms  too late       2421-10-03 00:00:00
+        written as us  too late       2421-10-03 00:00:00
+        written as ns  too late       2421-10-03 00:00:00
+    Node new Date  [new Date(v).toISOString(); documented as ms]
+        written as s   too early      1970-01-01 03:57:36
+        written as ms  right          1970-06-15 00:00:00
+        written as us  too late       2421-10-03 00:00:00
+        written as ns  null           
+    SQLite datetime(v)  [a bare number is a Julian day]
+        written as s   null           
+        written as ms  null           
+        written as us  null           
+        written as ns  null           
+    SQLite datetime(v, 'unixepoch')  [documented as seconds]
+        written as s   right          1970-06-15 00:00:00
+        written as ms  too late       2421-10-03 00:00:00
+        written as us  null           
+        written as ns  null           
+    SQLite datetime(v, 'auto')  [it guesses Julian day or seconds from the size]
+        written as s   right          1970-06-15 00:00:00
+        written as ms  too late       2421-10-03 00:00:00
+        written as us  null           
+        written as ns  null           
+    DuckDB to_timestamp  [documented as seconds]
+        written as s   right          1970-06-15 00:00:00
+        written as ms  too late       2421-10-03 00:00:00
+        written as us  error          ConversionException: Conversion Error: Epoch seconds out of range for TIMESTAMP WITH TIME Z
+        written as ns  error          ConversionException: Conversion Error: Epoch seconds out of range for TIMESTAMP WITH TIME Z
+    DuckDB epoch_ms  [documented as ms]
+        written as s   too early      1970-01-01 03:57:36
+        written as ms  right          1970-06-15 00:00:00
+        written as us  too late       2421-10-03 00:00:00
+        written as ns  error          ConversionException: Conversion Error: Could not convert Timestamp(MS) to Timestamp(US)
+    DuckDB make_timestamp  [documented as us]
+        written as s   too early      1970-01-01 00:00:14
+        written as ms  too early      1970-01-01 03:57:36
+        written as us  right          1970-06-15 00:00:00
+        written as ns  too late       2421-10-03 00:00:00
+    PostgreSQL to_timestamp  [to_timestamp(v)::text, TIME ZONE UTC; documented as seconds]
+        written as s   right          1970-06-15 00:00:00
+        written as ms  too late       2421-10-03 00:00:00
+        written as us  error          DatetimeFieldOverflow: timestamp out of range: "1.4256e+13"
+        written as ns  error          DatetimeFieldOverflow: timestamp out of range: "1.4256e+16"
+    MySQL FROM_UNIXTIME  [FROM_UNIXTIME(v), time_zone +00:00; documented as seconds]
+        written as s   right          1970-06-15 00:00:00
+        written as ms  null           
+        written as us  null           
+        written as ns  null           
+    outcome counts per unit (readers out of 15):
+        written as s   not converted 1, null 1, right 8, too early 5
+        written as ms  null 2, right 3, too early 3, too late 7
+        written as us  error 4, null 4, right 3, too early 1, too late 3
+        written as ns  error 5, null 5, right 2, too late 3
+
+2) UNIT-GUESSING RULES, EVERY DAY 1900-01-01 TO 2200-01-01 (midnight UTC), PER TRUE UNIT
+   ranges where the rule is not right; 'wrong' = a different instant returned with no error
+  digit count  [<=10 digits s, <=13 ms, <=16 us, else ns]
+      true unit s   wrong days       0  refused days       0  right on every day
+      true unit ms  wrong days     230  refused days       0  wrong 1969-09-08..1969-12-31; wrong 1970-01-02..1970-04-26
+      true unit us  wrong days     230  refused days       0  wrong 1969-09-08..1969-12-31; wrong 1970-01-02..1970-04-26
+      true unit ns  wrong days     230  refused days       0  wrong 1969-09-08..1969-12-31; wrong 1970-01-02..1970-04-26
+  digit count, strict  [exactly 10/13/16/19 digits, else refuse]
+      true unit s   wrong days       0  refused days  23,149  refused 1938-04-25..2001-09-09
+      true unit ms  wrong days     208  refused days  22,941  refused 1938-04-25..1969-09-07; wrong 1969-09-08..1969-12-20; refused 1969-12-21..1970-01-12; wrong 1970-01-13..1970-04-26; refused 1970-04-27..2001-09-09
+      true unit us  wrong days     208  refused days  22,941  refused 1938-04-25..1969-09-07; wrong 1969-09-08..1969-12-20; refused 1969-12-21..1970-01-12; wrong 1970-01-13..1970-04-26; refused 1970-04-27..2001-09-09
+      true unit ns  wrong days     208  refused days  22,941  refused 1938-04-25..1969-09-07; wrong 1969-09-08..1969-12-20; refused 1969-12-21..1970-01-12; wrong 1970-01-13..1970-04-26; refused 1970-04-27..2001-09-09
+  magnitude  [<1e11 s, <1e14 ms, <1e17 us, else ns]
+      true unit s   wrong days       0  refused days       0  right on every day
+      true unit ms  wrong days   2,314  refused days       0  wrong 1966-11-01..1969-12-31; wrong 1970-01-02..1973-03-03
+      true unit us  wrong days   2,314  refused days       0  wrong 1966-11-01..1969-12-31; wrong 1970-01-02..1973-03-03
+      true unit ns  wrong days   2,314  refused days       0  wrong 1966-11-01..1969-12-31; wrong 1970-01-02..1973-03-03
+  lands in 1970-2100  [coarsest unit whose date is in 1970-2100, else refuse]
+      true unit s   wrong days  36,525  refused days  25,567  refused 1900-01-01..1969-12-31; wrong 2100-01-01..2200-01-01
+      true unit ms  wrong days  36,572  refused days  25,567  refused 1900-01-01..1969-12-31; wrong 1970-01-02..1970-02-17; wrong 2100-01-01..2200-01-01
+      true unit us  wrong days  36,572  refused days  25,567  refused 1900-01-01..1969-12-31; wrong 1970-01-02..1970-02-17; wrong 2100-01-01..2200-01-01
+      true unit ns  wrong days      47  refused days  62,092  refused 1900-01-01..1969-12-31; wrong 1970-01-02..1970-02-17; refused 2100-01-01..2200-01-01
+  lands in 2000-2100  [coarsest unit whose date is in 2000-2100, else refuse]
+      true unit s   wrong days       0  refused days  73,050  refused 1900-01-01..2000-01-01; refused 2100-01-01..2200-01-01
+      true unit ms  wrong days      37  refused days  73,013  refused 1900-01-01..1970-01-11; wrong 1970-01-12..1970-02-17; refused 1970-02-18..2000-01-01; refused 2100-01-01..2200-01-01
+      true unit us  wrong days      37  refused days  73,013  refused 1900-01-01..1970-01-11; wrong 1970-01-12..1970-02-17; refused 1970-02-18..2000-01-01; refused 2100-01-01..2200-01-01
+      true unit ns  wrong days      37  refused days  73,013  refused 1900-01-01..1970-01-11; wrong 1970-01-12..1970-02-17; refused 1970-02-18..2000-01-01; refused 2100-01-01..2200-01-01
+  arrow.get  [arrow library: above year 3000 in s try ms, then us]
+      true unit s   wrong days       0  refused days       0  right on every day
+      true unit ms  wrong days   1,095  refused days  24,848  refused 1900-01-01..1968-01-12; wrong 1968-01-13..1969-12-31; wrong 1970-01-02..1971-01-12
+      true unit us  wrong days     376  refused days  25,567  refused 1900-01-01..1969-12-31; wrong 1970-01-02..1971-01-12
+      true unit ns  wrong days     376  refused days 109,197  refused 1900-01-01..1969-12-31; wrong 1970-01-02..1971-01-12; refused 1971-01-13..2200-01-01
+  pandas read_json  [pandas: first of s, ms, us, ns that fits in 1677-2262]
+      true unit s   wrong days       0  refused days  25,933  refused 1900-01-01..1971-01-01
+      true unit ms  wrong days     106  refused days  25,568  refused 1900-01-01..1970-01-01; wrong 1970-01-02..1970-04-17
+      true unit us  wrong days     106  refused days  25,568  refused 1900-01-01..1970-01-01; wrong 1970-01-02..1970-04-17
+      true unit ns  wrong days     106  refused days  25,568  refused 1900-01-01..1970-01-01; wrong 1970-01-02..1970-04-17
+  SQLite 'auto'  [SQLite: 0-5373484.5 is a Julian day, else seconds]
+      true unit s   wrong days      63  refused days       0  wrong 1970-01-01..1970-03-04
+      true unit ms  wrong days   5,373  refused days 104,201  refused 1900-01-01..1963-04-27; wrong 1963-04-28..1978-01-11; refused 1978-01-12..2200-01-01
+      true unit us  wrong days       5  refused days 109,569  refused 1900-01-01..1969-12-29; wrong 1969-12-30..1970-01-03; refused 1970-01-04..2200-01-01
+      true unit ns  wrong days       1  refused days 109,573  refused 1900-01-01..1969-12-31; wrong 1970-01-01..1970-01-01; refused 1970-01-02..2200-01-01
+
+3) CUSTOMER TABLE, Generator(223): 3,000 fictional customers per column
+  sign-up 2024-2026, stored as s
+      digit count                      right 3,000  wrong     0  refused     0
+      digit count, strict              right 3,000  wrong     0  refused     0
+      magnitude                        right 3,000  wrong     0  refused     0
+      lands in 1970-2100               right 3,000  wrong     0  refused     0
+      lands in 2000-2100               right 3,000  wrong     0  refused     0
+      arrow.get                        right 3,000  wrong     0  refused     0
+      pandas read_json                 right 3,000  wrong     0  refused     0
+      SQLite 'auto'                    right 3,000  wrong     0  refused     0
+      magnitude of the column median   right 3,000  wrong     0  refused     0
+  sign-up 2024-2026, stored as ms
+      digit count                      right 3,000  wrong     0  refused     0
+      digit count, strict              right 3,000  wrong     0  refused     0
+      magnitude                        right 3,000  wrong     0  refused     0
+      lands in 1970-2100               right 3,000  wrong     0  refused     0
+      lands in 2000-2100               right 3,000  wrong     0  refused     0
+      arrow.get                        right 3,000  wrong     0  refused     0
+      pandas read_json                 right 3,000  wrong     0  refused     0
+      SQLite 'auto'                    right     0  wrong     0  refused 3,000
+      magnitude of the column median   right 3,000  wrong     0  refused     0
+  sign-up 2024-2026, stored as us
+      digit count                      right 3,000  wrong     0  refused     0
+      digit count, strict              right 3,000  wrong     0  refused     0
+      magnitude                        right 3,000  wrong     0  refused     0
+      lands in 1970-2100               right 3,000  wrong     0  refused     0
+      lands in 2000-2100               right 3,000  wrong     0  refused     0
+      arrow.get                        right 3,000  wrong     0  refused     0
+      pandas read_json                 right 3,000  wrong     0  refused     0
+      SQLite 'auto'                    right     0  wrong     0  refused 3,000
+      magnitude of the column median   right 3,000  wrong     0  refused     0
+  sign-up 2024-2026, stored as ns
+      digit count                      right 3,000  wrong     0  refused     0
+      digit count, strict              right 3,000  wrong     0  refused     0
+      magnitude                        right 3,000  wrong     0  refused     0
+      lands in 1970-2100               right 3,000  wrong     0  refused     0
+      lands in 2000-2100               right 3,000  wrong     0  refused     0
+      arrow.get                        right     0  wrong     0  refused 3,000
+      pandas read_json                 right 3,000  wrong     0  refused     0
+      SQLite 'auto'                    right     0  wrong     0  refused 3,000
+      magnitude of the column median   right 3,000  wrong     0  refused     0
+  date of birth 1940-2008, stored as ms
+      digit count                      right 2,972  wrong    28  refused     0
+      digit count, strict              right   336  wrong    25  refused 2,639
+      magnitude                        right 2,747  wrong   253  refused     0
+      lands in 1970-2100               right 1,708  wrong     5  refused 1,287
+      lands in 2000-2100               right   409  wrong     3  refused 2,588
+      arrow.get                        right 1,662  wrong   124  refused 1,214
+      pandas read_json                 right     0  wrong     0  refused 3,000
+      SQLite 'auto'                    right     0  wrong   624  refused 2,376
+      magnitude of the column median   right 3,000  wrong     0  refused     0
+  date of birth 1940-2008, stored as us
+      digit count                      right 2,972  wrong    28  refused     0
+      digit count, strict              right   336  wrong    25  refused 2,639
+      magnitude                        right 2,747  wrong   253  refused     0
+      lands in 1970-2100               right 1,708  wrong     5  refused 1,287
+      lands in 2000-2100               right   409  wrong     3  refused 2,588
+      arrow.get                        right 1,662  wrong    51  refused 1,287
+      pandas read_json                 right     0  wrong     0  refused 3,000
+      SQLite 'auto'                    right     0  wrong     1  refused 2,999
+      magnitude of the column median   right 3,000  wrong     0  refused     0
+  born 1970-1972 only, stored as ms
+      digit count                      right 2,674  wrong   326  refused     0
+      digit count, strict              right     0  wrong   298  refused 2,702
+      magnitude                        right     1  wrong 2,999  refused     0
+      lands in 1970-2100               right 2,865  wrong   135  refused     0
+      lands in 2000-2100               right     0  wrong   113  refused 2,887
+      arrow.get                        right 1,957  wrong 1,043  refused     0
+      pandas read_json                 right     0  wrong     0  refused 3,000
+      SQLite 'auto'                    right     0  wrong 3,000  refused     0
+      magnitude of the column median   right     1  wrong 2,999  refused     0
+
+4) 30 SEEDS (1-30), same table
+  sign-up 2024-2026, stored as s
+      digit count                      right 3,000, wrong 0, refused 0
+      digit count, strict              right 3,000, wrong 0, refused 0
+      magnitude                        right 3,000, wrong 0, refused 0
+      lands in 1970-2100               right 3,000, wrong 0, refused 0
+      lands in 2000-2100               right 3,000, wrong 0, refused 0
+      arrow.get                        right 3,000, wrong 0, refused 0
+      pandas read_json                 right 3,000, wrong 0, refused 0
+      SQLite 'auto'                    right 3,000, wrong 0, refused 0
+      magnitude of the column median   right 3,000, wrong 0, refused 0
+  sign-up 2024-2026, stored as ms
+      digit count                      right 3,000, wrong 0, refused 0
+      digit count, strict              right 3,000, wrong 0, refused 0
+      magnitude                        right 3,000, wrong 0, refused 0
+      lands in 1970-2100               right 3,000, wrong 0, refused 0
+      lands in 2000-2100               right 3,000, wrong 0, refused 0
+      arrow.get                        right 3,000, wrong 0, refused 0
+      pandas read_json                 right 3,000, wrong 0, refused 0
+      SQLite 'auto'                    right 0, wrong 0, refused 3,000
+      magnitude of the column median   right 3,000, wrong 0, refused 0
+  sign-up 2024-2026, stored as us
+      digit count                      right 3,000, wrong 0, refused 0
+      digit count, strict              right 3,000, wrong 0, refused 0
+      magnitude                        right 3,000, wrong 0, refused 0
+      lands in 1970-2100               right 3,000, wrong 0, refused 0
+      lands in 2000-2100               right 3,000, wrong 0, refused 0
+      arrow.get                        right 3,000, wrong 0, refused 0
+      pandas read_json                 right 3,000, wrong 0, refused 0
+      SQLite 'auto'                    right 0, wrong 0, refused 3,000
+      magnitude of the column median   right 3,000, wrong 0, refused 0
+  sign-up 2024-2026, stored as ns
+      digit count                      right 3,000, wrong 0, refused 0
+      digit count, strict              right 3,000, wrong 0, refused 0
+      magnitude                        right 3,000, wrong 0, refused 0
+      lands in 1970-2100               right 3,000, wrong 0, refused 0
+      lands in 2000-2100               right 3,000, wrong 0, refused 0
+      arrow.get                        right 0, wrong 0, refused 3,000
+      pandas read_json                 right 3,000, wrong 0, refused 0
+      SQLite 'auto'                    right 0, wrong 0, refused 3,000
+      magnitude of the column median   right 3,000, wrong 0, refused 0
+  date of birth 1940-2008, stored as ms
+      digit count                      right 2,958-2,981, wrong 19-42, refused 0
+      digit count, strict              right 292-339, wrong 17-39, refused 2,641-2,682
+      magnitude                        right 2,705-2,754, wrong 246-295, refused 0
+      lands in 1970-2100               right 1,652-1,747, wrong 1-12, refused 1,247-1,340
+      lands in 2000-2100               right 364-417, wrong 1-9, refused 2,579-2,633
+      arrow.get                        right 1,616-1,713, wrong 112-149, refused 1,161-1,271
+      pandas read_json                 right 0, wrong 0, refused 3,000
+      SQLite 'auto'                    right 0, wrong 590-690, refused 2,310-2,410
+      magnitude of the column median   right 3,000, wrong 0, refused 0
+  date of birth 1940-2008, stored as us
+      digit count                      right 2,958-2,981, wrong 19-42, refused 0
+      digit count, strict              right 292-339, wrong 17-39, refused 2,641-2,682
+      magnitude                        right 2,705-2,754, wrong 246-295, refused 0
+      lands in 1970-2100               right 1,652-1,747, wrong 1-12, refused 1,247-1,340
+      lands in 2000-2100               right 364-417, wrong 1-9, refused 2,579-2,633
+      arrow.get                        right 1,616-1,713, wrong 34-57, refused 1,247-1,340
+      pandas read_json                 right 0, wrong 0, refused 3,000
+      SQLite 'auto'                    right 0, wrong 0-2, refused 2,998-3,000
+      magnitude of the column median   right 3,000, wrong 0, refused 0
+  born 1970-1972 only, stored as ms
+      digit count                      right 2,645-2,714, wrong 286-355, refused 0
+      digit count, strict              right 0, wrong 257-322, refused 2,678-2,743
+      magnitude                        right 0-7, wrong 2,993-3,000, refused 0
+      lands in 1970-2100               right 2,857-2,893, wrong 107-143, refused 0
+      lands in 2000-2100               right 0, wrong 80-112, refused 2,888-2,920
+      arrow.get                        right 1,915-2,026, wrong 974-1,085, refused 0
+      pandas read_json                 right 0-3,000, wrong 0, refused 0-3,000
+      SQLite 'auto'                    right 0, wrong 3,000, refused 0
+      magnitude of the column median   right 0-7, wrong 2,993-3,000, refused 0
