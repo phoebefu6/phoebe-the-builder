@@ -3106,5 +3106,19 @@
     "product_slug": "data-engineering-pro",
     "repo_url": "https://github.com/phoebefu6/phoebe-the-builder/tree/main/data-engineering-pro/date-parser-ambiguity",
     "colab_url": "https://colab.research.google.com/github/phoebefu6/phoebe-the-builder/blob/main/data-engineering-pro/date-parser-ambiguity/demo.ipynb"
+  },
+  {
+    "day": 223,
+    "slug": "epoch-unit-guess",
+    "name": "The Timestamp Says 1970 - One Instant in Four Epoch Units Through 15 Real Readers: Seconds Read as 1970 by 5, ms Read as Year 58904 by DuckDB and PostgreSQL With No Error, the Pasted Magnitude Rule Misreads Every ms Date From 1966-11-01 to 1973-03-03 So 253 of 3,000 Dates of Birth Come Back Wrong, arrow.get Returns the Year 2421 for June 1970, and pandas read_json Leaves the Whole Column as Integers When One Customer Was Born on 1 January 1970",
+    "task": "shape",
+    "task_title": "Make raw values usable",
+    "problem": "An epoch timestamp is a bare integer with no unit on it, so every reader assumes one and every \"guess the unit from the size\" rule returns wrong dates around 1970, where dates of birth live, with no error.",
+    "status": "done",
+    "date": "2026-12-08",
+    "product_line": "Data Engineering Pro",
+    "product_slug": "data-engineering-pro",
+    "repo_url": "https://github.com/phoebefu6/phoebe-the-builder/tree/main/data-engineering-pro/epoch-unit-guess",
+    "colab_url": "https://colab.research.google.com/github/phoebefu6/phoebe-the-builder/blob/main/data-engineering-pro/epoch-unit-guess/demo.ipynb"
   }
 ]
