@@ -221,6 +221,7 @@ TASK_OF = {
     "sql-identifier-quoting": "trust",
     "int-overflow-cast": "trust",
     "date-parser-ambiguity": "shape",
+    "epoch-unit-guess": "shape",
     "prompt-linter": "evaluate", "prompt-registry": "evaluate",
     "fewshot-selector": "evaluate", "llm-router": "evaluate",
     "llm-cost-tracker": "evaluate", "token-cost-estimator": "evaluate",
