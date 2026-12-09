@@ -3120,5 +3120,19 @@
     "product_slug": "data-engineering-pro",
     "repo_url": "https://github.com/phoebefu6/phoebe-the-builder/tree/main/data-engineering-pro/epoch-unit-guess",
     "colab_url": "https://colab.research.google.com/github/phoebefu6/phoebe-the-builder/blob/main/data-engineering-pro/epoch-unit-guess/demo.ipynb"
+  },
+  {
+    "day": 224,
+    "slug": "hash-stability",
+    "name": "The Dedupe Key Changed Between Runs - Built-in hash() Gives 20 Keys in 20 Processes and Duplicates All 1,000 Re-Delivered Orders, Pinning PYTHONHASHSEED Still Re-Keys the 462 Rows With a Null, md5 of a Printed Row Breaks Once It Holds a Set (340 Duplicates), sort_keys Survives Column Order but Not 3 vs 3.0, json.dumps and JSON.stringify Agree on 0 of 3,000 Rows by Default, and a Typed Canonical Byte Spec Gives 0 Duplicates in Both Languages",
+    "task": "trust",
+    "task_title": "Prove it is right",
+    "problem": "A pipeline hashes each row into a dedupe key so a row delivered twice is stored once, but the usual recipes give the same record a different key in a new process, a new column order or a second language, and every changed key is a duplicate row\u2026",
+    "status": "done",
+    "date": "2026-12-09",
+    "product_line": "Data Engineering Pro",
+    "product_slug": "data-engineering-pro",
+    "repo_url": "https://github.com/phoebefu6/phoebe-the-builder/tree/main/data-engineering-pro/hash-stability",
+    "colab_url": "https://colab.research.google.com/github/phoebefu6/phoebe-the-builder/blob/main/data-engineering-pro/hash-stability/demo.ipynb"
   }
 ]
