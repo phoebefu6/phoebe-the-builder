@@ -1,0 +1,150 @@
+hash-stability evidence - Python 3.11.11, pandas 2.1.4, polars 1.41.2, Node v22.6.0, Darwin arm64
+
+RECIPES
+      hash(tuple(values))             Python's built-in hash of the values
+      hash(frozenset(items))          built-in hash, order-free
+      md5(str(row))                   md5 of the dict's printed form
+      md5('|'.join(values))           md5 of the values joined with a pipe
+      md5(json.dumps)                 json.dumps(row, default=str)
+      md5(json sort_keys)             json.dumps(row, sort_keys=True, default=str), the pasted recipe
+      md5(json sorted compact utf8)   sort_keys, separators=(',', ':'), ensure_ascii=False, default=str
+      pandas hash_pandas_object       pd.util.hash_pandas_object(frame, index=False)
+      polars hash_rows                pl.DataFrame(rows).hash_rows(seed=0)
+      typed canonical sha256          sorted keys, type tags, NFC, integral floats as ints, sets sorted
+
+1) ONE RECORD {'order_id': 'A-1001', 'customer': 'Zoë Brandt', 'qty': 3, 'amount': 59.97, 'note': None}
+   new process = distinct keys over 20 interpreters, PYTHONHASHSEED 1..20; [C] is per process; [D]-[F] change the input inside one process
+      [A] new process
+      [B] new process, row holds a set
+      [C] same process, the set was filled in reverse
+      [D] columns arrive in another order
+      [E] qty arrives as 3.0, not 3
+      [F] accents arrive decomposed (NFD)
+                                                                [A]                           [B]                           [C]                           [D]                           [E]                           [F]
+      hash(tuple(values))                   20 keys in 20 processes       20 keys in 20 processes  changed in 0 of 20 processes                   KEY CHANGED                      same key                   KEY CHANGED
+      hash(frozenset(items))                20 keys in 20 processes       20 keys in 20 processes  changed in 0 of 20 processes                      same key                      same key                   KEY CHANGED
+      md5(str(row))                                        same key        6 keys in 20 processes  changed in 5 of 20 processes                   KEY CHANGED                   KEY CHANGED                   KEY CHANGED
+      md5('|'.join(values))                                same key        6 keys in 20 processes  changed in 5 of 20 processes                   KEY CHANGED                   KEY CHANGED                   KEY CHANGED
+      md5(json.dumps)                                      same key        6 keys in 20 processes  changed in 5 of 20 processes                   KEY CHANGED                   KEY CHANGED                   KEY CHANGED
+      md5(json sort_keys)                                  same key        6 keys in 20 processes  changed in 5 of 20 processes                      same key                   KEY CHANGED                   KEY CHANGED
+      md5(json sorted compact utf8)                        same key        6 keys in 20 processes  changed in 5 of 20 processes                      same key                   KEY CHANGED                   KEY CHANGED
+      pandas hash_pandas_object                            same key        6 keys in 20 processes  changed in 5 of 20 processes                   KEY CHANGED                   KEY CHANGED                   KEY CHANGED
+      polars hash_rows                                     same key       20 keys in 20 processes  changed in 0 of 20 processes                   KEY CHANGED                   KEY CHANGED                   KEY CHANGED
+      typed canonical sha256                               same key                      same key  changed in 0 of 20 processes                      same key                      same key                      same key
+
+2) TWO DIFFERENT RECORDS, ONE PROCESS: DO THEY GET DIFFERENT KEYS?
+      [A] qty -1 vs qty -2
+      [B] 'a|b','c' vs 'a','b|c'
+      [C] note None vs note 'None'
+      [D] qty 1 vs qty '1'
+      [E] flag 1 vs flag True
+      [F] 0.1 + 0.2 vs 0.3
+      [G] qty 1 vs qty 1.0 (a choice)
+                                                                [A]                           [B]                           [C]                           [D]                           [E]                           [F]                           [G]
+      hash(tuple(values))                                  SAME KEY                     different                     different                     different                      SAME KEY                     different                      SAME KEY
+      hash(frozenset(items))                               SAME KEY                     different                     different                     different                      SAME KEY                     different                      SAME KEY
+      md5(str(row))                                       different                     different                     different                     different                     different                     different                     different
+      md5('|'.join(values))                               different                      SAME KEY                      SAME KEY                      SAME KEY                     different                     different                     different
+      md5(json.dumps)                                     different                     different                     different                     different                     different                     different                     different
+      md5(json sort_keys)                                 different                     different                     different                     different                     different                     different                     different
+      md5(json sorted compact utf8)                       different                     different                     different                     different                     different                     different                     different
+      pandas hash_pandas_object                           different                     different                     different                     different                      SAME KEY                     different                     different
+      polars hash_rows                                    different                     different                     different                     different                     different                     different                     different
+      typed canonical sha256                              different                     different                     different                     different                     different                     different                      SAME KEY
+
+3) RE-DELIVERY, Generator(224): 3,000 fictional orders keyed on day 1 (PYTHONHASHSEED=1); the last 1,000
+   are sent again on day 2 to a new process (PYTHONHASHSEED=2). Cells: re-delivered rows, of 1,000, whose key is new
+   (each would be inserted as a duplicate). Zero is the right answer.
+   re-delivered rows with a null note: 462, 1+ tags: 605, 2+ tags: 400, an accented name: 390
+      [A] distinct keys on day 1
+      [B] nothing else changed
+      [C] columns arrive in another order
+      [D] qty arrives as 3.0, not 3
+      [E] accents arrive decomposed (NFD)
+                                                                [A]                           [B]                           [C]                           [D]                           [E]
+      hash(tuple(values))                                     3,000                         1,000                         1,000                         1,000                         1,000
+      hash(frozenset(items))                                  3,000                         1,000                         1,000                         1,000                         1,000
+      md5(str(row))                                           3,000                           340                         1,000                         1,000                           602
+      md5('|'.join(values))                                   3,000                           340                         1,000                         1,000                           602
+      md5(json.dumps)                                         3,000                           340                         1,000                         1,000                           602
+      md5(json sort_keys)                                     3,000                           340                           340                         1,000                           602
+      md5(json sorted compact utf8)                           3,000                           340                           340                         1,000                           602
+      pandas hash_pandas_object                               3,000                           340                         1,000                         1,000                           602
+      polars hash_rows                                        3,000                           605                         1,000                         1,000                           758
+      typed canonical sha256                                  3,000                             0                             0                             0                             0
+
+4) THE SAME, PYTHONHASHSEED=0 PINNED IN BOTH PROCESSES
+      [A] distinct keys on day 1
+      [B] nothing else changed
+      [C] columns arrive in another order
+      [D] qty arrives as 3.0, not 3
+      [E] accents arrive decomposed (NFD)
+                                                                [A]                           [B]                           [C]                           [D]                           [E]
+      hash(tuple(values))                                     3,000                           462                         1,000                           462                           673
+      hash(frozenset(items))                                  3,000                           462                           462                           462                           673
+      md5(str(row))                                           3,000                             0                         1,000                         1,000                           390
+      md5('|'.join(values))                                   3,000                             0                         1,000                         1,000                           390
+      md5(json.dumps)                                         3,000                             0                         1,000                         1,000                           390
+      md5(json sort_keys)                                     3,000                             0                             0                         1,000                           390
+      md5(json sorted compact utf8)                           3,000                             0                             0                         1,000                           390
+      pandas hash_pandas_object                               3,000                             0                         1,000                         1,000                           390
+      polars hash_rows                                        3,000                             0                         1,000                         1,000                           390
+      typed canonical sha256                                  3,000                             0                             0                             0                             0
+
+5) PYTHON AND NODE READ THE SAME JSON FILE (3,000 orders, tags as a sorted list): rows where both keys agree
+      md5('|'.join(values))                0   Node side: Object.values(row).join('|')
+      md5(json.dumps)                      0   Node side: JSON.stringify(row)
+      md5(json sort_keys)                  0   Node side: JSON.stringify(row, sortedKeys)
+      md5(json sorted compact utf8)    1,575   Node side: JSON.stringify(row, sortedKeys)
+      typed canonical sha256           3,000   Node side: the same byte spec, written in JavaScript
+      rows with a non-ASCII name: 1,150, a whole-number amount: 1,425, a null note: 1,459, tags: 1,817
+      one float, three printed forms:   Python repr / json.dumps / JSON.stringify
+          12.0                       12.0                       12
+          0.1                        0.1                        0.1
+          1e-07                      1e-07                      1e-7
+          1e+16                      1e+16                      10000000000000000
+          1e+21                      1e+21                      1e+21
+          1e+22                      1e+22                      1e+22
+          1.2345678901234568e+17     1.2345678901234568e+17     123456789012345680
+
+6) 30 SEEDS (orders Generator(s), day 1 PYTHONHASHSEED=s, day 2 PYTHONHASHSEED=s+100), min-max of the same cells
+   re-delivery, new hash seed
+      [A] distinct keys on day 1
+      [B] nothing else changed
+      [C] columns arrive in another order
+      [D] qty arrives as 3.0, not 3
+      [E] accents arrive decomposed (NFD)
+                                                                [A]                           [B]                           [C]                           [D]                           [E]
+      hash(tuple(values))                                     3,000                         1,000                         1,000                         1,000                         1,000
+      hash(frozenset(items))                                  3,000                         1,000                         1,000                         1,000                         1,000
+      md5(str(row))                                           3,000                       104-365                         1,000                         1,000                       452-624
+      md5('|'.join(values))                                   3,000                       104-365                         1,000                         1,000                       452-624
+      md5(json.dumps)                                         3,000                       104-365                         1,000                         1,000                       452-624
+      md5(json sort_keys)                                     3,000                       104-365                       104-365                         1,000                       452-624
+      md5(json sorted compact utf8)                           3,000                       104-365                       104-365                         1,000                       452-624
+      pandas hash_pandas_object                               3,000                       104-365                         1,000                         1,000                       452-624
+      polars hash_rows                                        3,000                       569-642                         1,000                         1,000                       732-792
+      typed canonical sha256                                  3,000                             0                             0                             0                             0
+   re-delivery, PYTHONHASHSEED=0 in both
+      [A] distinct keys on day 1
+      [B] nothing else changed
+      [C] columns arrive in another order
+      [D] qty arrives as 3.0, not 3
+      [E] accents arrive decomposed (NFD)
+                                                                [A]                           [B]                           [C]                           [D]                           [E]
+      hash(tuple(values))                                     3,000                       477-529                         1,000                       477-529                       666-734
+      hash(frozenset(items))                                  3,000                       477-529                       477-529                       477-529                       666-734
+      md5(str(row))                                           3,000                             0                         1,000                         1,000                       354-418
+      md5('|'.join(values))                                   3,000                             0                         1,000                         1,000                       354-418
+      md5(json.dumps)                                         3,000                             0                         1,000                         1,000                       354-418
+      md5(json sort_keys)                                     3,000                             0                             0                         1,000                       354-418
+      md5(json sorted compact utf8)                           3,000                             0                             0                         1,000                       354-418
+      pandas hash_pandas_object                               3,000                             0                         1,000                         1,000                       354-418
+      polars hash_rows                                        3,000                             0                         1,000                         1,000                       354-418
+      typed canonical sha256                                  3,000                             0                             0                             0                             0
+   Python and Node agree on
+      md5('|'.join(values))           0
+      md5(json.dumps)                 0
+      md5(json sort_keys)             0
+      md5(json sorted compact utf8)   1,514-1,664
+      typed canonical sha256          3,000

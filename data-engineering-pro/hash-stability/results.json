@@ -1,0 +1,6484 @@
+{
+ "versions": "Python 3.11.11, pandas 2.1.4, polars 1.41.2, Node v22.6.0, Darwin arm64",
+ "notes": {
+  "hash(tuple(values))": "Python's built-in hash of the values",
+  "hash(frozenset(items))": "built-in hash, order-free",
+  "md5(str(row))": "md5 of the dict's printed form",
+  "md5('|'.join(values))": "md5 of the values joined with a pipe",
+  "md5(json.dumps)": "json.dumps(row, default=str)",
+  "md5(json sort_keys)": "json.dumps(row, sort_keys=True, default=str), the pasted recipe",
+  "md5(json sorted compact utf8)": "sort_keys, separators=(',', ':'), ensure_ascii=False, default=str",
+  "pandas hash_pandas_object": "pd.util.hash_pandas_object(frame, index=False)",
+  "polars hash_rows": "pl.DataFrame(rows).hash_rows(seed=0)",
+  "typed canonical sha256": "sorted keys, type tags, NFC, integral floats as ints, sets sorted"
+ },
+ "probe": {
+  "hash(tuple(values))": {
+   "new process": "20 keys in 20 processes",
+   "new process, row holds a set": "20 keys in 20 processes",
+   "same process, the set was filled in reverse": "changed in 0 of 20 processes",
+   "columns arrive in another order": "KEY CHANGED",
+   "qty arrives as 3.0, not 3": "same key",
+   "accents arrive decomposed (NFD)": "KEY CHANGED"
+  },
+  "hash(frozenset(items))": {
+   "new process": "20 keys in 20 processes",
+   "new process, row holds a set": "20 keys in 20 processes",
+   "same process, the set was filled in reverse": "changed in 0 of 20 processes",
+   "columns arrive in another order": "same key",
+   "qty arrives as 3.0, not 3": "same key",
+   "accents arrive decomposed (NFD)": "KEY CHANGED"
+  },
+  "md5(str(row))": {
+   "new process": "same key",
+   "new process, row holds a set": "6 keys in 20 processes",
+   "same process, the set was filled in reverse": "changed in 5 of 20 processes",
+   "columns arrive in another order": "KEY CHANGED",
+   "qty arrives as 3.0, not 3": "KEY CHANGED",
+   "accents arrive decomposed (NFD)": "KEY CHANGED"
+  },
+  "md5('|'.join(values))": {
+   "new process": "same key",
+   "new process, row holds a set": "6 keys in 20 processes",
+   "same process, the set was filled in reverse": "changed in 5 of 20 processes",
+   "columns arrive in another order": "KEY CHANGED",
+   "qty arrives as 3.0, not 3": "KEY CHANGED",
+   "accents arrive decomposed (NFD)": "KEY CHANGED"
+  },
+  "md5(json.dumps)": {
+   "new process": "same key",
+   "new process, row holds a set": "6 keys in 20 processes",
+   "same process, the set was filled in reverse": "changed in 5 of 20 processes",
+   "columns arrive in another order": "KEY CHANGED",
+   "qty arrives as 3.0, not 3": "KEY CHANGED",
+   "accents arrive decomposed (NFD)": "KEY CHANGED"
+  },
+  "md5(json sort_keys)": {
+   "new process": "same key",
+   "new process, row holds a set": "6 keys in 20 processes",
+   "same process, the set was filled in reverse": "changed in 5 of 20 processes",
+   "columns arrive in another order": "same key",
+   "qty arrives as 3.0, not 3": "KEY CHANGED",
+   "accents arrive decomposed (NFD)": "KEY CHANGED"
+  },
+  "md5(json sorted compact utf8)": {
+   "new process": "same key",
+   "new process, row holds a set": "6 keys in 20 processes",
+   "same process, the set was filled in reverse": "changed in 5 of 20 processes",
+   "columns arrive in another order": "same key",
+   "qty arrives as 3.0, not 3": "KEY CHANGED",
+   "accents arrive decomposed (NFD)": "KEY CHANGED"
+  },
+  "pandas hash_pandas_object": {
+   "new process": "same key",
+   "new process, row holds a set": "6 keys in 20 processes",
+   "same process, the set was filled in reverse": "changed in 5 of 20 processes",
+   "columns arrive in another order": "KEY CHANGED",
+   "qty arrives as 3.0, not 3": "KEY CHANGED",
+   "accents arrive decomposed (NFD)": "KEY CHANGED"
+  },
+  "polars hash_rows": {
+   "new process": "same key",
+   "new process, row holds a set": "20 keys in 20 processes",
+   "same process, the set was filled in reverse": "changed in 0 of 20 processes",
+   "columns arrive in another order": "KEY CHANGED",
+   "qty arrives as 3.0, not 3": "KEY CHANGED",
+   "accents arrive decomposed (NFD)": "KEY CHANGED"
+  },
+  "typed canonical sha256": {
+   "new process": "same key",
+   "new process, row holds a set": "same key",
+   "same process, the set was filled in reverse": "changed in 0 of 20 processes",
+   "columns arrive in another order": "same key",
+   "qty arrives as 3.0, not 3": "same key",
+   "accents arrive decomposed (NFD)": "same key"
+  }
+ },
+ "collisions": {
+  "hash(tuple(values))": {
+   "qty -1 vs qty -2": "SAME KEY",
+   "'a|b','c' vs 'a','b|c'": "different",
+   "note None vs note 'None'": "different",
+   "qty 1 vs qty '1'": "different",
+   "flag 1 vs flag True": "SAME KEY",
+   "0.1 + 0.2 vs 0.3": "different",
+   "qty 1 vs qty 1.0 (a choice)": "SAME KEY"
+  },
+  "hash(frozenset(items))": {
+   "qty -1 vs qty -2": "SAME KEY",
+   "'a|b','c' vs 'a','b|c'": "different",
+   "note None vs note 'None'": "different",
+   "qty 1 vs qty '1'": "different",
+   "flag 1 vs flag True": "SAME KEY",
+   "0.1 + 0.2 vs 0.3": "different",
+   "qty 1 vs qty 1.0 (a choice)": "SAME KEY"
+  },
+  "md5(str(row))": {
+   "qty -1 vs qty -2": "different",
+   "'a|b','c' vs 'a','b|c'": "different",
+   "note None vs note 'None'": "different",
+   "qty 1 vs qty '1'": "different",
+   "flag 1 vs flag True": "different",
+   "0.1 + 0.2 vs 0.3": "different",
+   "qty 1 vs qty 1.0 (a choice)": "different"
+  },
+  "md5('|'.join(values))": {
+   "qty -1 vs qty -2": "different",
+   "'a|b','c' vs 'a','b|c'": "SAME KEY",
+   "note None vs note 'None'": "SAME KEY",
+   "qty 1 vs qty '1'": "SAME KEY",
+   "flag 1 vs flag True": "different",
+   "0.1 + 0.2 vs 0.3": "different",
+   "qty 1 vs qty 1.0 (a choice)": "different"
+  },
+  "md5(json.dumps)": {
+   "qty -1 vs qty -2": "different",
+   "'a|b','c' vs 'a','b|c'": "different",
+   "note None vs note 'None'": "different",
+   "qty 1 vs qty '1'": "different",
+   "flag 1 vs flag True": "different",
+   "0.1 + 0.2 vs 0.3": "different",
+   "qty 1 vs qty 1.0 (a choice)": "different"
+  },
+  "md5(json sort_keys)": {
+   "qty -1 vs qty -2": "different",
+   "'a|b','c' vs 'a','b|c'": "different",
+   "note None vs note 'None'": "different",
+   "qty 1 vs qty '1'": "different",
+   "flag 1 vs flag True": "different",
+   "0.1 + 0.2 vs 0.3": "different",
+   "qty 1 vs qty 1.0 (a choice)": "different"
+  },
+  "md5(json sorted compact utf8)": {
+   "qty -1 vs qty -2": "different",
+   "'a|b','c' vs 'a','b|c'": "different",
+   "note None vs note 'None'": "different",
+   "qty 1 vs qty '1'": "different",
+   "flag 1 vs flag True": "different",
+   "0.1 + 0.2 vs 0.3": "different",
+   "qty 1 vs qty 1.0 (a choice)": "different"
+  },
+  "pandas hash_pandas_object": {
+   "qty -1 vs qty -2": "different",
+   "'a|b','c' vs 'a','b|c'": "different",
+   "note None vs note 'None'": "different",
+   "qty 1 vs qty '1'": "different",
+   "flag 1 vs flag True": "SAME KEY",
+   "0.1 + 0.2 vs 0.3": "different",
+   "qty 1 vs qty 1.0 (a choice)": "different"
+  },
+  "polars hash_rows": {
+   "qty -1 vs qty -2": "different",
+   "'a|b','c' vs 'a','b|c'": "different",
+   "note None vs note 'None'": "different",
+   "qty 1 vs qty '1'": "different",
+   "flag 1 vs flag True": "different",
+   "0.1 + 0.2 vs 0.3": "different",
+   "qty 1 vs qty 1.0 (a choice)": "different"
+  },
+  "typed canonical sha256": {
+   "qty -1 vs qty -2": "different",
+   "'a|b','c' vs 'a','b|c'": "different",
+   "note None vs note 'None'": "different",
+   "qty 1 vs qty '1'": "different",
+   "flag 1 vs flag True": "different",
+   "0.1 + 0.2 vs 0.3": "different",
+   "qty 1 vs qty 1.0 (a choice)": "SAME KEY"
+  }
+ },
+ "main": {
+  "redelivery": {
+   "hash(tuple(values))": {
+    "distinct keys on day 1": 3000,
+    "nothing else changed": 1000,
+    "columns arrive in another order": 1000,
+    "qty arrives as 3.0, not 3": 1000,
+    "accents arrive decomposed (NFD)": 1000
+   },
+   "hash(frozenset(items))": {
+    "distinct keys on day 1": 3000,
+    "nothing else changed": 1000,
+    "columns arrive in another order": 1000,
+    "qty arrives as 3.0, not 3": 1000,
+    "accents arrive decomposed (NFD)": 1000
+   },
+   "md5(str(row))": {
+    "distinct keys on day 1": 3000,
+    "nothing else changed": 340,
+    "columns arrive in another order": 1000,
+    "qty arrives as 3.0, not 3": 1000,
+    "accents arrive decomposed (NFD)": 602
+   },
+   "md5('|'.join(values))": {
+    "distinct keys on day 1": 3000,
+    "nothing else changed": 340,
+    "columns arrive in another order": 1000,
+    "qty arrives as 3.0, not 3": 1000,
+    "accents arrive decomposed (NFD)": 602
+   },
+   "md5(json.dumps)": {
+    "distinct keys on day 1": 3000,
+    "nothing else changed": 340,
+    "columns arrive in another order": 1000,
+    "qty arrives as 3.0, not 3": 1000,
+    "accents arrive decomposed (NFD)": 602
+   },
+   "md5(json sort_keys)": {
+    "distinct keys on day 1": 3000,
+    "nothing else changed": 340,
+    "columns arrive in another order": 340,
+    "qty arrives as 3.0, not 3": 1000,
+    "accents arrive decomposed (NFD)": 602
+   },
+   "md5(json sorted compact utf8)": {
+    "distinct keys on day 1": 3000,
+    "nothing else changed": 340,
+    "columns arrive in another order": 340,
+    "qty arrives as 3.0, not 3": 1000,
+    "accents arrive decomposed (NFD)": 602
+   },
+   "pandas hash_pandas_object": {
+    "distinct keys on day 1": 3000,
+    "nothing else changed": 340,
+    "columns arrive in another order": 1000,
+    "qty arrives as 3.0, not 3": 1000,
+    "accents arrive decomposed (NFD)": 602
+   },
+   "polars hash_rows": {
+    "distinct keys on day 1": 3000,
+    "nothing else changed": 605,
+    "columns arrive in another order": 1000,
+    "qty arrives as 3.0, not 3": 1000,
+    "accents arrive decomposed (NFD)": 758
+   },
+   "typed canonical sha256": {
+    "distinct keys on day 1": 3000,
+    "nothing else changed": 0,
+    "columns arrive in another order": 0,
+    "qty arrives as 3.0, not 3": 0,
+    "accents arrive decomposed (NFD)": 0
+   }
+  },
+  "pinned": {
+   "hash(tuple(values))": {
+    "distinct keys on day 1": 3000,
+    "nothing else changed": 462,
+    "columns arrive in another order": 1000,
+    "qty arrives as 3.0, not 3": 462,
+    "accents arrive decomposed (NFD)": 673
+   },
+   "hash(frozenset(items))": {
+    "distinct keys on day 1": 3000,
+    "nothing else changed": 462,
+    "columns arrive in another order": 462,
+    "qty arrives as 3.0, not 3": 462,
+    "accents arrive decomposed (NFD)": 673
+   },
+   "md5(str(row))": {
+    "distinct keys on day 1": 3000,
+    "nothing else changed": 0,
+    "columns arrive in another order": 1000,
+    "qty arrives as 3.0, not 3": 1000,
+    "accents arrive decomposed (NFD)": 390
+   },
+   "md5('|'.join(values))": {
+    "distinct keys on day 1": 3000,
+    "nothing else changed": 0,
+    "columns arrive in another order": 1000,
+    "qty arrives as 3.0, not 3": 1000,
+    "accents arrive decomposed (NFD)": 390
+   },
+   "md5(json.dumps)": {
+    "distinct keys on day 1": 3000,
+    "nothing else changed": 0,
+    "columns arrive in another order": 1000,
+    "qty arrives as 3.0, not 3": 1000,
+    "accents arrive decomposed (NFD)": 390
+   },
+   "md5(json sort_keys)": {
+    "distinct keys on day 1": 3000,
+    "nothing else changed": 0,
+    "columns arrive in another order": 0,
+    "qty arrives as 3.0, not 3": 1000,
+    "accents arrive decomposed (NFD)": 390
+   },
+   "md5(json sorted compact utf8)": {
+    "distinct keys on day 1": 3000,
+    "nothing else changed": 0,
+    "columns arrive in another order": 0,
+    "qty arrives as 3.0, not 3": 1000,
+    "accents arrive decomposed (NFD)": 390
+   },
+   "pandas hash_pandas_object": {
+    "distinct keys on day 1": 3000,
+    "nothing else changed": 0,
+    "columns arrive in another order": 1000,
+    "qty arrives as 3.0, not 3": 1000,
+    "accents arrive decomposed (NFD)": 390
+   },
+   "polars hash_rows": {
+    "distinct keys on day 1": 3000,
+    "nothing else changed": 0,
+    "columns arrive in another order": 1000,
+    "qty arrives as 3.0, not 3": 1000,
+    "accents arrive decomposed (NFD)": 390
+   },
+   "typed canonical sha256": {
+    "distinct keys on day 1": 3000,
+    "nothing else changed": 0,
+    "columns arrive in another order": 0,
+    "qty arrives as 3.0, not 3": 0,
+    "accents arrive decomposed (NFD)": 0
+   }
+  },
+  "languages": {
+   "rows": 3000,
+   "agree": {
+    "md5('|'.join(values))": 0,
+    "md5(json.dumps)": 0,
+    "md5(json sort_keys)": 0,
+    "md5(json sorted compact utf8)": 1575,
+    "typed canonical sha256": 3000
+   },
+   "rows with a non-ASCII name": 1150,
+   "rows with a whole-number amount": 1425,
+   "rows with a null note": 1459,
+   "rows with tags": 1817,
+   "numbers": [
+    [
+     "12.0",
+     "12.0",
+     "12"
+    ],
+    [
+     "0.1",
+     "0.1",
+     "0.1"
+    ],
+    [
+     "1e-07",
+     "1e-07",
+     "1e-7"
+    ],
+    [
+     "1e+16",
+     "1e+16",
+     "10000000000000000"
+    ],
+    [
+     "1e+21",
+     "1e+21",
+     "1e+21"
+    ],
+    [
+     "1e+22",
+     "1e+22",
+     "1e+22"
+    ],
+    [
+     "1.2345678901234568e+17",
+     "1.2345678901234568e+17",
+     "123456789012345680"
+    ]
+   ]
+  },
+  "shape": {
+   "a null note": 462,
+   "1+ tags": 605,
+   "2+ tags": 400,
+   "an accented name": 390
+  }
+ },
+ "seeds": [
+  {
+   "redelivery": {
+    "hash(tuple(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 1000,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 1000
+    },
+    "hash(frozenset(items))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 1000,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 1000
+    },
+    "md5(str(row))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 314,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 576
+    },
+    "md5('|'.join(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 314,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 576
+    },
+    "md5(json.dumps)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 314,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 576
+    },
+    "md5(json sort_keys)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 314,
+     "columns arrive in another order": 314,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 576
+    },
+    "md5(json sorted compact utf8)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 314,
+     "columns arrive in another order": 314,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 576
+    },
+    "pandas hash_pandas_object": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 314,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 576
+    },
+    "polars hash_rows": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 589,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 753
+    },
+    "typed canonical sha256": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 0,
+     "accents arrive decomposed (NFD)": 0
+    }
+   },
+   "pinned": {
+    "hash(tuple(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 529,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 529,
+     "accents arrive decomposed (NFD)": 707
+    },
+    "hash(frozenset(items))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 529,
+     "columns arrive in another order": 529,
+     "qty arrives as 3.0, not 3": 529,
+     "accents arrive decomposed (NFD)": 707
+    },
+    "md5(str(row))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 377
+    },
+    "md5('|'.join(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 377
+    },
+    "md5(json.dumps)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 377
+    },
+    "md5(json sort_keys)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 377
+    },
+    "md5(json sorted compact utf8)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 377
+    },
+    "pandas hash_pandas_object": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 377
+    },
+    "polars hash_rows": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 377
+    },
+    "typed canonical sha256": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 0,
+     "accents arrive decomposed (NFD)": 0
+    }
+   },
+   "languages": {
+    "rows": 3000,
+    "agree": {
+     "md5('|'.join(values))": 0,
+     "md5(json.dumps)": 0,
+     "md5(json sort_keys)": 0,
+     "md5(json sorted compact utf8)": 1514,
+     "typed canonical sha256": 3000
+    },
+    "rows with a non-ASCII name": 1158,
+    "rows with a whole-number amount": 1486,
+    "rows with a null note": 1533,
+    "rows with tags": 1785,
+    "numbers": [
+     [
+      "12.0",
+      "12.0",
+      "12"
+     ],
+     [
+      "0.1",
+      "0.1",
+      "0.1"
+     ],
+     [
+      "1e-07",
+      "1e-07",
+      "1e-7"
+     ],
+     [
+      "1e+16",
+      "1e+16",
+      "10000000000000000"
+     ],
+     [
+      "1e+21",
+      "1e+21",
+      "1e+21"
+     ],
+     [
+      "1e+22",
+      "1e+22",
+      "1e+22"
+     ],
+     [
+      "1.2345678901234568e+17",
+      "1.2345678901234568e+17",
+      "123456789012345680"
+     ]
+    ]
+   },
+   "shape": {
+    "a null note": 529,
+    "1+ tags": 589,
+    "2+ tags": 405,
+    "an accented name": 377
+   }
+  },
+  {
+   "redelivery": {
+    "hash(tuple(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 1000,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 1000
+    },
+    "hash(frozenset(items))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 1000,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 1000
+    },
+    "md5(str(row))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 338,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 603
+    },
+    "md5('|'.join(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 338,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 603
+    },
+    "md5(json.dumps)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 338,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 603
+    },
+    "md5(json sort_keys)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 338,
+     "columns arrive in another order": 338,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 603
+    },
+    "md5(json sorted compact utf8)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 338,
+     "columns arrive in another order": 338,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 603
+    },
+    "pandas hash_pandas_object": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 338,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 603
+    },
+    "polars hash_rows": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 601,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 763
+    },
+    "typed canonical sha256": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 0,
+     "accents arrive decomposed (NFD)": 0
+    }
+   },
+   "pinned": {
+    "hash(tuple(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 495,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 495,
+     "accents arrive decomposed (NFD)": 695
+    },
+    "hash(frozenset(items))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 495,
+     "columns arrive in another order": 495,
+     "qty arrives as 3.0, not 3": 495,
+     "accents arrive decomposed (NFD)": 695
+    },
+    "md5(str(row))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 379
+    },
+    "md5('|'.join(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 379
+    },
+    "md5(json.dumps)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 379
+    },
+    "md5(json sort_keys)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 379
+    },
+    "md5(json sorted compact utf8)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 379
+    },
+    "pandas hash_pandas_object": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 379
+    },
+    "polars hash_rows": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 379
+    },
+    "typed canonical sha256": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 0,
+     "accents arrive decomposed (NFD)": 0
+    }
+   },
+   "languages": {
+    "rows": 3000,
+    "agree": {
+     "md5('|'.join(values))": 0,
+     "md5(json.dumps)": 0,
+     "md5(json sort_keys)": 0,
+     "md5(json sorted compact utf8)": 1562,
+     "typed canonical sha256": 3000
+    },
+    "rows with a non-ASCII name": 1151,
+    "rows with a whole-number amount": 1438,
+    "rows with a null note": 1527,
+    "rows with tags": 1797,
+    "numbers": [
+     [
+      "12.0",
+      "12.0",
+      "12"
+     ],
+     [
+      "0.1",
+      "0.1",
+      "0.1"
+     ],
+     [
+      "1e-07",
+      "1e-07",
+      "1e-7"
+     ],
+     [
+      "1e+16",
+      "1e+16",
+      "10000000000000000"
+     ],
+     [
+      "1e+21",
+      "1e+21",
+      "1e+21"
+     ],
+     [
+      "1e+22",
+      "1e+22",
+      "1e+22"
+     ],
+     [
+      "1.2345678901234568e+17",
+      "1.2345678901234568e+17",
+      "123456789012345680"
+     ]
+    ]
+   },
+   "shape": {
+    "a null note": 495,
+    "1+ tags": 601,
+    "2+ tags": 410,
+    "an accented name": 379
+   }
+  },
+  {
+   "redelivery": {
+    "hash(tuple(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 1000,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 1000
+    },
+    "hash(frozenset(items))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 1000,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 1000
+    },
+    "md5(str(row))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 204,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 524
+    },
+    "md5('|'.join(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 204,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 524
+    },
+    "md5(json.dumps)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 204,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 524
+    },
+    "md5(json sort_keys)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 204,
+     "columns arrive in another order": 204,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 524
+    },
+    "md5(json sorted compact utf8)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 204,
+     "columns arrive in another order": 204,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 524
+    },
+    "pandas hash_pandas_object": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 204,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 524
+    },
+    "polars hash_rows": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 589,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 763
+    },
+    "typed canonical sha256": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 0,
+     "accents arrive decomposed (NFD)": 0
+    }
+   },
+   "pinned": {
+    "hash(tuple(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 511,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 511,
+     "accents arrive decomposed (NFD)": 688
+    },
+    "hash(frozenset(items))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 511,
+     "columns arrive in another order": 511,
+     "qty arrives as 3.0, not 3": 511,
+     "accents arrive decomposed (NFD)": 688
+    },
+    "md5(str(row))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 393
+    },
+    "md5('|'.join(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 393
+    },
+    "md5(json.dumps)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 393
+    },
+    "md5(json sort_keys)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 393
+    },
+    "md5(json sorted compact utf8)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 393
+    },
+    "pandas hash_pandas_object": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 393
+    },
+    "polars hash_rows": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 393
+    },
+    "typed canonical sha256": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 0,
+     "accents arrive decomposed (NFD)": 0
+    }
+   },
+   "languages": {
+    "rows": 3000,
+    "agree": {
+     "md5('|'.join(values))": 0,
+     "md5(json.dumps)": 0,
+     "md5(json sort_keys)": 0,
+     "md5(json sorted compact utf8)": 1576,
+     "typed canonical sha256": 3000
+    },
+    "rows with a non-ASCII name": 1199,
+    "rows with a whole-number amount": 1424,
+    "rows with a null note": 1481,
+    "rows with tags": 1780,
+    "numbers": [
+     [
+      "12.0",
+      "12.0",
+      "12"
+     ],
+     [
+      "0.1",
+      "0.1",
+      "0.1"
+     ],
+     [
+      "1e-07",
+      "1e-07",
+      "1e-7"
+     ],
+     [
+      "1e+16",
+      "1e+16",
+      "10000000000000000"
+     ],
+     [
+      "1e+21",
+      "1e+21",
+      "1e+21"
+     ],
+     [
+      "1e+22",
+      "1e+22",
+      "1e+22"
+     ],
+     [
+      "1.2345678901234568e+17",
+      "1.2345678901234568e+17",
+      "123456789012345680"
+     ]
+    ]
+   },
+   "shape": {
+    "a null note": 511,
+    "1+ tags": 589,
+    "2+ tags": 411,
+    "an accented name": 393
+   }
+  },
+  {
+   "redelivery": {
+    "hash(tuple(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 1000,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 1000
+    },
+    "hash(frozenset(items))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 1000,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 1000
+    },
+    "md5(str(row))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 316,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 570
+    },
+    "md5('|'.join(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 316,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 570
+    },
+    "md5(json.dumps)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 316,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 570
+    },
+    "md5(json sort_keys)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 316,
+     "columns arrive in another order": 316,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 570
+    },
+    "md5(json sorted compact utf8)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 316,
+     "columns arrive in another order": 316,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 570
+    },
+    "pandas hash_pandas_object": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 316,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 570
+    },
+    "polars hash_rows": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 596,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 744
+    },
+    "typed canonical sha256": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 0,
+     "accents arrive decomposed (NFD)": 0
+    }
+   },
+   "pinned": {
+    "hash(tuple(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 500,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 500,
+     "accents arrive decomposed (NFD)": 699
+    },
+    "hash(frozenset(items))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 500,
+     "columns arrive in another order": 500,
+     "qty arrives as 3.0, not 3": 500,
+     "accents arrive decomposed (NFD)": 699
+    },
+    "md5(str(row))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 391
+    },
+    "md5('|'.join(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 391
+    },
+    "md5(json.dumps)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 391
+    },
+    "md5(json sort_keys)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 391
+    },
+    "md5(json sorted compact utf8)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 391
+    },
+    "pandas hash_pandas_object": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 391
+    },
+    "polars hash_rows": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 391
+    },
+    "typed canonical sha256": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 0,
+     "accents arrive decomposed (NFD)": 0
+    }
+   },
+   "languages": {
+    "rows": 3000,
+    "agree": {
+     "md5('|'.join(values))": 0,
+     "md5(json.dumps)": 0,
+     "md5(json sort_keys)": 0,
+     "md5(json sorted compact utf8)": 1575,
+     "typed canonical sha256": 3000
+    },
+    "rows with a non-ASCII name": 1174,
+    "rows with a whole-number amount": 1425,
+    "rows with a null note": 1529,
+    "rows with tags": 1748,
+    "numbers": [
+     [
+      "12.0",
+      "12.0",
+      "12"
+     ],
+     [
+      "0.1",
+      "0.1",
+      "0.1"
+     ],
+     [
+      "1e-07",
+      "1e-07",
+      "1e-7"
+     ],
+     [
+      "1e+16",
+      "1e+16",
+      "10000000000000000"
+     ],
+     [
+      "1e+21",
+      "1e+21",
+      "1e+21"
+     ],
+     [
+      "1e+22",
+      "1e+22",
+      "1e+22"
+     ],
+     [
+      "1.2345678901234568e+17",
+      "1.2345678901234568e+17",
+      "123456789012345680"
+     ]
+    ]
+   },
+   "shape": {
+    "a null note": 500,
+    "1+ tags": 596,
+    "2+ tags": 407,
+    "an accented name": 391
+   }
+  },
+  {
+   "redelivery": {
+    "hash(tuple(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 1000,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 1000
+    },
+    "hash(frozenset(items))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 1000,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 1000
+    },
+    "md5(str(row))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 104,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 475
+    },
+    "md5('|'.join(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 104,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 475
+    },
+    "md5(json.dumps)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 104,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 475
+    },
+    "md5(json sort_keys)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 104,
+     "columns arrive in another order": 104,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 475
+    },
+    "md5(json sorted compact utf8)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 104,
+     "columns arrive in another order": 104,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 475
+    },
+    "pandas hash_pandas_object": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 104,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 475
+    },
+    "polars hash_rows": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 571,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 745
+    },
+    "typed canonical sha256": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 0,
+     "accents arrive decomposed (NFD)": 0
+    }
+   },
+   "pinned": {
+    "hash(tuple(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 524,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 524,
+     "accents arrive decomposed (NFD)": 734
+    },
+    "hash(frozenset(items))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 524,
+     "columns arrive in another order": 524,
+     "qty arrives as 3.0, not 3": 524,
+     "accents arrive decomposed (NFD)": 734
+    },
+    "md5(str(row))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 415
+    },
+    "md5('|'.join(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 415
+    },
+    "md5(json.dumps)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 415
+    },
+    "md5(json sort_keys)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 415
+    },
+    "md5(json sorted compact utf8)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 415
+    },
+    "pandas hash_pandas_object": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 415
+    },
+    "polars hash_rows": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 415
+    },
+    "typed canonical sha256": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 0,
+     "accents arrive decomposed (NFD)": 0
+    }
+   },
+   "languages": {
+    "rows": 3000,
+    "agree": {
+     "md5('|'.join(values))": 0,
+     "md5(json.dumps)": 0,
+     "md5(json sort_keys)": 0,
+     "md5(json sorted compact utf8)": 1596,
+     "typed canonical sha256": 3000
+    },
+    "rows with a non-ASCII name": 1188,
+    "rows with a whole-number amount": 1404,
+    "rows with a null note": 1557,
+    "rows with tags": 1797,
+    "numbers": [
+     [
+      "12.0",
+      "12.0",
+      "12"
+     ],
+     [
+      "0.1",
+      "0.1",
+      "0.1"
+     ],
+     [
+      "1e-07",
+      "1e-07",
+      "1e-7"
+     ],
+     [
+      "1e+16",
+      "1e+16",
+      "10000000000000000"
+     ],
+     [
+      "1e+21",
+      "1e+21",
+      "1e+21"
+     ],
+     [
+      "1e+22",
+      "1e+22",
+      "1e+22"
+     ],
+     [
+      "1.2345678901234568e+17",
+      "1.2345678901234568e+17",
+      "123456789012345680"
+     ]
+    ]
+   },
+   "shape": {
+    "a null note": 524,
+    "1+ tags": 571,
+    "2+ tags": 370,
+    "an accented name": 415
+   }
+  },
+  {
+   "redelivery": {
+    "hash(tuple(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 1000,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 1000
+    },
+    "hash(frozenset(items))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 1000,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 1000
+    },
+    "md5(str(row))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 140,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 494
+    },
+    "md5('|'.join(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 140,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 494
+    },
+    "md5(json.dumps)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 140,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 494
+    },
+    "md5(json sort_keys)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 140,
+     "columns arrive in another order": 140,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 494
+    },
+    "md5(json sorted compact utf8)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 140,
+     "columns arrive in another order": 140,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 494
+    },
+    "pandas hash_pandas_object": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 140,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 494
+    },
+    "polars hash_rows": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 570,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 735
+    },
+    "typed canonical sha256": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 0,
+     "accents arrive decomposed (NFD)": 0
+    }
+   },
+   "pinned": {
+    "hash(tuple(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 522,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 522,
+     "accents arrive decomposed (NFD)": 707
+    },
+    "hash(frozenset(items))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 522,
+     "columns arrive in another order": 522,
+     "qty arrives as 3.0, not 3": 522,
+     "accents arrive decomposed (NFD)": 707
+    },
+    "md5(str(row))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 411
+    },
+    "md5('|'.join(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 411
+    },
+    "md5(json.dumps)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 411
+    },
+    "md5(json sort_keys)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 411
+    },
+    "md5(json sorted compact utf8)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 411
+    },
+    "pandas hash_pandas_object": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 411
+    },
+    "polars hash_rows": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 411
+    },
+    "typed canonical sha256": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 0,
+     "accents arrive decomposed (NFD)": 0
+    }
+   },
+   "languages": {
+    "rows": 3000,
+    "agree": {
+     "md5('|'.join(values))": 0,
+     "md5(json.dumps)": 0,
+     "md5(json sort_keys)": 0,
+     "md5(json sorted compact utf8)": 1619,
+     "typed canonical sha256": 3000
+    },
+    "rows with a non-ASCII name": 1208,
+    "rows with a whole-number amount": 1381,
+    "rows with a null note": 1515,
+    "rows with tags": 1788,
+    "numbers": [
+     [
+      "12.0",
+      "12.0",
+      "12"
+     ],
+     [
+      "0.1",
+      "0.1",
+      "0.1"
+     ],
+     [
+      "1e-07",
+      "1e-07",
+      "1e-7"
+     ],
+     [
+      "1e+16",
+      "1e+16",
+      "10000000000000000"
+     ],
+     [
+      "1e+21",
+      "1e+21",
+      "1e+21"
+     ],
+     [
+      "1e+22",
+      "1e+22",
+      "1e+22"
+     ],
+     [
+      "1.2345678901234568e+17",
+      "1.2345678901234568e+17",
+      "123456789012345680"
+     ]
+    ]
+   },
+   "shape": {
+    "a null note": 522,
+    "1+ tags": 570,
+    "2+ tags": 376,
+    "an accented name": 411
+   }
+  },
+  {
+   "redelivery": {
+    "hash(tuple(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 1000,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 1000
+    },
+    "hash(frozenset(items))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 1000,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 1000
+    },
+    "md5(str(row))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 365,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 620
+    },
+    "md5('|'.join(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 365,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 620
+    },
+    "md5(json.dumps)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 365,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 620
+    },
+    "md5(json sort_keys)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 365,
+     "columns arrive in another order": 365,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 620
+    },
+    "md5(json sorted compact utf8)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 365,
+     "columns arrive in another order": 365,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 620
+    },
+    "pandas hash_pandas_object": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 365,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 620
+    },
+    "polars hash_rows": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 618,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 771
+    },
+    "typed canonical sha256": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 0,
+     "accents arrive decomposed (NFD)": 0
+    }
+   },
+   "pinned": {
+    "hash(tuple(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 502,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 502,
+     "accents arrive decomposed (NFD)": 701
+    },
+    "hash(frozenset(items))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 502,
+     "columns arrive in another order": 502,
+     "qty arrives as 3.0, not 3": 502,
+     "accents arrive decomposed (NFD)": 701
+    },
+    "md5(str(row))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 401
+    },
+    "md5('|'.join(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 401
+    },
+    "md5(json.dumps)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 401
+    },
+    "md5(json sort_keys)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 401
+    },
+    "md5(json sorted compact utf8)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 401
+    },
+    "pandas hash_pandas_object": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 401
+    },
+    "polars hash_rows": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 401
+    },
+    "typed canonical sha256": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 0,
+     "accents arrive decomposed (NFD)": 0
+    }
+   },
+   "languages": {
+    "rows": 3000,
+    "agree": {
+     "md5('|'.join(values))": 0,
+     "md5(json.dumps)": 0,
+     "md5(json sort_keys)": 0,
+     "md5(json sorted compact utf8)": 1594,
+     "typed canonical sha256": 3000
+    },
+    "rows with a non-ASCII name": 1164,
+    "rows with a whole-number amount": 1406,
+    "rows with a null note": 1475,
+    "rows with tags": 1829,
+    "numbers": [
+     [
+      "12.0",
+      "12.0",
+      "12"
+     ],
+     [
+      "0.1",
+      "0.1",
+      "0.1"
+     ],
+     [
+      "1e-07",
+      "1e-07",
+      "1e-7"
+     ],
+     [
+      "1e+16",
+      "1e+16",
+      "10000000000000000"
+     ],
+     [
+      "1e+21",
+      "1e+21",
+      "1e+21"
+     ],
+     [
+      "1e+22",
+      "1e+22",
+      "1e+22"
+     ],
+     [
+      "1.2345678901234568e+17",
+      "1.2345678901234568e+17",
+      "123456789012345680"
+     ]
+    ]
+   },
+   "shape": {
+    "a null note": 502,
+    "1+ tags": 618,
+    "2+ tags": 438,
+    "an accented name": 401
+   }
+  },
+  {
+   "redelivery": {
+    "hash(tuple(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 1000,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 1000
+    },
+    "hash(frozenset(items))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 1000,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 1000
+    },
+    "md5(str(row))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 364,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 606
+    },
+    "md5('|'.join(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 364,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 606
+    },
+    "md5(json.dumps)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 364,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 606
+    },
+    "md5(json sort_keys)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 364,
+     "columns arrive in another order": 364,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 606
+    },
+    "md5(json sorted compact utf8)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 364,
+     "columns arrive in another order": 364,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 606
+    },
+    "pandas hash_pandas_object": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 364,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 606
+    },
+    "polars hash_rows": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 607,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 757
+    },
+    "typed canonical sha256": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 0,
+     "accents arrive decomposed (NFD)": 0
+    }
+   },
+   "pinned": {
+    "hash(tuple(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 477,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 477,
+     "accents arrive decomposed (NFD)": 690
+    },
+    "hash(frozenset(items))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 477,
+     "columns arrive in another order": 477,
+     "qty arrives as 3.0, not 3": 477,
+     "accents arrive decomposed (NFD)": 690
+    },
+    "md5(str(row))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 391
+    },
+    "md5('|'.join(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 391
+    },
+    "md5(json.dumps)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 391
+    },
+    "md5(json sort_keys)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 391
+    },
+    "md5(json sorted compact utf8)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 391
+    },
+    "pandas hash_pandas_object": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 391
+    },
+    "polars hash_rows": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 391
+    },
+    "typed canonical sha256": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 0,
+     "accents arrive decomposed (NFD)": 0
+    }
+   },
+   "languages": {
+    "rows": 3000,
+    "agree": {
+     "md5('|'.join(values))": 0,
+     "md5(json.dumps)": 0,
+     "md5(json sort_keys)": 0,
+     "md5(json sorted compact utf8)": 1559,
+     "typed canonical sha256": 3000
+    },
+    "rows with a non-ASCII name": 1151,
+    "rows with a whole-number amount": 1441,
+    "rows with a null note": 1472,
+    "rows with tags": 1819,
+    "numbers": [
+     [
+      "12.0",
+      "12.0",
+      "12"
+     ],
+     [
+      "0.1",
+      "0.1",
+      "0.1"
+     ],
+     [
+      "1e-07",
+      "1e-07",
+      "1e-7"
+     ],
+     [
+      "1e+16",
+      "1e+16",
+      "10000000000000000"
+     ],
+     [
+      "1e+21",
+      "1e+21",
+      "1e+21"
+     ],
+     [
+      "1e+22",
+      "1e+22",
+      "1e+22"
+     ],
+     [
+      "1.2345678901234568e+17",
+      "1.2345678901234568e+17",
+      "123456789012345680"
+     ]
+    ]
+   },
+   "shape": {
+    "a null note": 477,
+    "1+ tags": 607,
+    "2+ tags": 409,
+    "an accented name": 391
+   }
+  },
+  {
+   "redelivery": {
+    "hash(tuple(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 1000,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 1000
+    },
+    "hash(frozenset(items))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 1000,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 1000
+    },
+    "md5(str(row))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 358,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 624
+    },
+    "md5('|'.join(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 358,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 624
+    },
+    "md5(json.dumps)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 358,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 624
+    },
+    "md5(json sort_keys)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 358,
+     "columns arrive in another order": 358,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 624
+    },
+    "md5(json sorted compact utf8)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 358,
+     "columns arrive in another order": 358,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 624
+    },
+    "pandas hash_pandas_object": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 358,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 624
+    },
+    "polars hash_rows": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 642,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 792
+    },
+    "typed canonical sha256": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 0,
+     "accents arrive decomposed (NFD)": 0
+    }
+   },
+   "pinned": {
+    "hash(tuple(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 527,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 527,
+     "accents arrive decomposed (NFD)": 717
+    },
+    "hash(frozenset(items))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 527,
+     "columns arrive in another order": 527,
+     "qty arrives as 3.0, not 3": 527,
+     "accents arrive decomposed (NFD)": 717
+    },
+    "md5(str(row))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 391
+    },
+    "md5('|'.join(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 391
+    },
+    "md5(json.dumps)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 391
+    },
+    "md5(json sort_keys)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 391
+    },
+    "md5(json sorted compact utf8)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 391
+    },
+    "pandas hash_pandas_object": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 391
+    },
+    "polars hash_rows": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 391
+    },
+    "typed canonical sha256": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 0,
+     "accents arrive decomposed (NFD)": 0
+    }
+   },
+   "languages": {
+    "rows": 3000,
+    "agree": {
+     "md5('|'.join(values))": 0,
+     "md5(json.dumps)": 0,
+     "md5(json sort_keys)": 0,
+     "md5(json sorted compact utf8)": 1591,
+     "typed canonical sha256": 3000
+    },
+    "rows with a non-ASCII name": 1183,
+    "rows with a whole-number amount": 1409,
+    "rows with a null note": 1529,
+    "rows with tags": 1849,
+    "numbers": [
+     [
+      "12.0",
+      "12.0",
+      "12"
+     ],
+     [
+      "0.1",
+      "0.1",
+      "0.1"
+     ],
+     [
+      "1e-07",
+      "1e-07",
+      "1e-7"
+     ],
+     [
+      "1e+16",
+      "1e+16",
+      "10000000000000000"
+     ],
+     [
+      "1e+21",
+      "1e+21",
+      "1e+21"
+     ],
+     [
+      "1e+22",
+      "1e+22",
+      "1e+22"
+     ],
+     [
+      "1.2345678901234568e+17",
+      "1.2345678901234568e+17",
+      "123456789012345680"
+     ]
+    ]
+   },
+   "shape": {
+    "a null note": 527,
+    "1+ tags": 642,
+    "2+ tags": 411,
+    "an accented name": 391
+   }
+  },
+  {
+   "redelivery": {
+    "hash(tuple(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 1000,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 1000
+    },
+    "hash(frozenset(items))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 1000,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 1000
+    },
+    "md5(str(row))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 250,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 578
+    },
+    "md5('|'.join(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 250,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 578
+    },
+    "md5(json.dumps)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 250,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 578
+    },
+    "md5(json sort_keys)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 250,
+     "columns arrive in another order": 250,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 578
+    },
+    "md5(json sorted compact utf8)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 250,
+     "columns arrive in another order": 250,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 578
+    },
+    "pandas hash_pandas_object": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 250,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 578
+    },
+    "polars hash_rows": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 603,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 781
+    },
+    "typed canonical sha256": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 0,
+     "accents arrive decomposed (NFD)": 0
+    }
+   },
+   "pinned": {
+    "hash(tuple(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 519,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 519,
+     "accents arrive decomposed (NFD)": 695
+    },
+    "hash(frozenset(items))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 519,
+     "columns arrive in another order": 519,
+     "qty arrives as 3.0, not 3": 519,
+     "accents arrive decomposed (NFD)": 695
+    },
+    "md5(str(row))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 397
+    },
+    "md5('|'.join(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 397
+    },
+    "md5(json.dumps)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 397
+    },
+    "md5(json sort_keys)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 397
+    },
+    "md5(json sorted compact utf8)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 397
+    },
+    "pandas hash_pandas_object": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 397
+    },
+    "polars hash_rows": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 397
+    },
+    "typed canonical sha256": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 0,
+     "accents arrive decomposed (NFD)": 0
+    }
+   },
+   "languages": {
+    "rows": 3000,
+    "agree": {
+     "md5('|'.join(values))": 0,
+     "md5(json.dumps)": 0,
+     "md5(json sort_keys)": 0,
+     "md5(json sorted compact utf8)": 1568,
+     "typed canonical sha256": 3000
+    },
+    "rows with a non-ASCII name": 1139,
+    "rows with a whole-number amount": 1432,
+    "rows with a null note": 1525,
+    "rows with tags": 1814,
+    "numbers": [
+     [
+      "12.0",
+      "12.0",
+      "12"
+     ],
+     [
+      "0.1",
+      "0.1",
+      "0.1"
+     ],
+     [
+      "1e-07",
+      "1e-07",
+      "1e-7"
+     ],
+     [
+      "1e+16",
+      "1e+16",
+      "10000000000000000"
+     ],
+     [
+      "1e+21",
+      "1e+21",
+      "1e+21"
+     ],
+     [
+      "1e+22",
+      "1e+22",
+      "1e+22"
+     ],
+     [
+      "1.2345678901234568e+17",
+      "1.2345678901234568e+17",
+      "123456789012345680"
+     ]
+    ]
+   },
+   "shape": {
+    "a null note": 519,
+    "1+ tags": 603,
+    "2+ tags": 416,
+    "an accented name": 397
+   }
+  },
+  {
+   "redelivery": {
+    "hash(tuple(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 1000,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 1000
+    },
+    "hash(frozenset(items))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 1000,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 1000
+    },
+    "md5(str(row))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 318,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 568
+    },
+    "md5('|'.join(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 318,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 568
+    },
+    "md5(json.dumps)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 318,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 568
+    },
+    "md5(json sort_keys)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 318,
+     "columns arrive in another order": 318,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 568
+    },
+    "md5(json sorted compact utf8)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 318,
+     "columns arrive in another order": 318,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 568
+    },
+    "pandas hash_pandas_object": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 318,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 568
+    },
+    "polars hash_rows": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 607,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 736
+    },
+    "typed canonical sha256": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 0,
+     "accents arrive decomposed (NFD)": 0
+    }
+   },
+   "pinned": {
+    "hash(tuple(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 523,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 523,
+     "accents arrive decomposed (NFD)": 686
+    },
+    "hash(frozenset(items))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 523,
+     "columns arrive in another order": 523,
+     "qty arrives as 3.0, not 3": 523,
+     "accents arrive decomposed (NFD)": 686
+    },
+    "md5(str(row))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 354
+    },
+    "md5('|'.join(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 354
+    },
+    "md5(json.dumps)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 354
+    },
+    "md5(json sort_keys)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 354
+    },
+    "md5(json sorted compact utf8)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 354
+    },
+    "pandas hash_pandas_object": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 354
+    },
+    "polars hash_rows": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 354
+    },
+    "typed canonical sha256": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 0,
+     "accents arrive decomposed (NFD)": 0
+    }
+   },
+   "languages": {
+    "rows": 3000,
+    "agree": {
+     "md5('|'.join(values))": 0,
+     "md5(json.dumps)": 0,
+     "md5(json sort_keys)": 0,
+     "md5(json sorted compact utf8)": 1596,
+     "typed canonical sha256": 3000
+    },
+    "rows with a non-ASCII name": 1132,
+    "rows with a whole-number amount": 1404,
+    "rows with a null note": 1512,
+    "rows with tags": 1792,
+    "numbers": [
+     [
+      "12.0",
+      "12.0",
+      "12"
+     ],
+     [
+      "0.1",
+      "0.1",
+      "0.1"
+     ],
+     [
+      "1e-07",
+      "1e-07",
+      "1e-7"
+     ],
+     [
+      "1e+16",
+      "1e+16",
+      "10000000000000000"
+     ],
+     [
+      "1e+21",
+      "1e+21",
+      "1e+21"
+     ],
+     [
+      "1e+22",
+      "1e+22",
+      "1e+22"
+     ],
+     [
+      "1.2345678901234568e+17",
+      "1.2345678901234568e+17",
+      "123456789012345680"
+     ]
+    ]
+   },
+   "shape": {
+    "a null note": 523,
+    "1+ tags": 607,
+    "2+ tags": 406,
+    "an accented name": 354
+   }
+  },
+  {
+   "redelivery": {
+    "hash(tuple(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 1000,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 1000
+    },
+    "hash(frozenset(items))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 1000,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 1000
+    },
+    "md5(str(row))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 276,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 571
+    },
+    "md5('|'.join(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 276,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 571
+    },
+    "md5(json.dumps)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 276,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 571
+    },
+    "md5(json sort_keys)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 276,
+     "columns arrive in another order": 276,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 571
+    },
+    "md5(json sorted compact utf8)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 276,
+     "columns arrive in another order": 276,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 571
+    },
+    "pandas hash_pandas_object": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 276,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 571
+    },
+    "polars hash_rows": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 610,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 765
+    },
+    "typed canonical sha256": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 0,
+     "accents arrive decomposed (NFD)": 0
+    }
+   },
+   "pinned": {
+    "hash(tuple(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 527,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 527,
+     "accents arrive decomposed (NFD)": 707
+    },
+    "hash(frozenset(items))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 527,
+     "columns arrive in another order": 527,
+     "qty arrives as 3.0, not 3": 527,
+     "accents arrive decomposed (NFD)": 707
+    },
+    "md5(str(row))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 399
+    },
+    "md5('|'.join(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 399
+    },
+    "md5(json.dumps)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 399
+    },
+    "md5(json sort_keys)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 399
+    },
+    "md5(json sorted compact utf8)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 399
+    },
+    "pandas hash_pandas_object": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 399
+    },
+    "polars hash_rows": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 399
+    },
+    "typed canonical sha256": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 0,
+     "accents arrive decomposed (NFD)": 0
+    }
+   },
+   "languages": {
+    "rows": 3000,
+    "agree": {
+     "md5('|'.join(values))": 0,
+     "md5(json.dumps)": 0,
+     "md5(json sort_keys)": 0,
+     "md5(json sorted compact utf8)": 1573,
+     "typed canonical sha256": 3000
+    },
+    "rows with a non-ASCII name": 1161,
+    "rows with a whole-number amount": 1427,
+    "rows with a null note": 1518,
+    "rows with tags": 1813,
+    "numbers": [
+     [
+      "12.0",
+      "12.0",
+      "12"
+     ],
+     [
+      "0.1",
+      "0.1",
+      "0.1"
+     ],
+     [
+      "1e-07",
+      "1e-07",
+      "1e-7"
+     ],
+     [
+      "1e+16",
+      "1e+16",
+      "10000000000000000"
+     ],
+     [
+      "1e+21",
+      "1e+21",
+      "1e+21"
+     ],
+     [
+      "1e+22",
+      "1e+22",
+      "1e+22"
+     ],
+     [
+      "1.2345678901234568e+17",
+      "1.2345678901234568e+17",
+      "123456789012345680"
+     ]
+    ]
+   },
+   "shape": {
+    "a null note": 527,
+    "1+ tags": 610,
+    "2+ tags": 403,
+    "an accented name": 399
+   }
+  },
+  {
+   "redelivery": {
+    "hash(tuple(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 1000,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 1000
+    },
+    "hash(frozenset(items))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 1000,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 1000
+    },
+    "md5(str(row))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 342,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 609
+    },
+    "md5('|'.join(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 342,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 609
+    },
+    "md5(json.dumps)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 342,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 609
+    },
+    "md5(json sort_keys)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 342,
+     "columns arrive in another order": 342,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 609
+    },
+    "md5(json sorted compact utf8)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 342,
+     "columns arrive in another order": 342,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 609
+    },
+    "pandas hash_pandas_object": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 342,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 609
+    },
+    "polars hash_rows": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 572,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 743
+    },
+    "typed canonical sha256": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 0,
+     "accents arrive decomposed (NFD)": 0
+    }
+   },
+   "pinned": {
+    "hash(tuple(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 520,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 520,
+     "accents arrive decomposed (NFD)": 707
+    },
+    "hash(frozenset(items))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 520,
+     "columns arrive in another order": 520,
+     "qty arrives as 3.0, not 3": 520,
+     "accents arrive decomposed (NFD)": 707
+    },
+    "md5(str(row))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 410
+    },
+    "md5('|'.join(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 410
+    },
+    "md5(json.dumps)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 410
+    },
+    "md5(json sort_keys)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 410
+    },
+    "md5(json sorted compact utf8)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 410
+    },
+    "pandas hash_pandas_object": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 410
+    },
+    "polars hash_rows": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 410
+    },
+    "typed canonical sha256": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 0,
+     "accents arrive decomposed (NFD)": 0
+    }
+   },
+   "languages": {
+    "rows": 3000,
+    "agree": {
+     "md5('|'.join(values))": 0,
+     "md5(json.dumps)": 0,
+     "md5(json sort_keys)": 0,
+     "md5(json sorted compact utf8)": 1584,
+     "typed canonical sha256": 3000
+    },
+    "rows with a non-ASCII name": 1175,
+    "rows with a whole-number amount": 1416,
+    "rows with a null note": 1475,
+    "rows with tags": 1742,
+    "numbers": [
+     [
+      "12.0",
+      "12.0",
+      "12"
+     ],
+     [
+      "0.1",
+      "0.1",
+      "0.1"
+     ],
+     [
+      "1e-07",
+      "1e-07",
+      "1e-7"
+     ],
+     [
+      "1e+16",
+      "1e+16",
+      "10000000000000000"
+     ],
+     [
+      "1e+21",
+      "1e+21",
+      "1e+21"
+     ],
+     [
+      "1e+22",
+      "1e+22",
+      "1e+22"
+     ],
+     [
+      "1.2345678901234568e+17",
+      "1.2345678901234568e+17",
+      "123456789012345680"
+     ]
+    ]
+   },
+   "shape": {
+    "a null note": 520,
+    "1+ tags": 572,
+    "2+ tags": 380,
+    "an accented name": 410
+   }
+  },
+  {
+   "redelivery": {
+    "hash(tuple(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 1000,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 1000
+    },
+    "hash(frozenset(items))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 1000,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 1000
+    },
+    "md5(str(row))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 300,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 584
+    },
+    "md5('|'.join(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 300,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 584
+    },
+    "md5(json.dumps)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 300,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 584
+    },
+    "md5(json sort_keys)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 300,
+     "columns arrive in another order": 300,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 584
+    },
+    "md5(json sorted compact utf8)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 300,
+     "columns arrive in another order": 300,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 584
+    },
+    "pandas hash_pandas_object": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 300,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 584
+    },
+    "polars hash_rows": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 598,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 758
+    },
+    "typed canonical sha256": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 0,
+     "accents arrive decomposed (NFD)": 0
+    }
+   },
+   "pinned": {
+    "hash(tuple(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 510,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 510,
+     "accents arrive decomposed (NFD)": 705
+    },
+    "hash(frozenset(items))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 510,
+     "columns arrive in another order": 510,
+     "qty arrives as 3.0, not 3": 510,
+     "accents arrive decomposed (NFD)": 705
+    },
+    "md5(str(row))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 404
+    },
+    "md5('|'.join(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 404
+    },
+    "md5(json.dumps)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 404
+    },
+    "md5(json sort_keys)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 404
+    },
+    "md5(json sorted compact utf8)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 404
+    },
+    "pandas hash_pandas_object": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 404
+    },
+    "polars hash_rows": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 404
+    },
+    "typed canonical sha256": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 0,
+     "accents arrive decomposed (NFD)": 0
+    }
+   },
+   "languages": {
+    "rows": 3000,
+    "agree": {
+     "md5('|'.join(values))": 0,
+     "md5(json.dumps)": 0,
+     "md5(json sort_keys)": 0,
+     "md5(json sorted compact utf8)": 1557,
+     "typed canonical sha256": 3000
+    },
+    "rows with a non-ASCII name": 1157,
+    "rows with a whole-number amount": 1443,
+    "rows with a null note": 1530,
+    "rows with tags": 1772,
+    "numbers": [
+     [
+      "12.0",
+      "12.0",
+      "12"
+     ],
+     [
+      "0.1",
+      "0.1",
+      "0.1"
+     ],
+     [
+      "1e-07",
+      "1e-07",
+      "1e-7"
+     ],
+     [
+      "1e+16",
+      "1e+16",
+      "10000000000000000"
+     ],
+     [
+      "1e+21",
+      "1e+21",
+      "1e+21"
+     ],
+     [
+      "1e+22",
+      "1e+22",
+      "1e+22"
+     ],
+     [
+      "1.2345678901234568e+17",
+      "1.2345678901234568e+17",
+      "123456789012345680"
+     ]
+    ]
+   },
+   "shape": {
+    "a null note": 510,
+    "1+ tags": 598,
+    "2+ tags": 400,
+    "an accented name": 404
+   }
+  },
+  {
+   "redelivery": {
+    "hash(tuple(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 1000,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 1000
+    },
+    "hash(frozenset(items))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 1000,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 1000
+    },
+    "md5(str(row))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 176,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 488
+    },
+    "md5('|'.join(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 176,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 488
+    },
+    "md5(json.dumps)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 176,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 488
+    },
+    "md5(json sort_keys)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 176,
+     "columns arrive in another order": 176,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 488
+    },
+    "md5(json sorted compact utf8)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 176,
+     "columns arrive in another order": 176,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 488
+    },
+    "pandas hash_pandas_object": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 176,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 488
+    },
+    "polars hash_rows": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 603,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 752
+    },
+    "typed canonical sha256": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 0,
+     "accents arrive decomposed (NFD)": 0
+    }
+   },
+   "pinned": {
+    "hash(tuple(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 478,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 478,
+     "accents arrive decomposed (NFD)": 666
+    },
+    "hash(frozenset(items))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 478,
+     "columns arrive in another order": 478,
+     "qty arrives as 3.0, not 3": 478,
+     "accents arrive decomposed (NFD)": 666
+    },
+    "md5(str(row))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 369
+    },
+    "md5('|'.join(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 369
+    },
+    "md5(json.dumps)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 369
+    },
+    "md5(json sort_keys)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 369
+    },
+    "md5(json sorted compact utf8)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 369
+    },
+    "pandas hash_pandas_object": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 369
+    },
+    "polars hash_rows": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 369
+    },
+    "typed canonical sha256": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 0,
+     "accents arrive decomposed (NFD)": 0
+    }
+   },
+   "languages": {
+    "rows": 3000,
+    "agree": {
+     "md5('|'.join(values))": 0,
+     "md5(json.dumps)": 0,
+     "md5(json sort_keys)": 0,
+     "md5(json sorted compact utf8)": 1574,
+     "typed canonical sha256": 3000
+    },
+    "rows with a non-ASCII name": 1163,
+    "rows with a whole-number amount": 1426,
+    "rows with a null note": 1460,
+    "rows with tags": 1778,
+    "numbers": [
+     [
+      "12.0",
+      "12.0",
+      "12"
+     ],
+     [
+      "0.1",
+      "0.1",
+      "0.1"
+     ],
+     [
+      "1e-07",
+      "1e-07",
+      "1e-7"
+     ],
+     [
+      "1e+16",
+      "1e+16",
+      "10000000000000000"
+     ],
+     [
+      "1e+21",
+      "1e+21",
+      "1e+21"
+     ],
+     [
+      "1e+22",
+      "1e+22",
+      "1e+22"
+     ],
+     [
+      "1.2345678901234568e+17",
+      "1.2345678901234568e+17",
+      "123456789012345680"
+     ]
+    ]
+   },
+   "shape": {
+    "a null note": 478,
+    "1+ tags": 603,
+    "2+ tags": 406,
+    "an accented name": 369
+   }
+  },
+  {
+   "redelivery": {
+    "hash(tuple(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 1000,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 1000
+    },
+    "hash(frozenset(items))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 1000,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 1000
+    },
+    "md5(str(row))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 124,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 452
+    },
+    "md5('|'.join(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 124,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 452
+    },
+    "md5(json.dumps)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 124,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 452
+    },
+    "md5(json sort_keys)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 124,
+     "columns arrive in another order": 124,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 452
+    },
+    "md5(json sorted compact utf8)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 124,
+     "columns arrive in another order": 124,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 452
+    },
+    "pandas hash_pandas_object": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 124,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 452
+    },
+    "polars hash_rows": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 622,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 766
+    },
+    "typed canonical sha256": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 0,
+     "accents arrive decomposed (NFD)": 0
+    }
+   },
+   "pinned": {
+    "hash(tuple(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 505,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 505,
+     "accents arrive decomposed (NFD)": 697
+    },
+    "hash(frozenset(items))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 505,
+     "columns arrive in another order": 505,
+     "qty arrives as 3.0, not 3": 505,
+     "accents arrive decomposed (NFD)": 697
+    },
+    "md5(str(row))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 385
+    },
+    "md5('|'.join(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 385
+    },
+    "md5(json.dumps)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 385
+    },
+    "md5(json sort_keys)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 385
+    },
+    "md5(json sorted compact utf8)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 385
+    },
+    "pandas hash_pandas_object": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 385
+    },
+    "polars hash_rows": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 385
+    },
+    "typed canonical sha256": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 0,
+     "accents arrive decomposed (NFD)": 0
+    }
+   },
+   "languages": {
+    "rows": 3000,
+    "agree": {
+     "md5('|'.join(values))": 0,
+     "md5(json.dumps)": 0,
+     "md5(json sort_keys)": 0,
+     "md5(json sorted compact utf8)": 1574,
+     "typed canonical sha256": 3000
+    },
+    "rows with a non-ASCII name": 1153,
+    "rows with a whole-number amount": 1426,
+    "rows with a null note": 1513,
+    "rows with tags": 1832,
+    "numbers": [
+     [
+      "12.0",
+      "12.0",
+      "12"
+     ],
+     [
+      "0.1",
+      "0.1",
+      "0.1"
+     ],
+     [
+      "1e-07",
+      "1e-07",
+      "1e-7"
+     ],
+     [
+      "1e+16",
+      "1e+16",
+      "10000000000000000"
+     ],
+     [
+      "1e+21",
+      "1e+21",
+      "1e+21"
+     ],
+     [
+      "1e+22",
+      "1e+22",
+      "1e+22"
+     ],
+     [
+      "1.2345678901234568e+17",
+      "1.2345678901234568e+17",
+      "123456789012345680"
+     ]
+    ]
+   },
+   "shape": {
+    "a null note": 505,
+    "1+ tags": 622,
+    "2+ tags": 403,
+    "an accented name": 385
+   }
+  },
+  {
+   "redelivery": {
+    "hash(tuple(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 1000,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 1000
+    },
+    "hash(frozenset(items))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 1000,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 1000
+    },
+    "md5(str(row))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 282,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 570
+    },
+    "md5('|'.join(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 282,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 570
+    },
+    "md5(json.dumps)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 282,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 570
+    },
+    "md5(json sort_keys)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 282,
+     "columns arrive in another order": 282,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 570
+    },
+    "md5(json sorted compact utf8)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 282,
+     "columns arrive in another order": 282,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 570
+    },
+    "pandas hash_pandas_object": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 282,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 570
+    },
+    "polars hash_rows": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 602,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 760
+    },
+    "typed canonical sha256": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 0,
+     "accents arrive decomposed (NFD)": 0
+    }
+   },
+   "pinned": {
+    "hash(tuple(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 502,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 502,
+     "accents arrive decomposed (NFD)": 700
+    },
+    "hash(frozenset(items))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 502,
+     "columns arrive in another order": 502,
+     "qty arrives as 3.0, not 3": 502,
+     "accents arrive decomposed (NFD)": 700
+    },
+    "md5(str(row))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 394
+    },
+    "md5('|'.join(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 394
+    },
+    "md5(json.dumps)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 394
+    },
+    "md5(json sort_keys)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 394
+    },
+    "md5(json sorted compact utf8)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 394
+    },
+    "pandas hash_pandas_object": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 394
+    },
+    "polars hash_rows": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 394
+    },
+    "typed canonical sha256": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 0,
+     "accents arrive decomposed (NFD)": 0
+    }
+   },
+   "languages": {
+    "rows": 3000,
+    "agree": {
+     "md5('|'.join(values))": 0,
+     "md5(json.dumps)": 0,
+     "md5(json sort_keys)": 0,
+     "md5(json sorted compact utf8)": 1590,
+     "typed canonical sha256": 3000
+    },
+    "rows with a non-ASCII name": 1205,
+    "rows with a whole-number amount": 1410,
+    "rows with a null note": 1496,
+    "rows with tags": 1781,
+    "numbers": [
+     [
+      "12.0",
+      "12.0",
+      "12"
+     ],
+     [
+      "0.1",
+      "0.1",
+      "0.1"
+     ],
+     [
+      "1e-07",
+      "1e-07",
+      "1e-7"
+     ],
+     [
+      "1e+16",
+      "1e+16",
+      "10000000000000000"
+     ],
+     [
+      "1e+21",
+      "1e+21",
+      "1e+21"
+     ],
+     [
+      "1e+22",
+      "1e+22",
+      "1e+22"
+     ],
+     [
+      "1.2345678901234568e+17",
+      "1.2345678901234568e+17",
+      "123456789012345680"
+     ]
+    ]
+   },
+   "shape": {
+    "a null note": 502,
+    "1+ tags": 602,
+    "2+ tags": 415,
+    "an accented name": 394
+   }
+  },
+  {
+   "redelivery": {
+    "hash(tuple(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 1000,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 1000
+    },
+    "hash(frozenset(items))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 1000,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 1000
+    },
+    "md5(str(row))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 226,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 509
+    },
+    "md5('|'.join(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 226,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 509
+    },
+    "md5(json.dumps)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 226,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 509
+    },
+    "md5(json sort_keys)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 226,
+     "columns arrive in another order": 226,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 509
+    },
+    "md5(json sorted compact utf8)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 226,
+     "columns arrive in another order": 226,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 509
+    },
+    "pandas hash_pandas_object": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 226,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 509
+    },
+    "polars hash_rows": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 598,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 732
+    },
+    "typed canonical sha256": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 0,
+     "accents arrive decomposed (NFD)": 0
+    }
+   },
+   "pinned": {
+    "hash(tuple(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 499,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 499,
+     "accents arrive decomposed (NFD)": 686
+    },
+    "hash(frozenset(items))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 499,
+     "columns arrive in another order": 499,
+     "qty arrives as 3.0, not 3": 499,
+     "accents arrive decomposed (NFD)": 686
+    },
+    "md5(str(row))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 370
+    },
+    "md5('|'.join(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 370
+    },
+    "md5(json.dumps)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 370
+    },
+    "md5(json sort_keys)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 370
+    },
+    "md5(json sorted compact utf8)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 370
+    },
+    "pandas hash_pandas_object": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 370
+    },
+    "polars hash_rows": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 370
+    },
+    "typed canonical sha256": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 0,
+     "accents arrive decomposed (NFD)": 0
+    }
+   },
+   "languages": {
+    "rows": 3000,
+    "agree": {
+     "md5('|'.join(values))": 0,
+     "md5(json.dumps)": 0,
+     "md5(json sort_keys)": 0,
+     "md5(json sorted compact utf8)": 1551,
+     "typed canonical sha256": 3000
+    },
+    "rows with a non-ASCII name": 1140,
+    "rows with a whole-number amount": 1449,
+    "rows with a null note": 1499,
+    "rows with tags": 1803,
+    "numbers": [
+     [
+      "12.0",
+      "12.0",
+      "12"
+     ],
+     [
+      "0.1",
+      "0.1",
+      "0.1"
+     ],
+     [
+      "1e-07",
+      "1e-07",
+      "1e-7"
+     ],
+     [
+      "1e+16",
+      "1e+16",
+      "10000000000000000"
+     ],
+     [
+      "1e+21",
+      "1e+21",
+      "1e+21"
+     ],
+     [
+      "1e+22",
+      "1e+22",
+      "1e+22"
+     ],
+     [
+      "1.2345678901234568e+17",
+      "1.2345678901234568e+17",
+      "123456789012345680"
+     ]
+    ]
+   },
+   "shape": {
+    "a null note": 499,
+    "1+ tags": 598,
+    "2+ tags": 403,
+    "an accented name": 370
+   }
+  },
+  {
+   "redelivery": {
+    "hash(tuple(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 1000,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 1000
+    },
+    "hash(frozenset(items))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 1000,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 1000
+    },
+    "md5(str(row))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 154,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 498
+    },
+    "md5('|'.join(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 154,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 498
+    },
+    "md5(json.dumps)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 154,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 498
+    },
+    "md5(json sort_keys)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 154,
+     "columns arrive in another order": 154,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 498
+    },
+    "md5(json sorted compact utf8)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 154,
+     "columns arrive in another order": 154,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 498
+    },
+    "pandas hash_pandas_object": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 154,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 498
+    },
+    "polars hash_rows": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 617,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 773
+    },
+    "typed canonical sha256": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 0,
+     "accents arrive decomposed (NFD)": 0
+    }
+   },
+   "pinned": {
+    "hash(tuple(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 507,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 507,
+     "accents arrive decomposed (NFD)": 708
+    },
+    "hash(frozenset(items))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 507,
+     "columns arrive in another order": 507,
+     "qty arrives as 3.0, not 3": 507,
+     "accents arrive decomposed (NFD)": 708
+    },
+    "md5(str(row))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 393
+    },
+    "md5('|'.join(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 393
+    },
+    "md5(json.dumps)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 393
+    },
+    "md5(json sort_keys)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 393
+    },
+    "md5(json sorted compact utf8)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 393
+    },
+    "pandas hash_pandas_object": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 393
+    },
+    "polars hash_rows": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 393
+    },
+    "typed canonical sha256": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 0,
+     "accents arrive decomposed (NFD)": 0
+    }
+   },
+   "languages": {
+    "rows": 3000,
+    "agree": {
+     "md5('|'.join(values))": 0,
+     "md5(json.dumps)": 0,
+     "md5(json sort_keys)": 0,
+     "md5(json sorted compact utf8)": 1553,
+     "typed canonical sha256": 3000
+    },
+    "rows with a non-ASCII name": 1166,
+    "rows with a whole-number amount": 1447,
+    "rows with a null note": 1512,
+    "rows with tags": 1819,
+    "numbers": [
+     [
+      "12.0",
+      "12.0",
+      "12"
+     ],
+     [
+      "0.1",
+      "0.1",
+      "0.1"
+     ],
+     [
+      "1e-07",
+      "1e-07",
+      "1e-7"
+     ],
+     [
+      "1e+16",
+      "1e+16",
+      "10000000000000000"
+     ],
+     [
+      "1e+21",
+      "1e+21",
+      "1e+21"
+     ],
+     [
+      "1e+22",
+      "1e+22",
+      "1e+22"
+     ],
+     [
+      "1.2345678901234568e+17",
+      "1.2345678901234568e+17",
+      "123456789012345680"
+     ]
+    ]
+   },
+   "shape": {
+    "a null note": 507,
+    "1+ tags": 617,
+    "2+ tags": 421,
+    "an accented name": 393
+   }
+  },
+  {
+   "redelivery": {
+    "hash(tuple(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 1000,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 1000
+    },
+    "hash(frozenset(items))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 1000,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 1000
+    },
+    "md5(str(row))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 121,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 459
+    },
+    "md5('|'.join(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 121,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 459
+    },
+    "md5(json.dumps)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 121,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 459
+    },
+    "md5(json sort_keys)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 121,
+     "columns arrive in another order": 121,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 459
+    },
+    "md5(json sorted compact utf8)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 121,
+     "columns arrive in another order": 121,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 459
+    },
+    "pandas hash_pandas_object": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 121,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 459
+    },
+    "polars hash_rows": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 569,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 740
+    },
+    "typed canonical sha256": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 0,
+     "accents arrive decomposed (NFD)": 0
+    }
+   },
+   "pinned": {
+    "hash(tuple(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 498,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 498,
+     "accents arrive decomposed (NFD)": 692
+    },
+    "hash(frozenset(items))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 498,
+     "columns arrive in another order": 498,
+     "qty arrives as 3.0, not 3": 498,
+     "accents arrive decomposed (NFD)": 692
+    },
+    "md5(str(row))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 391
+    },
+    "md5('|'.join(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 391
+    },
+    "md5(json.dumps)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 391
+    },
+    "md5(json sort_keys)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 391
+    },
+    "md5(json sorted compact utf8)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 391
+    },
+    "pandas hash_pandas_object": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 391
+    },
+    "polars hash_rows": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 391
+    },
+    "typed canonical sha256": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 0,
+     "accents arrive decomposed (NFD)": 0
+    }
+   },
+   "languages": {
+    "rows": 3000,
+    "agree": {
+     "md5('|'.join(values))": 0,
+     "md5(json.dumps)": 0,
+     "md5(json sort_keys)": 0,
+     "md5(json sorted compact utf8)": 1664,
+     "typed canonical sha256": 3000
+    },
+    "rows with a non-ASCII name": 1198,
+    "rows with a whole-number amount": 1336,
+    "rows with a null note": 1532,
+    "rows with tags": 1736,
+    "numbers": [
+     [
+      "12.0",
+      "12.0",
+      "12"
+     ],
+     [
+      "0.1",
+      "0.1",
+      "0.1"
+     ],
+     [
+      "1e-07",
+      "1e-07",
+      "1e-7"
+     ],
+     [
+      "1e+16",
+      "1e+16",
+      "10000000000000000"
+     ],
+     [
+      "1e+21",
+      "1e+21",
+      "1e+21"
+     ],
+     [
+      "1e+22",
+      "1e+22",
+      "1e+22"
+     ],
+     [
+      "1.2345678901234568e+17",
+      "1.2345678901234568e+17",
+      "123456789012345680"
+     ]
+    ]
+   },
+   "shape": {
+    "a null note": 498,
+    "1+ tags": 569,
+    "2+ tags": 363,
+    "an accented name": 391
+   }
+  },
+  {
+   "redelivery": {
+    "hash(tuple(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 1000,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 1000
+    },
+    "hash(frozenset(items))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 1000,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 1000
+    },
+    "md5(str(row))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 206,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 516
+    },
+    "md5('|'.join(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 206,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 516
+    },
+    "md5(json.dumps)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 206,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 516
+    },
+    "md5(json sort_keys)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 206,
+     "columns arrive in another order": 206,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 516
+    },
+    "md5(json sorted compact utf8)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 206,
+     "columns arrive in another order": 206,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 516
+    },
+    "pandas hash_pandas_object": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 206,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 516
+    },
+    "polars hash_rows": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 588,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 758
+    },
+    "typed canonical sha256": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 0,
+     "accents arrive decomposed (NFD)": 0
+    }
+   },
+   "pinned": {
+    "hash(tuple(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 514,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 514,
+     "accents arrive decomposed (NFD)": 700
+    },
+    "hash(frozenset(items))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 514,
+     "columns arrive in another order": 514,
+     "qty arrives as 3.0, not 3": 514,
+     "accents arrive decomposed (NFD)": 700
+    },
+    "md5(str(row))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 387
+    },
+    "md5('|'.join(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 387
+    },
+    "md5(json.dumps)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 387
+    },
+    "md5(json sort_keys)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 387
+    },
+    "md5(json sorted compact utf8)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 387
+    },
+    "pandas hash_pandas_object": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 387
+    },
+    "polars hash_rows": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 387
+    },
+    "typed canonical sha256": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 0,
+     "accents arrive decomposed (NFD)": 0
+    }
+   },
+   "languages": {
+    "rows": 3000,
+    "agree": {
+     "md5('|'.join(values))": 0,
+     "md5(json.dumps)": 0,
+     "md5(json sort_keys)": 0,
+     "md5(json sorted compact utf8)": 1597,
+     "typed canonical sha256": 3000
+    },
+    "rows with a non-ASCII name": 1178,
+    "rows with a whole-number amount": 1403,
+    "rows with a null note": 1504,
+    "rows with tags": 1807,
+    "numbers": [
+     [
+      "12.0",
+      "12.0",
+      "12"
+     ],
+     [
+      "0.1",
+      "0.1",
+      "0.1"
+     ],
+     [
+      "1e-07",
+      "1e-07",
+      "1e-7"
+     ],
+     [
+      "1e+16",
+      "1e+16",
+      "10000000000000000"
+     ],
+     [
+      "1e+21",
+      "1e+21",
+      "1e+21"
+     ],
+     [
+      "1e+22",
+      "1e+22",
+      "1e+22"
+     ],
+     [
+      "1.2345678901234568e+17",
+      "1.2345678901234568e+17",
+      "123456789012345680"
+     ]
+    ]
+   },
+   "shape": {
+    "a null note": 514,
+    "1+ tags": 588,
+    "2+ tags": 412,
+    "an accented name": 387
+   }
+  },
+  {
+   "redelivery": {
+    "hash(tuple(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 1000,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 1000
+    },
+    "hash(frozenset(items))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 1000,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 1000
+    },
+    "md5(str(row))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 349,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 583
+    },
+    "md5('|'.join(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 349,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 583
+    },
+    "md5(json.dumps)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 349,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 583
+    },
+    "md5(json sort_keys)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 349,
+     "columns arrive in another order": 349,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 583
+    },
+    "md5(json sorted compact utf8)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 349,
+     "columns arrive in another order": 349,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 583
+    },
+    "pandas hash_pandas_object": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 349,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 583
+    },
+    "polars hash_rows": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 622,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 759
+    },
+    "typed canonical sha256": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 0,
+     "accents arrive decomposed (NFD)": 0
+    }
+   },
+   "pinned": {
+    "hash(tuple(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 492,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 492,
+     "accents arrive decomposed (NFD)": 686
+    },
+    "hash(frozenset(items))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 492,
+     "columns arrive in another order": 492,
+     "qty arrives as 3.0, not 3": 492,
+     "accents arrive decomposed (NFD)": 686
+    },
+    "md5(str(row))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 368
+    },
+    "md5('|'.join(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 368
+    },
+    "md5(json.dumps)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 368
+    },
+    "md5(json sort_keys)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 368
+    },
+    "md5(json sorted compact utf8)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 368
+    },
+    "pandas hash_pandas_object": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 368
+    },
+    "polars hash_rows": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 368
+    },
+    "typed canonical sha256": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 0,
+     "accents arrive decomposed (NFD)": 0
+    }
+   },
+   "languages": {
+    "rows": 3000,
+    "agree": {
+     "md5('|'.join(values))": 0,
+     "md5(json.dumps)": 0,
+     "md5(json sort_keys)": 0,
+     "md5(json sorted compact utf8)": 1552,
+     "typed canonical sha256": 3000
+    },
+    "rows with a non-ASCII name": 1135,
+    "rows with a whole-number amount": 1448,
+    "rows with a null note": 1485,
+    "rows with tags": 1839,
+    "numbers": [
+     [
+      "12.0",
+      "12.0",
+      "12"
+     ],
+     [
+      "0.1",
+      "0.1",
+      "0.1"
+     ],
+     [
+      "1e-07",
+      "1e-07",
+      "1e-7"
+     ],
+     [
+      "1e+16",
+      "1e+16",
+      "10000000000000000"
+     ],
+     [
+      "1e+21",
+      "1e+21",
+      "1e+21"
+     ],
+     [
+      "1e+22",
+      "1e+22",
+      "1e+22"
+     ],
+     [
+      "1.2345678901234568e+17",
+      "1.2345678901234568e+17",
+      "123456789012345680"
+     ]
+    ]
+   },
+   "shape": {
+    "a null note": 492,
+    "1+ tags": 622,
+    "2+ tags": 413,
+    "an accented name": 368
+   }
+  },
+  {
+   "redelivery": {
+    "hash(tuple(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 1000,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 1000
+    },
+    "hash(frozenset(items))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 1000,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 1000
+    },
+    "md5(str(row))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 237,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 541
+    },
+    "md5('|'.join(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 237,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 541
+    },
+    "md5(json.dumps)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 237,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 541
+    },
+    "md5(json sort_keys)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 237,
+     "columns arrive in another order": 237,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 541
+    },
+    "md5(json sorted compact utf8)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 237,
+     "columns arrive in another order": 237,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 541
+    },
+    "pandas hash_pandas_object": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 237,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 541
+    },
+    "polars hash_rows": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 616,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 767
+    },
+    "typed canonical sha256": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 0,
+     "accents arrive decomposed (NFD)": 0
+    }
+   },
+   "pinned": {
+    "hash(tuple(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 513,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 513,
+     "accents arrive decomposed (NFD)": 714
+    },
+    "hash(frozenset(items))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 513,
+     "columns arrive in another order": 513,
+     "qty arrives as 3.0, not 3": 513,
+     "accents arrive decomposed (NFD)": 714
+    },
+    "md5(str(row))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 384
+    },
+    "md5('|'.join(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 384
+    },
+    "md5(json.dumps)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 384
+    },
+    "md5(json sort_keys)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 384
+    },
+    "md5(json sorted compact utf8)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 384
+    },
+    "pandas hash_pandas_object": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 384
+    },
+    "polars hash_rows": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 384
+    },
+    "typed canonical sha256": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 0,
+     "accents arrive decomposed (NFD)": 0
+    }
+   },
+   "languages": {
+    "rows": 3000,
+    "agree": {
+     "md5('|'.join(values))": 0,
+     "md5(json.dumps)": 0,
+     "md5(json sort_keys)": 0,
+     "md5(json sorted compact utf8)": 1586,
+     "typed canonical sha256": 3000
+    },
+    "rows with a non-ASCII name": 1167,
+    "rows with a whole-number amount": 1414,
+    "rows with a null note": 1471,
+    "rows with tags": 1821,
+    "numbers": [
+     [
+      "12.0",
+      "12.0",
+      "12"
+     ],
+     [
+      "0.1",
+      "0.1",
+      "0.1"
+     ],
+     [
+      "1e-07",
+      "1e-07",
+      "1e-7"
+     ],
+     [
+      "1e+16",
+      "1e+16",
+      "10000000000000000"
+     ],
+     [
+      "1e+21",
+      "1e+21",
+      "1e+21"
+     ],
+     [
+      "1e+22",
+      "1e+22",
+      "1e+22"
+     ],
+     [
+      "1.2345678901234568e+17",
+      "1.2345678901234568e+17",
+      "123456789012345680"
+     ]
+    ]
+   },
+   "shape": {
+    "a null note": 513,
+    "1+ tags": 616,
+    "2+ tags": 423,
+    "an accented name": 384
+   }
+  },
+  {
+   "redelivery": {
+    "hash(tuple(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 1000,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 1000
+    },
+    "hash(frozenset(items))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 1000,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 1000
+    },
+    "md5(str(row))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 293,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 579
+    },
+    "md5('|'.join(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 293,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 579
+    },
+    "md5(json.dumps)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 293,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 579
+    },
+    "md5(json sort_keys)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 293,
+     "columns arrive in another order": 293,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 579
+    },
+    "md5(json sorted compact utf8)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 293,
+     "columns arrive in another order": 293,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 579
+    },
+    "pandas hash_pandas_object": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 293,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 579
+    },
+    "polars hash_rows": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 627,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 769
+    },
+    "typed canonical sha256": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 0,
+     "accents arrive decomposed (NFD)": 0
+    }
+   },
+   "pinned": {
+    "hash(tuple(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 514,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 514,
+     "accents arrive decomposed (NFD)": 711
+    },
+    "hash(frozenset(items))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 514,
+     "columns arrive in another order": 514,
+     "qty arrives as 3.0, not 3": 514,
+     "accents arrive decomposed (NFD)": 711
+    },
+    "md5(str(row))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 401
+    },
+    "md5('|'.join(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 401
+    },
+    "md5(json.dumps)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 401
+    },
+    "md5(json sort_keys)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 401
+    },
+    "md5(json sorted compact utf8)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 401
+    },
+    "pandas hash_pandas_object": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 401
+    },
+    "polars hash_rows": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 401
+    },
+    "typed canonical sha256": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 0,
+     "accents arrive decomposed (NFD)": 0
+    }
+   },
+   "languages": {
+    "rows": 3000,
+    "agree": {
+     "md5('|'.join(values))": 0,
+     "md5(json.dumps)": 0,
+     "md5(json sort_keys)": 0,
+     "md5(json sorted compact utf8)": 1595,
+     "typed canonical sha256": 3000
+    },
+    "rows with a non-ASCII name": 1205,
+    "rows with a whole-number amount": 1405,
+    "rows with a null note": 1513,
+    "rows with tags": 1815,
+    "numbers": [
+     [
+      "12.0",
+      "12.0",
+      "12"
+     ],
+     [
+      "0.1",
+      "0.1",
+      "0.1"
+     ],
+     [
+      "1e-07",
+      "1e-07",
+      "1e-7"
+     ],
+     [
+      "1e+16",
+      "1e+16",
+      "10000000000000000"
+     ],
+     [
+      "1e+21",
+      "1e+21",
+      "1e+21"
+     ],
+     [
+      "1e+22",
+      "1e+22",
+      "1e+22"
+     ],
+     [
+      "1.2345678901234568e+17",
+      "1.2345678901234568e+17",
+      "123456789012345680"
+     ]
+    ]
+   },
+   "shape": {
+    "a null note": 514,
+    "1+ tags": 627,
+    "2+ tags": 414,
+    "an accented name": 401
+   }
+  },
+  {
+   "redelivery": {
+    "hash(tuple(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 1000,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 1000
+    },
+    "hash(frozenset(items))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 1000,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 1000
+    },
+    "md5(str(row))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 364,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 593
+    },
+    "md5('|'.join(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 364,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 593
+    },
+    "md5(json.dumps)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 364,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 593
+    },
+    "md5(json sort_keys)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 364,
+     "columns arrive in another order": 364,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 593
+    },
+    "md5(json sorted compact utf8)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 364,
+     "columns arrive in another order": 364,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 593
+    },
+    "pandas hash_pandas_object": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 364,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 593
+    },
+    "polars hash_rows": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 598,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 735
+    },
+    "typed canonical sha256": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 0,
+     "accents arrive decomposed (NFD)": 0
+    }
+   },
+   "pinned": {
+    "hash(tuple(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 485,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 485,
+     "accents arrive decomposed (NFD)": 685
+    },
+    "hash(frozenset(items))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 485,
+     "columns arrive in another order": 485,
+     "qty arrives as 3.0, not 3": 485,
+     "accents arrive decomposed (NFD)": 685
+    },
+    "md5(str(row))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 379
+    },
+    "md5('|'.join(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 379
+    },
+    "md5(json.dumps)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 379
+    },
+    "md5(json sort_keys)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 379
+    },
+    "md5(json sorted compact utf8)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 379
+    },
+    "pandas hash_pandas_object": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 379
+    },
+    "polars hash_rows": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 379
+    },
+    "typed canonical sha256": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 0,
+     "accents arrive decomposed (NFD)": 0
+    }
+   },
+   "languages": {
+    "rows": 3000,
+    "agree": {
+     "md5('|'.join(values))": 0,
+     "md5(json.dumps)": 0,
+     "md5(json sort_keys)": 0,
+     "md5(json sorted compact utf8)": 1540,
+     "typed canonical sha256": 3000
+    },
+    "rows with a non-ASCII name": 1154,
+    "rows with a whole-number amount": 1460,
+    "rows with a null note": 1491,
+    "rows with tags": 1798,
+    "numbers": [
+     [
+      "12.0",
+      "12.0",
+      "12"
+     ],
+     [
+      "0.1",
+      "0.1",
+      "0.1"
+     ],
+     [
+      "1e-07",
+      "1e-07",
+      "1e-7"
+     ],
+     [
+      "1e+16",
+      "1e+16",
+      "10000000000000000"
+     ],
+     [
+      "1e+21",
+      "1e+21",
+      "1e+21"
+     ],
+     [
+      "1e+22",
+      "1e+22",
+      "1e+22"
+     ],
+     [
+      "1.2345678901234568e+17",
+      "1.2345678901234568e+17",
+      "123456789012345680"
+     ]
+    ]
+   },
+   "shape": {
+    "a null note": 485,
+    "1+ tags": 598,
+    "2+ tags": 404,
+    "an accented name": 379
+   }
+  },
+  {
+   "redelivery": {
+    "hash(tuple(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 1000,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 1000
+    },
+    "hash(frozenset(items))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 1000,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 1000
+    },
+    "md5(str(row))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 302,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 594
+    },
+    "md5('|'.join(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 302,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 594
+    },
+    "md5(json.dumps)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 302,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 594
+    },
+    "md5(json sort_keys)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 302,
+     "columns arrive in another order": 302,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 594
+    },
+    "md5(json sorted compact utf8)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 302,
+     "columns arrive in another order": 302,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 594
+    },
+    "pandas hash_pandas_object": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 302,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 594
+    },
+    "polars hash_rows": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 617,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 768
+    },
+    "typed canonical sha256": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 0,
+     "accents arrive decomposed (NFD)": 0
+    }
+   },
+   "pinned": {
+    "hash(tuple(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 513,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 513,
+     "accents arrive decomposed (NFD)": 716
+    },
+    "hash(frozenset(items))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 513,
+     "columns arrive in another order": 513,
+     "qty arrives as 3.0, not 3": 513,
+     "accents arrive decomposed (NFD)": 716
+    },
+    "md5(str(row))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 418
+    },
+    "md5('|'.join(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 418
+    },
+    "md5(json.dumps)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 418
+    },
+    "md5(json sort_keys)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 418
+    },
+    "md5(json sorted compact utf8)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 418
+    },
+    "pandas hash_pandas_object": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 418
+    },
+    "polars hash_rows": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 418
+    },
+    "typed canonical sha256": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 0,
+     "accents arrive decomposed (NFD)": 0
+    }
+   },
+   "languages": {
+    "rows": 3000,
+    "agree": {
+     "md5('|'.join(values))": 0,
+     "md5(json.dumps)": 0,
+     "md5(json sort_keys)": 0,
+     "md5(json sorted compact utf8)": 1602,
+     "typed canonical sha256": 3000
+    },
+    "rows with a non-ASCII name": 1156,
+    "rows with a whole-number amount": 1398,
+    "rows with a null note": 1529,
+    "rows with tags": 1807,
+    "numbers": [
+     [
+      "12.0",
+      "12.0",
+      "12"
+     ],
+     [
+      "0.1",
+      "0.1",
+      "0.1"
+     ],
+     [
+      "1e-07",
+      "1e-07",
+      "1e-7"
+     ],
+     [
+      "1e+16",
+      "1e+16",
+      "10000000000000000"
+     ],
+     [
+      "1e+21",
+      "1e+21",
+      "1e+21"
+     ],
+     [
+      "1e+22",
+      "1e+22",
+      "1e+22"
+     ],
+     [
+      "1.2345678901234568e+17",
+      "1.2345678901234568e+17",
+      "123456789012345680"
+     ]
+    ]
+   },
+   "shape": {
+    "a null note": 513,
+    "1+ tags": 617,
+    "2+ tags": 420,
+    "an accented name": 418
+   }
+  },
+  {
+   "redelivery": {
+    "hash(tuple(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 1000,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 1000
+    },
+    "hash(frozenset(items))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 1000,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 1000
+    },
+    "md5(str(row))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 327,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 593
+    },
+    "md5('|'.join(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 327,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 593
+    },
+    "md5(json.dumps)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 327,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 593
+    },
+    "md5(json sort_keys)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 327,
+     "columns arrive in another order": 327,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 593
+    },
+    "md5(json sorted compact utf8)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 327,
+     "columns arrive in another order": 327,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 593
+    },
+    "pandas hash_pandas_object": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 327,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 593
+    },
+    "polars hash_rows": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 609,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 761
+    },
+    "typed canonical sha256": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 0,
+     "accents arrive decomposed (NFD)": 0
+    }
+   },
+   "pinned": {
+    "hash(tuple(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 494,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 494,
+     "accents arrive decomposed (NFD)": 682
+    },
+    "hash(frozenset(items))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 494,
+     "columns arrive in another order": 494,
+     "qty arrives as 3.0, not 3": 494,
+     "accents arrive decomposed (NFD)": 682
+    },
+    "md5(str(row))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 381
+    },
+    "md5('|'.join(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 381
+    },
+    "md5(json.dumps)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 381
+    },
+    "md5(json sort_keys)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 381
+    },
+    "md5(json sorted compact utf8)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 381
+    },
+    "pandas hash_pandas_object": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 381
+    },
+    "polars hash_rows": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 381
+    },
+    "typed canonical sha256": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 0,
+     "accents arrive decomposed (NFD)": 0
+    }
+   },
+   "languages": {
+    "rows": 3000,
+    "agree": {
+     "md5('|'.join(values))": 0,
+     "md5(json.dumps)": 0,
+     "md5(json sort_keys)": 0,
+     "md5(json sorted compact utf8)": 1525,
+     "typed canonical sha256": 3000
+    },
+    "rows with a non-ASCII name": 1136,
+    "rows with a whole-number amount": 1475,
+    "rows with a null note": 1445,
+    "rows with tags": 1845,
+    "numbers": [
+     [
+      "12.0",
+      "12.0",
+      "12"
+     ],
+     [
+      "0.1",
+      "0.1",
+      "0.1"
+     ],
+     [
+      "1e-07",
+      "1e-07",
+      "1e-7"
+     ],
+     [
+      "1e+16",
+      "1e+16",
+      "10000000000000000"
+     ],
+     [
+      "1e+21",
+      "1e+21",
+      "1e+21"
+     ],
+     [
+      "1e+22",
+      "1e+22",
+      "1e+22"
+     ],
+     [
+      "1.2345678901234568e+17",
+      "1.2345678901234568e+17",
+      "123456789012345680"
+     ]
+    ]
+   },
+   "shape": {
+    "a null note": 494,
+    "1+ tags": 609,
+    "2+ tags": 394,
+    "an accented name": 381
+   }
+  },
+  {
+   "redelivery": {
+    "hash(tuple(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 1000,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 1000
+    },
+    "hash(frozenset(items))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 1000,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 1000
+    },
+    "md5(str(row))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 234,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 539
+    },
+    "md5('|'.join(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 234,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 539
+    },
+    "md5(json.dumps)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 234,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 539
+    },
+    "md5(json sort_keys)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 234,
+     "columns arrive in another order": 234,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 539
+    },
+    "md5(json sorted compact utf8)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 234,
+     "columns arrive in another order": 234,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 539
+    },
+    "pandas hash_pandas_object": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 234,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 539
+    },
+    "polars hash_rows": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 586,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 752
+    },
+    "typed canonical sha256": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 0,
+     "accents arrive decomposed (NFD)": 0
+    }
+   },
+   "pinned": {
+    "hash(tuple(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 506,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 506,
+     "accents arrive decomposed (NFD)": 701
+    },
+    "hash(frozenset(items))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 506,
+     "columns arrive in another order": 506,
+     "qty arrives as 3.0, not 3": 506,
+     "accents arrive decomposed (NFD)": 701
+    },
+    "md5(str(row))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 403
+    },
+    "md5('|'.join(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 403
+    },
+    "md5(json.dumps)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 403
+    },
+    "md5(json sort_keys)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 403
+    },
+    "md5(json sorted compact utf8)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 403
+    },
+    "pandas hash_pandas_object": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 403
+    },
+    "polars hash_rows": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 403
+    },
+    "typed canonical sha256": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 0,
+     "accents arrive decomposed (NFD)": 0
+    }
+   },
+   "languages": {
+    "rows": 3000,
+    "agree": {
+     "md5('|'.join(values))": 0,
+     "md5(json.dumps)": 0,
+     "md5(json sort_keys)": 0,
+     "md5(json sorted compact utf8)": 1621,
+     "typed canonical sha256": 3000
+    },
+    "rows with a non-ASCII name": 1188,
+    "rows with a whole-number amount": 1379,
+    "rows with a null note": 1567,
+    "rows with tags": 1772,
+    "numbers": [
+     [
+      "12.0",
+      "12.0",
+      "12"
+     ],
+     [
+      "0.1",
+      "0.1",
+      "0.1"
+     ],
+     [
+      "1e-07",
+      "1e-07",
+      "1e-7"
+     ],
+     [
+      "1e+16",
+      "1e+16",
+      "10000000000000000"
+     ],
+     [
+      "1e+21",
+      "1e+21",
+      "1e+21"
+     ],
+     [
+      "1e+22",
+      "1e+22",
+      "1e+22"
+     ],
+     [
+      "1.2345678901234568e+17",
+      "1.2345678901234568e+17",
+      "123456789012345680"
+     ]
+    ]
+   },
+   "shape": {
+    "a null note": 506,
+    "1+ tags": 586,
+    "2+ tags": 372,
+    "an accented name": 403
+   }
+  },
+  {
+   "redelivery": {
+    "hash(tuple(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 1000,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 1000
+    },
+    "hash(frozenset(items))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 1000,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 1000
+    },
+    "md5(str(row))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 289,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 560
+    },
+    "md5('|'.join(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 289,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 560
+    },
+    "md5(json.dumps)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 289,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 560
+    },
+    "md5(json sort_keys)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 289,
+     "columns arrive in another order": 289,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 560
+    },
+    "md5(json sorted compact utf8)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 289,
+     "columns arrive in another order": 289,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 560
+    },
+    "pandas hash_pandas_object": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 289,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 560
+    },
+    "polars hash_rows": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 589,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 748
+    },
+    "typed canonical sha256": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 0,
+     "accents arrive decomposed (NFD)": 0
+    }
+   },
+   "pinned": {
+    "hash(tuple(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 511,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 511,
+     "accents arrive decomposed (NFD)": 703
+    },
+    "hash(frozenset(items))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 511,
+     "columns arrive in another order": 511,
+     "qty arrives as 3.0, not 3": 511,
+     "accents arrive decomposed (NFD)": 703
+    },
+    "md5(str(row))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 390
+    },
+    "md5('|'.join(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 390
+    },
+    "md5(json.dumps)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 390
+    },
+    "md5(json sort_keys)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 390
+    },
+    "md5(json sorted compact utf8)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 390
+    },
+    "pandas hash_pandas_object": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 390
+    },
+    "polars hash_rows": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 390
+    },
+    "typed canonical sha256": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 0,
+     "accents arrive decomposed (NFD)": 0
+    }
+   },
+   "languages": {
+    "rows": 3000,
+    "agree": {
+     "md5('|'.join(values))": 0,
+     "md5(json.dumps)": 0,
+     "md5(json sort_keys)": 0,
+     "md5(json sorted compact utf8)": 1602,
+     "typed canonical sha256": 3000
+    },
+    "rows with a non-ASCII name": 1183,
+    "rows with a whole-number amount": 1398,
+    "rows with a null note": 1507,
+    "rows with tags": 1814,
+    "numbers": [
+     [
+      "12.0",
+      "12.0",
+      "12"
+     ],
+     [
+      "0.1",
+      "0.1",
+      "0.1"
+     ],
+     [
+      "1e-07",
+      "1e-07",
+      "1e-7"
+     ],
+     [
+      "1e+16",
+      "1e+16",
+      "10000000000000000"
+     ],
+     [
+      "1e+21",
+      "1e+21",
+      "1e+21"
+     ],
+     [
+      "1e+22",
+      "1e+22",
+      "1e+22"
+     ],
+     [
+      "1.2345678901234568e+17",
+      "1.2345678901234568e+17",
+      "123456789012345680"
+     ]
+    ]
+   },
+   "shape": {
+    "a null note": 511,
+    "1+ tags": 589,
+    "2+ tags": 383,
+    "an accented name": 390
+   }
+  },
+  {
+   "redelivery": {
+    "hash(tuple(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 1000,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 1000
+    },
+    "hash(frozenset(items))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 1000,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 1000
+    },
+    "md5(str(row))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 306,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 583
+    },
+    "md5('|'.join(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 306,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 583
+    },
+    "md5(json.dumps)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 306,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 583
+    },
+    "md5(json sort_keys)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 306,
+     "columns arrive in another order": 306,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 583
+    },
+    "md5(json sorted compact utf8)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 306,
+     "columns arrive in another order": 306,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 583
+    },
+    "pandas hash_pandas_object": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 306,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 583
+    },
+    "polars hash_rows": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 601,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 746
+    },
+    "typed canonical sha256": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 0,
+     "accents arrive decomposed (NFD)": 0
+    }
+   },
+   "pinned": {
+    "hash(tuple(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 505,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 505,
+     "accents arrive decomposed (NFD)": 711
+    },
+    "hash(frozenset(items))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 505,
+     "columns arrive in another order": 505,
+     "qty arrives as 3.0, not 3": 505,
+     "accents arrive decomposed (NFD)": 711
+    },
+    "md5(str(row))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 402
+    },
+    "md5('|'.join(values))": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 402
+    },
+    "md5(json.dumps)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 402
+    },
+    "md5(json sort_keys)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 402
+    },
+    "md5(json sorted compact utf8)": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 402
+    },
+    "pandas hash_pandas_object": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 402
+    },
+    "polars hash_rows": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 1000,
+     "qty arrives as 3.0, not 3": 1000,
+     "accents arrive decomposed (NFD)": 402
+    },
+    "typed canonical sha256": {
+     "distinct keys on day 1": 3000,
+     "nothing else changed": 0,
+     "columns arrive in another order": 0,
+     "qty arrives as 3.0, not 3": 0,
+     "accents arrive decomposed (NFD)": 0
+    }
+   },
+   "languages": {
+    "rows": 3000,
+    "agree": {
+     "md5('|'.join(values))": 0,
+     "md5(json.dumps)": 0,
+     "md5(json sort_keys)": 0,
+     "md5(json sorted compact utf8)": 1574,
+     "typed canonical sha256": 3000
+    },
+    "rows with a non-ASCII name": 1204,
+    "rows with a whole-number amount": 1426,
+    "rows with a null note": 1516,
+    "rows with tags": 1819,
+    "numbers": [
+     [
+      "12.0",
+      "12.0",
+      "12"
+     ],
+     [
+      "0.1",
+      "0.1",
+      "0.1"
+     ],
+     [
+      "1e-07",
+      "1e-07",
+      "1e-7"
+     ],
+     [
+      "1e+16",
+      "1e+16",
+      "10000000000000000"
+     ],
+     [
+      "1e+21",
+      "1e+21",
+      "1e+21"
+     ],
+     [
+      "1e+22",
+      "1e+22",
+      "1e+22"
+     ],
+     [
+      "1.2345678901234568e+17",
+      "1.2345678901234568e+17",
+      "123456789012345680"
+     ]
+    ]
+   },
+   "shape": {
+    "a null note": 505,
+    "1+ tags": 601,
+    "2+ tags": 393,
+    "an accented name": 402
+   }
+  }
+ ]
+}
