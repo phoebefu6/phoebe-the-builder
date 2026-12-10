@@ -2,6 +2,7 @@
 # MySQL needs a mysqld binary (set MYSQLD=/path/to/mysqld; default is the conda-forge one); without it the two
 # MySQL engines are skipped. pgserver ships its own PostgreSQL 16 binaries.
 numpy==1.26.4
+pyarrow==14.0.2  # streamlit dataframes need it; unpinned, CI pulls a pyarrow that wants NumPy 2
 duckdb==1.5.3
 sqlglot==30.14.0
 pgserver==0.1.4
