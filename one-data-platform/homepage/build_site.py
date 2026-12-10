@@ -224,6 +224,7 @@ TASK_OF = {
     "epoch-unit-guess": "shape",
     "hash-stability": "trust",
     "scd2-builder": "trust",
+    "cdc-replay": "trust",
     "prompt-linter": "evaluate", "prompt-registry": "evaluate",
     "fewshot-selector": "evaluate", "llm-router": "evaluate",
     "llm-cost-tracker": "evaluate", "token-cost-estimator": "evaluate",
