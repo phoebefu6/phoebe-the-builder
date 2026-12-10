@@ -223,6 +223,7 @@ TASK_OF = {
     "date-parser-ambiguity": "shape",
     "epoch-unit-guess": "shape",
     "hash-stability": "trust",
+    "scd2-builder": "trust",
     "prompt-linter": "evaluate", "prompt-registry": "evaluate",
     "fewshot-selector": "evaluate", "llm-router": "evaluate",
     "llm-cost-tracker": "evaluate", "token-cost-estimator": "evaluate",
