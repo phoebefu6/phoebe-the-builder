@@ -3148,5 +3148,19 @@
     "product_slug": "data-engineering-pro",
     "repo_url": "https://github.com/phoebefu6/phoebe-the-builder/tree/main/data-engineering-pro/scd2-builder",
     "colab_url": "https://colab.research.google.com/github/phoebefu6/phoebe-the-builder/blob/main/data-engineering-pro/scd2-builder/demo.ipynb"
+  },
+  {
+    "day": 226,
+    "slug": "cdc-replay",
+    "name": "The Replay Double-Counted - One CDC Log With Late Retries, an Ops Replay and 8 Consumer Crashes Through a Balances Mirror and an Amounts Ledger: the LSN Guard Still Leaves 129 Zombies Because a Delete Takes the Guard With It, the Same Guard on the Ledger Drops 122,662 of Late Money, Atomic Offsets Fix Crashes but Not the Replay, and Only Keeping All 20,000 Event Ids Is Exact",
+    "task": "trust",
+    "task_title": "Prove it is right",
+    "problem": "Ops re-sent one archived hour of change events to fix a downstream bug; the balances mirror quietly reopened 84 closed accounts, and the deposits ledger, already protected against consumer crashes, came out 413,635 too high.",
+    "status": "done",
+    "date": "2026-12-10",
+    "product_line": "Data Engineering Pro",
+    "product_slug": "data-engineering-pro",
+    "repo_url": "https://github.com/phoebefu6/phoebe-the-builder/tree/main/data-engineering-pro/cdc-replay",
+    "colab_url": "https://colab.research.google.com/github/phoebefu6/phoebe-the-builder/blob/main/data-engineering-pro/cdc-replay/demo.ipynb"
   }
 ]
