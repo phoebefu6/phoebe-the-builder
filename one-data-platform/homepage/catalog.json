@@ -3134,5 +3134,19 @@
     "product_slug": "data-engineering-pro",
     "repo_url": "https://github.com/phoebefu6/phoebe-the-builder/tree/main/data-engineering-pro/hash-stability",
     "colab_url": "https://colab.research.google.com/github/phoebefu6/phoebe-the-builder/blob/main/data-engineering-pro/hash-stability/demo.ipynb"
+  },
+  {
+    "day": 225,
+    "slug": "scd2-builder",
+    "name": "History Was Overwritten - Seven SCD2 Builders All Pass the Clean Fixture, SQL <> Skips Every Change To or From NULL (473 Versions Lost, 19,498 of 240,000 Past Answers Wrong) While pandas != Writes a New Version Every Night (71,162 Extra Rows, No Wrong Answer), Nightly Snapshots Lose All 726 Same-Day Versions, Late Events Leave 35 Customers With the Wrong Current Row, and Only a Rebuild by Event Time Matches the 5,695 True Versions",
+    "task": "trust",
+    "task_title": "Prove it is right",
+    "problem": "We keep customer history so we can ask what tier someone was on in March, and the answer is wrong: seven ways to build that history all pass the clean test, and six of them lose versions or give wrong past answers once the data has nulls\u2026",
+    "status": "done",
+    "date": "2026-12-10",
+    "product_line": "Data Engineering Pro",
+    "product_slug": "data-engineering-pro",
+    "repo_url": "https://github.com/phoebefu6/phoebe-the-builder/tree/main/data-engineering-pro/scd2-builder",
+    "colab_url": "https://colab.research.google.com/github/phoebefu6/phoebe-the-builder/blob/main/data-engineering-pro/scd2-builder/demo.ipynb"
   }
 ]
