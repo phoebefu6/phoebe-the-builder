@@ -1,0 +1,3019 @@
+{
+ "shape": {
+  "customers": 2000,
+  "true versions": 5695,
+  "change events": 3806,
+  "versions that never reach an end of day": 716,
+  "versions with a null phone": 1664,
+  "events that arrive late": 306,
+  "late events overtaken by a newer one": 66,
+  "deleted customers": 111,
+  "re-created customers": 56
+ },
+ "clean": {
+  "snapshot diff, SQL <>": {
+   "rows": 5005,
+   "true versions": 5005,
+   "versions lost": 0,
+   "rows minus true versions": 0,
+   "customers with a wrong current row": 0,
+   "customers with overlapping rows": 0,
+   "customers with a wrong answer on some day": 0,
+   "wrong as-of answers": 0,
+   "as-of questions": 240000
+  },
+  "snapshot diff, pandas !=": {
+   "rows": 5005,
+   "true versions": 5005,
+   "versions lost": 0,
+   "rows minus true versions": 0,
+   "customers with a wrong current row": 0,
+   "customers with overlapping rows": 0,
+   "customers with a wrong answer on some day": 0,
+   "wrong as-of answers": 0,
+   "as-of questions": 240000
+  },
+  "snapshot diff, null-safe + deletes": {
+   "rows": 5005,
+   "true versions": 5005,
+   "versions lost": 0,
+   "rows minus true versions": 0,
+   "customers with a wrong current row": 0,
+   "customers with overlapping rows": 0,
+   "customers with a wrong answer on some day": 0,
+   "wrong as-of answers": 0,
+   "as-of questions": 240000
+  },
+  "events, stamped at load time": {
+   "rows": 5005,
+   "true versions": 5005,
+   "versions lost": 0,
+   "rows minus true versions": 0,
+   "customers with a wrong current row": 0,
+   "customers with overlapping rows": 0,
+   "customers with a wrong answer on some day": 0,
+   "wrong as-of answers": 0,
+   "as-of questions": 240000
+  },
+  "events, close-current at event time": {
+   "rows": 5005,
+   "true versions": 5005,
+   "versions lost": 0,
+   "rows minus true versions": 0,
+   "customers with a wrong current row": 0,
+   "customers with overlapping rows": 0,
+   "customers with a wrong answer on some day": 0,
+   "wrong as-of answers": 0,
+   "as-of questions": 240000
+  },
+  "events, close-current, drop late": {
+   "rows": 5005,
+   "true versions": 5005,
+   "versions lost": 0,
+   "rows minus true versions": 0,
+   "customers with a wrong current row": 0,
+   "customers with overlapping rows": 0,
+   "customers with a wrong answer on some day": 0,
+   "wrong as-of answers": 0,
+   "as-of questions": 240000
+  },
+  "events, rebuild by event time": {
+   "rows": 5005,
+   "true versions": 5005,
+   "versions lost": 0,
+   "rows minus true versions": 0,
+   "customers with a wrong current row": 0,
+   "customers with overlapping rows": 0,
+   "customers with a wrong answer on some day": 0,
+   "wrong as-of answers": 0,
+   "as-of questions": 240000
+  }
+ },
+ "single": {
+  "same-day changes": {
+   "snapshot diff, SQL <>": {
+    "rows": 4535,
+    "true versions": 5660,
+    "versions lost": 726,
+    "rows minus true versions": -1125,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 0,
+    "wrong as-of answers": 0,
+    "as-of questions": 240000
+   },
+   "snapshot diff, pandas !=": {
+    "rows": 4535,
+    "true versions": 5660,
+    "versions lost": 726,
+    "rows minus true versions": -1125,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 0,
+    "wrong as-of answers": 0,
+    "as-of questions": 240000
+   },
+   "snapshot diff, null-safe + deletes": {
+    "rows": 4535,
+    "true versions": 5660,
+    "versions lost": 726,
+    "rows minus true versions": -1125,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 0,
+    "wrong as-of answers": 0,
+    "as-of questions": 240000
+   },
+   "events, stamped at load time": {
+    "rows": 5660,
+    "true versions": 5660,
+    "versions lost": 726,
+    "rows minus true versions": 0,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 0,
+    "wrong as-of answers": 0,
+    "as-of questions": 240000
+   },
+   "events, close-current at event time": {
+    "rows": 5660,
+    "true versions": 5660,
+    "versions lost": 0,
+    "rows minus true versions": 0,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 0,
+    "wrong as-of answers": 0,
+    "as-of questions": 240000
+   },
+   "events, close-current, drop late": {
+    "rows": 5660,
+    "true versions": 5660,
+    "versions lost": 0,
+    "rows minus true versions": 0,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 0,
+    "wrong as-of answers": 0,
+    "as-of questions": 240000
+   },
+   "events, rebuild by event time": {
+    "rows": 5660,
+    "true versions": 5660,
+    "versions lost": 0,
+    "rows minus true versions": 0,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 0,
+    "wrong as-of answers": 0,
+    "as-of questions": 240000
+   }
+  },
+  "nulls": {
+   "snapshot diff, SQL <>": {
+    "rows": 4488,
+    "true versions": 4967,
+    "versions lost": 473,
+    "rows minus true versions": -479,
+    "customers with a wrong current row": 251,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 428,
+    "wrong as-of answers": 19498,
+    "as-of questions": 240000
+   },
+   "snapshot diff, pandas !=": {
+    "rows": 76129,
+    "true versions": 4967,
+    "versions lost": 0,
+    "rows minus true versions": 71162,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 0,
+    "wrong as-of answers": 0,
+    "as-of questions": 240000
+   },
+   "snapshot diff, null-safe + deletes": {
+    "rows": 4967,
+    "true versions": 4967,
+    "versions lost": 0,
+    "rows minus true versions": 0,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 0,
+    "wrong as-of answers": 0,
+    "as-of questions": 240000
+   },
+   "events, stamped at load time": {
+    "rows": 4967,
+    "true versions": 4967,
+    "versions lost": 0,
+    "rows minus true versions": 0,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 0,
+    "wrong as-of answers": 0,
+    "as-of questions": 240000
+   },
+   "events, close-current at event time": {
+    "rows": 4967,
+    "true versions": 4967,
+    "versions lost": 0,
+    "rows minus true versions": 0,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 0,
+    "wrong as-of answers": 0,
+    "as-of questions": 240000
+   },
+   "events, close-current, drop late": {
+    "rows": 4967,
+    "true versions": 4967,
+    "versions lost": 0,
+    "rows minus true versions": 0,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 0,
+    "wrong as-of answers": 0,
+    "as-of questions": 240000
+   },
+   "events, rebuild by event time": {
+    "rows": 4967,
+    "true versions": 4967,
+    "versions lost": 0,
+    "rows minus true versions": 0,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 0,
+    "wrong as-of answers": 0,
+    "as-of questions": 240000
+   }
+  },
+  "late events": {
+   "snapshot diff, SQL <>": {
+    "rows": 4922,
+    "true versions": 4922,
+    "versions lost": 0,
+    "rows minus true versions": 0,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 0,
+    "wrong as-of answers": 0,
+    "as-of questions": 240000
+   },
+   "snapshot diff, pandas !=": {
+    "rows": 4922,
+    "true versions": 4922,
+    "versions lost": 0,
+    "rows minus true versions": 0,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 0,
+    "wrong as-of answers": 0,
+    "as-of questions": 240000
+   },
+   "snapshot diff, null-safe + deletes": {
+    "rows": 4922,
+    "true versions": 4922,
+    "versions lost": 0,
+    "rows minus true versions": 0,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 0,
+    "wrong as-of answers": 0,
+    "as-of questions": 240000
+   },
+   "events, stamped at load time": {
+    "rows": 4922,
+    "true versions": 4922,
+    "versions lost": 11,
+    "rows minus true versions": 0,
+    "customers with a wrong current row": 2,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 213,
+    "wrong as-of answers": 842,
+    "as-of questions": 240000
+   },
+   "events, close-current at event time": {
+    "rows": 4922,
+    "true versions": 4922,
+    "versions lost": 5,
+    "rows minus true versions": 0,
+    "customers with a wrong current row": 2,
+    "customers with overlapping rows": 5,
+    "customers with a wrong answer on some day": 5,
+    "wrong as-of answers": 232,
+    "as-of questions": 240000
+   },
+   "events, close-current, drop late": {
+    "rows": 4917,
+    "true versions": 4922,
+    "versions lost": 5,
+    "rows minus true versions": -5,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 5,
+    "wrong as-of answers": 5,
+    "as-of questions": 240000
+   },
+   "events, rebuild by event time": {
+    "rows": 4922,
+    "true versions": 4922,
+    "versions lost": 0,
+    "rows minus true versions": 0,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 0,
+    "wrong as-of answers": 0,
+    "as-of questions": 240000
+   }
+  },
+  "replayed batch": {
+   "snapshot diff, SQL <>": {
+    "rows": 5005,
+    "true versions": 5005,
+    "versions lost": 0,
+    "rows minus true versions": 0,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 0,
+    "wrong as-of answers": 0,
+    "as-of questions": 240000
+   },
+   "snapshot diff, pandas !=": {
+    "rows": 5005,
+    "true versions": 5005,
+    "versions lost": 0,
+    "rows minus true versions": 0,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 0,
+    "wrong as-of answers": 0,
+    "as-of questions": 240000
+   },
+   "snapshot diff, null-safe + deletes": {
+    "rows": 5005,
+    "true versions": 5005,
+    "versions lost": 0,
+    "rows minus true versions": 0,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 0,
+    "wrong as-of answers": 0,
+    "as-of questions": 240000
+   },
+   "events, stamped at load time": {
+    "rows": 5049,
+    "true versions": 5005,
+    "versions lost": 0,
+    "rows minus true versions": 44,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 0,
+    "wrong as-of answers": 0,
+    "as-of questions": 240000
+   },
+   "events, close-current at event time": {
+    "rows": 5049,
+    "true versions": 5005,
+    "versions lost": 0,
+    "rows minus true versions": 44,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 0,
+    "wrong as-of answers": 0,
+    "as-of questions": 240000
+   },
+   "events, close-current, drop late": {
+    "rows": 5005,
+    "true versions": 5005,
+    "versions lost": 0,
+    "rows minus true versions": 0,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 0,
+    "wrong as-of answers": 0,
+    "as-of questions": 240000
+   },
+   "events, rebuild by event time": {
+    "rows": 5005,
+    "true versions": 5005,
+    "versions lost": 0,
+    "rows minus true versions": 0,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 0,
+    "wrong as-of answers": 0,
+    "as-of questions": 240000
+   }
+  },
+  "missed nightly run": {
+   "snapshot diff, SQL <>": {
+    "rows": 5005,
+    "true versions": 5005,
+    "versions lost": 0,
+    "rows minus true versions": 0,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 70,
+    "wrong as-of answers": 91,
+    "as-of questions": 240000
+   },
+   "snapshot diff, pandas !=": {
+    "rows": 5005,
+    "true versions": 5005,
+    "versions lost": 0,
+    "rows minus true versions": 0,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 70,
+    "wrong as-of answers": 91,
+    "as-of questions": 240000
+   },
+   "snapshot diff, null-safe + deletes": {
+    "rows": 5005,
+    "true versions": 5005,
+    "versions lost": 0,
+    "rows minus true versions": 0,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 70,
+    "wrong as-of answers": 91,
+    "as-of questions": 240000
+   },
+   "events, stamped at load time": {
+    "rows": 5005,
+    "true versions": 5005,
+    "versions lost": 0,
+    "rows minus true versions": 0,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 0,
+    "wrong as-of answers": 0,
+    "as-of questions": 240000
+   },
+   "events, close-current at event time": {
+    "rows": 5005,
+    "true versions": 5005,
+    "versions lost": 0,
+    "rows minus true versions": 0,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 0,
+    "wrong as-of answers": 0,
+    "as-of questions": 240000
+   },
+   "events, close-current, drop late": {
+    "rows": 5005,
+    "true versions": 5005,
+    "versions lost": 0,
+    "rows minus true versions": 0,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 0,
+    "wrong as-of answers": 0,
+    "as-of questions": 240000
+   },
+   "events, rebuild by event time": {
+    "rows": 5005,
+    "true versions": 5005,
+    "versions lost": 0,
+    "rows minus true versions": 0,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 0,
+    "wrong as-of answers": 0,
+    "as-of questions": 240000
+   }
+  },
+  "deletes": {
+   "snapshot diff, SQL <>": {
+    "rows": 4955,
+    "true versions": 5018,
+    "versions lost": 2,
+    "rows minus true versions": -63,
+    "customers with a wrong current row": 62,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 125,
+    "wrong as-of answers": 4772,
+    "as-of questions": 240000
+   },
+   "snapshot diff, pandas !=": {
+    "rows": 4955,
+    "true versions": 5018,
+    "versions lost": 2,
+    "rows minus true versions": -63,
+    "customers with a wrong current row": 62,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 125,
+    "wrong as-of answers": 4772,
+    "as-of questions": 240000
+   },
+   "snapshot diff, null-safe + deletes": {
+    "rows": 5016,
+    "true versions": 5018,
+    "versions lost": 2,
+    "rows minus true versions": -2,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 0,
+    "wrong as-of answers": 0,
+    "as-of questions": 240000
+   },
+   "events, stamped at load time": {
+    "rows": 5018,
+    "true versions": 5018,
+    "versions lost": 2,
+    "rows minus true versions": 0,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 0,
+    "wrong as-of answers": 0,
+    "as-of questions": 240000
+   },
+   "events, close-current at event time": {
+    "rows": 5018,
+    "true versions": 5018,
+    "versions lost": 0,
+    "rows minus true versions": 0,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 0,
+    "wrong as-of answers": 0,
+    "as-of questions": 240000
+   },
+   "events, close-current, drop late": {
+    "rows": 5018,
+    "true versions": 5018,
+    "versions lost": 0,
+    "rows minus true versions": 0,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 0,
+    "wrong as-of answers": 0,
+    "as-of questions": 240000
+   },
+   "events, rebuild by event time": {
+    "rows": 5018,
+    "true versions": 5018,
+    "versions lost": 0,
+    "rows minus true versions": 0,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 0,
+    "wrong as-of answers": 0,
+    "as-of questions": 240000
+   }
+  }
+ },
+ "main": {
+  "snapshot diff, SQL <>": {
+   "rows": 4102,
+   "true versions": 5695,
+   "versions lost": 1129,
+   "rows minus true versions": -1593,
+   "customers with a wrong current row": 267,
+   "customers with overlapping rows": 0,
+   "customers with a wrong answer on some day": 490,
+   "wrong as-of answers": 20230,
+   "as-of questions": 240000
+  },
+  "snapshot diff, pandas !=": {
+   "rows": 72660,
+   "true versions": 5695,
+   "versions lost": 716,
+   "rows minus true versions": 66965,
+   "customers with a wrong current row": 55,
+   "customers with overlapping rows": 0,
+   "customers with a wrong answer on some day": 168,
+   "wrong as-of answers": 4617,
+   "as-of questions": 240000
+  },
+  "snapshot diff, null-safe + deletes": {
+   "rows": 4554,
+   "true versions": 5695,
+   "versions lost": 717,
+   "rows minus true versions": -1141,
+   "customers with a wrong current row": 0,
+   "customers with overlapping rows": 0,
+   "customers with a wrong answer on some day": 64,
+   "wrong as-of answers": 92,
+   "as-of questions": 240000
+  },
+  "events, stamped at load time": {
+   "rows": 5765,
+   "true versions": 5695,
+   "versions lost": 682,
+   "rows minus true versions": 70,
+   "customers with a wrong current row": 35,
+   "customers with overlapping rows": 0,
+   "customers with a wrong answer on some day": 275,
+   "wrong as-of answers": 3596,
+   "as-of questions": 240000
+  },
+  "events, close-current at event time": {
+   "rows": 5765,
+   "true versions": 5695,
+   "versions lost": 65,
+   "rows minus true versions": 70,
+   "customers with a wrong current row": 35,
+   "customers with overlapping rows": 8,
+   "customers with a wrong answer on some day": 66,
+   "wrong as-of answers": 3106,
+   "as-of questions": 240000
+  },
+  "events, close-current, drop late": {
+   "rows": 5630,
+   "true versions": 5695,
+   "versions lost": 65,
+   "rows minus true versions": -65,
+   "customers with a wrong current row": 0,
+   "customers with overlapping rows": 0,
+   "customers with a wrong answer on some day": 7,
+   "wrong as-of answers": 11,
+   "as-of questions": 240000
+  },
+  "events, rebuild by event time": {
+   "rows": 5695,
+   "true versions": 5695,
+   "versions lost": 0,
+   "rows minus true versions": 0,
+   "customers with a wrong current row": 0,
+   "customers with overlapping rows": 0,
+   "customers with a wrong answer on some day": 0,
+   "wrong as-of answers": 0,
+   "as-of questions": 240000
+  }
+ },
+ "seeds": [
+  {
+   "snapshot diff, SQL <>": {
+    "rows": 4177,
+    "true versions": 5770,
+    "versions lost": 1145,
+    "rows minus true versions": -1593,
+    "customers with a wrong current row": 260,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 473,
+    "wrong as-of answers": 19287,
+    "as-of questions": 240000
+   },
+   "snapshot diff, pandas !=": {
+    "rows": 73312,
+    "true versions": 5770,
+    "versions lost": 739,
+    "rows minus true versions": 67542,
+    "customers with a wrong current row": 49,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 161,
+    "wrong as-of answers": 4006,
+    "as-of questions": 240000
+   },
+   "snapshot diff, null-safe + deletes": {
+    "rows": 4614,
+    "true versions": 5770,
+    "versions lost": 739,
+    "rows minus true versions": -1156,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 69,
+    "wrong as-of answers": 92,
+    "as-of questions": 240000
+   },
+   "events, stamped at load time": {
+    "rows": 5839,
+    "true versions": 5770,
+    "versions lost": 689,
+    "rows minus true versions": 69,
+    "customers with a wrong current row": 28,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 288,
+    "wrong as-of answers": 2994,
+    "as-of questions": 240000
+   },
+   "events, close-current at event time": {
+    "rows": 5839,
+    "true versions": 5770,
+    "versions lost": 56,
+    "rows minus true versions": 69,
+    "customers with a wrong current row": 28,
+    "customers with overlapping rows": 7,
+    "customers with a wrong answer on some day": 56,
+    "wrong as-of answers": 2378,
+    "as-of questions": 240000
+   },
+   "events, close-current, drop late": {
+    "rows": 5713,
+    "true versions": 5770,
+    "versions lost": 57,
+    "rows minus true versions": -57,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 4,
+    "wrong as-of answers": 9,
+    "as-of questions": 240000
+   },
+   "events, rebuild by event time": {
+    "rows": 5770,
+    "true versions": 5770,
+    "versions lost": 0,
+    "rows minus true versions": 0,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 0,
+    "wrong as-of answers": 0,
+    "as-of questions": 240000
+   }
+  },
+  {
+   "snapshot diff, SQL <>": {
+    "rows": 4173,
+    "true versions": 5812,
+    "versions lost": 1184,
+    "rows minus true versions": -1639,
+    "customers with a wrong current row": 265,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 506,
+    "wrong as-of answers": 19978,
+    "as-of questions": 240000
+   },
+   "snapshot diff, pandas !=": {
+    "rows": 72607,
+    "true versions": 5812,
+    "versions lost": 780,
+    "rows minus true versions": 66795,
+    "customers with a wrong current row": 58,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 194,
+    "wrong as-of answers": 4357,
+    "as-of questions": 240000
+   },
+   "snapshot diff, null-safe + deletes": {
+    "rows": 4620,
+    "true versions": 5812,
+    "versions lost": 780,
+    "rows minus true versions": -1192,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 88,
+    "wrong as-of answers": 126,
+    "as-of questions": 240000
+   },
+   "events, stamped at load time": {
+    "rows": 5861,
+    "true versions": 5812,
+    "versions lost": 717,
+    "rows minus true versions": 49,
+    "customers with a wrong current row": 18,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 302,
+    "wrong as-of answers": 2872,
+    "as-of questions": 240000
+   },
+   "events, close-current at event time": {
+    "rows": 5861,
+    "true versions": 5812,
+    "versions lost": 53,
+    "rows minus true versions": 49,
+    "customers with a wrong current row": 18,
+    "customers with overlapping rows": 6,
+    "customers with a wrong answer on some day": 55,
+    "wrong as-of answers": 2268,
+    "as-of questions": 240000
+   },
+   "events, close-current, drop late": {
+    "rows": 5756,
+    "true versions": 5812,
+    "versions lost": 56,
+    "rows minus true versions": -56,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 3,
+    "wrong as-of answers": 6,
+    "as-of questions": 240000
+   },
+   "events, rebuild by event time": {
+    "rows": 5812,
+    "true versions": 5812,
+    "versions lost": 0,
+    "rows minus true versions": 0,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 0,
+    "wrong as-of answers": 0,
+    "as-of questions": 240000
+   }
+  },
+  {
+   "snapshot diff, SQL <>": {
+    "rows": 4219,
+    "true versions": 5734,
+    "versions lost": 1078,
+    "rows minus true versions": -1515,
+    "customers with a wrong current row": 264,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 477,
+    "wrong as-of answers": 19683,
+    "as-of questions": 240000
+   },
+   "snapshot diff, pandas !=": {
+    "rows": 70004,
+    "true versions": 5734,
+    "versions lost": 718,
+    "rows minus true versions": 64270,
+    "customers with a wrong current row": 81,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 200,
+    "wrong as-of answers": 6165,
+    "as-of questions": 240000
+   },
+   "snapshot diff, null-safe + deletes": {
+    "rows": 4632,
+    "true versions": 5734,
+    "versions lost": 718,
+    "rows minus true versions": -1102,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 59,
+    "wrong as-of answers": 82,
+    "as-of questions": 240000
+   },
+   "events, stamped at load time": {
+    "rows": 5802,
+    "true versions": 5734,
+    "versions lost": 656,
+    "rows minus true versions": 68,
+    "customers with a wrong current row": 31,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 317,
+    "wrong as-of answers": 3569,
+    "as-of questions": 240000
+   },
+   "events, close-current at event time": {
+    "rows": 5802,
+    "true versions": 5734,
+    "versions lost": 57,
+    "rows minus true versions": 68,
+    "customers with a wrong current row": 31,
+    "customers with overlapping rows": 6,
+    "customers with a wrong answer on some day": 56,
+    "wrong as-of answers": 2866,
+    "as-of questions": 240000
+   },
+   "events, close-current, drop late": {
+    "rows": 5675,
+    "true versions": 5734,
+    "versions lost": 59,
+    "rows minus true versions": -59,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 5,
+    "wrong as-of answers": 13,
+    "as-of questions": 240000
+   },
+   "events, rebuild by event time": {
+    "rows": 5734,
+    "true versions": 5734,
+    "versions lost": 0,
+    "rows minus true versions": 0,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 0,
+    "wrong as-of answers": 0,
+    "as-of questions": 240000
+   }
+  },
+  {
+   "snapshot diff, SQL <>": {
+    "rows": 4095,
+    "true versions": 5710,
+    "versions lost": 1155,
+    "rows minus true versions": -1615,
+    "customers with a wrong current row": 270,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 489,
+    "wrong as-of answers": 19971,
+    "as-of questions": 240000
+   },
+   "snapshot diff, pandas !=": {
+    "rows": 73624,
+    "true versions": 5710,
+    "versions lost": 735,
+    "rows minus true versions": 67914,
+    "customers with a wrong current row": 64,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 162,
+    "wrong as-of answers": 4671,
+    "as-of questions": 240000
+   },
+   "snapshot diff, null-safe + deletes": {
+    "rows": 4550,
+    "true versions": 5710,
+    "versions lost": 736,
+    "rows minus true versions": -1160,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 60,
+    "wrong as-of answers": 83,
+    "as-of questions": 240000
+   },
+   "events, stamped at load time": {
+    "rows": 5777,
+    "true versions": 5710,
+    "versions lost": 680,
+    "rows minus true versions": 67,
+    "customers with a wrong current row": 30,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 298,
+    "wrong as-of answers": 2502,
+    "as-of questions": 240000
+   },
+   "events, close-current at event time": {
+    "rows": 5777,
+    "true versions": 5710,
+    "versions lost": 54,
+    "rows minus true versions": 67,
+    "customers with a wrong current row": 30,
+    "customers with overlapping rows": 3,
+    "customers with a wrong answer on some day": 54,
+    "wrong as-of answers": 1838,
+    "as-of questions": 240000
+   },
+   "events, close-current, drop late": {
+    "rows": 5655,
+    "true versions": 5710,
+    "versions lost": 55,
+    "rows minus true versions": -55,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 2,
+    "wrong as-of answers": 6,
+    "as-of questions": 240000
+   },
+   "events, rebuild by event time": {
+    "rows": 5710,
+    "true versions": 5710,
+    "versions lost": 0,
+    "rows minus true versions": 0,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 0,
+    "wrong as-of answers": 0,
+    "as-of questions": 240000
+   }
+  },
+  {
+   "snapshot diff, SQL <>": {
+    "rows": 4049,
+    "true versions": 5555,
+    "versions lost": 1103,
+    "rows minus true versions": -1506,
+    "customers with a wrong current row": 268,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 508,
+    "wrong as-of answers": 21573,
+    "as-of questions": 240000
+   },
+   "snapshot diff, pandas !=": {
+    "rows": 73539,
+    "true versions": 5555,
+    "versions lost": 676,
+    "rows minus true versions": 67984,
+    "customers with a wrong current row": 66,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 180,
+    "wrong as-of answers": 5064,
+    "as-of questions": 240000
+   },
+   "snapshot diff, null-safe + deletes": {
+    "rows": 4507,
+    "true versions": 5555,
+    "versions lost": 676,
+    "rows minus true versions": -1048,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 65,
+    "wrong as-of answers": 94,
+    "as-of questions": 240000
+   },
+   "events, stamped at load time": {
+    "rows": 5613,
+    "true versions": 5555,
+    "versions lost": 637,
+    "rows minus true versions": 58,
+    "customers with a wrong current row": 25,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 253,
+    "wrong as-of answers": 2381,
+    "as-of questions": 240000
+   },
+   "events, close-current at event time": {
+    "rows": 5613,
+    "true versions": 5555,
+    "versions lost": 48,
+    "rows minus true versions": 58,
+    "customers with a wrong current row": 25,
+    "customers with overlapping rows": 3,
+    "customers with a wrong answer on some day": 49,
+    "wrong as-of answers": 1863,
+    "as-of questions": 240000
+   },
+   "events, close-current, drop late": {
+    "rows": 5506,
+    "true versions": 5555,
+    "versions lost": 49,
+    "rows minus true versions": -49,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 3,
+    "wrong as-of answers": 3,
+    "as-of questions": 240000
+   },
+   "events, rebuild by event time": {
+    "rows": 5555,
+    "true versions": 5555,
+    "versions lost": 0,
+    "rows minus true versions": 0,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 0,
+    "wrong as-of answers": 0,
+    "as-of questions": 240000
+   }
+  },
+  {
+   "snapshot diff, SQL <>": {
+    "rows": 4133,
+    "true versions": 5689,
+    "versions lost": 1141,
+    "rows minus true versions": -1556,
+    "customers with a wrong current row": 276,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 521,
+    "wrong as-of answers": 21976,
+    "as-of questions": 240000
+   },
+   "snapshot diff, pandas !=": {
+    "rows": 72445,
+    "true versions": 5689,
+    "versions lost": 707,
+    "rows minus true versions": 66756,
+    "customers with a wrong current row": 57,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 184,
+    "wrong as-of answers": 4810,
+    "as-of questions": 240000
+   },
+   "snapshot diff, null-safe + deletes": {
+    "rows": 4597,
+    "true versions": 5689,
+    "versions lost": 707,
+    "rows minus true versions": -1092,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 80,
+    "wrong as-of answers": 104,
+    "as-of questions": 240000
+   },
+   "events, stamped at load time": {
+    "rows": 5751,
+    "true versions": 5689,
+    "versions lost": 657,
+    "rows minus true versions": 62,
+    "customers with a wrong current row": 30,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 266,
+    "wrong as-of answers": 2857,
+    "as-of questions": 240000
+   },
+   "events, close-current at event time": {
+    "rows": 5751,
+    "true versions": 5689,
+    "versions lost": 54,
+    "rows minus true versions": 62,
+    "customers with a wrong current row": 30,
+    "customers with overlapping rows": 9,
+    "customers with a wrong answer on some day": 54,
+    "wrong as-of answers": 2356,
+    "as-of questions": 240000
+   },
+   "events, close-current, drop late": {
+    "rows": 5634,
+    "true versions": 5689,
+    "versions lost": 55,
+    "rows minus true versions": -55,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 8,
+    "wrong as-of answers": 16,
+    "as-of questions": 240000
+   },
+   "events, rebuild by event time": {
+    "rows": 5689,
+    "true versions": 5689,
+    "versions lost": 0,
+    "rows minus true versions": 0,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 0,
+    "wrong as-of answers": 0,
+    "as-of questions": 240000
+   }
+  },
+  {
+   "snapshot diff, SQL <>": {
+    "rows": 4214,
+    "true versions": 5837,
+    "versions lost": 1168,
+    "rows minus true versions": -1623,
+    "customers with a wrong current row": 264,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 480,
+    "wrong as-of answers": 19208,
+    "as-of questions": 240000
+   },
+   "snapshot diff, pandas !=": {
+    "rows": 73764,
+    "true versions": 5837,
+    "versions lost": 775,
+    "rows minus true versions": 67927,
+    "customers with a wrong current row": 54,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 162,
+    "wrong as-of answers": 4022,
+    "as-of questions": 240000
+   },
+   "snapshot diff, null-safe + deletes": {
+    "rows": 4649,
+    "true versions": 5837,
+    "versions lost": 775,
+    "rows minus true versions": -1188,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 56,
+    "wrong as-of answers": 79,
+    "as-of questions": 240000
+   },
+   "events, stamped at load time": {
+    "rows": 5917,
+    "true versions": 5837,
+    "versions lost": 733,
+    "rows minus true versions": 80,
+    "customers with a wrong current row": 31,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 276,
+    "wrong as-of answers": 3099,
+    "as-of questions": 240000
+   },
+   "events, close-current at event time": {
+    "rows": 5917,
+    "true versions": 5837,
+    "versions lost": 67,
+    "rows minus true versions": 80,
+    "customers with a wrong current row": 31,
+    "customers with overlapping rows": 6,
+    "customers with a wrong answer on some day": 66,
+    "wrong as-of answers": 2611,
+    "as-of questions": 240000
+   },
+   "events, close-current, drop late": {
+    "rows": 5770,
+    "true versions": 5837,
+    "versions lost": 67,
+    "rows minus true versions": -67,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 5,
+    "wrong as-of answers": 7,
+    "as-of questions": 240000
+   },
+   "events, rebuild by event time": {
+    "rows": 5837,
+    "true versions": 5837,
+    "versions lost": 0,
+    "rows minus true versions": 0,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 0,
+    "wrong as-of answers": 0,
+    "as-of questions": 240000
+   }
+  },
+  {
+   "snapshot diff, SQL <>": {
+    "rows": 4197,
+    "true versions": 5809,
+    "versions lost": 1157,
+    "rows minus true versions": -1612,
+    "customers with a wrong current row": 293,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 510,
+    "wrong as-of answers": 20521,
+    "as-of questions": 240000
+   },
+   "snapshot diff, pandas !=": {
+    "rows": 73257,
+    "true versions": 5809,
+    "versions lost": 735,
+    "rows minus true versions": 67448,
+    "customers with a wrong current row": 66,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 172,
+    "wrong as-of answers": 4924,
+    "as-of questions": 240000
+   },
+   "snapshot diff, null-safe + deletes": {
+    "rows": 4651,
+    "true versions": 5809,
+    "versions lost": 736,
+    "rows minus true versions": -1158,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 65,
+    "wrong as-of answers": 94,
+    "as-of questions": 240000
+   },
+   "events, stamped at load time": {
+    "rows": 5880,
+    "true versions": 5809,
+    "versions lost": 685,
+    "rows minus true versions": 71,
+    "customers with a wrong current row": 27,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 252,
+    "wrong as-of answers": 2350,
+    "as-of questions": 240000
+   },
+   "events, close-current at event time": {
+    "rows": 5880,
+    "true versions": 5809,
+    "versions lost": 58,
+    "rows minus true versions": 71,
+    "customers with a wrong current row": 27,
+    "customers with overlapping rows": 8,
+    "customers with a wrong answer on some day": 57,
+    "wrong as-of answers": 1880,
+    "as-of questions": 240000
+   },
+   "events, close-current, drop late": {
+    "rows": 5751,
+    "true versions": 5809,
+    "versions lost": 58,
+    "rows minus true versions": -58,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 6,
+    "wrong as-of answers": 12,
+    "as-of questions": 240000
+   },
+   "events, rebuild by event time": {
+    "rows": 5809,
+    "true versions": 5809,
+    "versions lost": 0,
+    "rows minus true versions": 0,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 0,
+    "wrong as-of answers": 0,
+    "as-of questions": 240000
+   }
+  },
+  {
+   "snapshot diff, SQL <>": {
+    "rows": 4094,
+    "true versions": 5653,
+    "versions lost": 1144,
+    "rows minus true versions": -1559,
+    "customers with a wrong current row": 240,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 492,
+    "wrong as-of answers": 18428,
+    "as-of questions": 240000
+   },
+   "snapshot diff, pandas !=": {
+    "rows": 74233,
+    "true versions": 5653,
+    "versions lost": 737,
+    "rows minus true versions": 68580,
+    "customers with a wrong current row": 51,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 162,
+    "wrong as-of answers": 4190,
+    "as-of questions": 240000
+   },
+   "snapshot diff, null-safe + deletes": {
+    "rows": 4534,
+    "true versions": 5653,
+    "versions lost": 737,
+    "rows minus true versions": -1119,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 61,
+    "wrong as-of answers": 93,
+    "as-of questions": 240000
+   },
+   "events, stamped at load time": {
+    "rows": 5710,
+    "true versions": 5653,
+    "versions lost": 684,
+    "rows minus true versions": 57,
+    "customers with a wrong current row": 30,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 267,
+    "wrong as-of answers": 2691,
+    "as-of questions": 240000
+   },
+   "events, close-current at event time": {
+    "rows": 5710,
+    "true versions": 5653,
+    "versions lost": 64,
+    "rows minus true versions": 57,
+    "customers with a wrong current row": 30,
+    "customers with overlapping rows": 5,
+    "customers with a wrong answer on some day": 63,
+    "wrong as-of answers": 2123,
+    "as-of questions": 240000
+   },
+   "events, close-current, drop late": {
+    "rows": 5588,
+    "true versions": 5653,
+    "versions lost": 65,
+    "rows minus true versions": -65,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 3,
+    "wrong as-of answers": 7,
+    "as-of questions": 240000
+   },
+   "events, rebuild by event time": {
+    "rows": 5653,
+    "true versions": 5653,
+    "versions lost": 0,
+    "rows minus true versions": 0,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 0,
+    "wrong as-of answers": 0,
+    "as-of questions": 240000
+   }
+  },
+  {
+   "snapshot diff, SQL <>": {
+    "rows": 4218,
+    "true versions": 5760,
+    "versions lost": 1119,
+    "rows minus true versions": -1542,
+    "customers with a wrong current row": 272,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 497,
+    "wrong as-of answers": 19710,
+    "as-of questions": 240000
+   },
+   "snapshot diff, pandas !=": {
+    "rows": 74238,
+    "true versions": 5760,
+    "versions lost": 727,
+    "rows minus true versions": 68478,
+    "customers with a wrong current row": 65,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 195,
+    "wrong as-of answers": 5115,
+    "as-of questions": 240000
+   },
+   "snapshot diff, null-safe + deletes": {
+    "rows": 4645,
+    "true versions": 5760,
+    "versions lost": 727,
+    "rows minus true versions": -1115,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 79,
+    "wrong as-of answers": 99,
+    "as-of questions": 240000
+   },
+   "events, stamped at load time": {
+    "rows": 5811,
+    "true versions": 5760,
+    "versions lost": 691,
+    "rows minus true versions": 51,
+    "customers with a wrong current row": 35,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 286,
+    "wrong as-of answers": 2957,
+    "as-of questions": 240000
+   },
+   "events, close-current at event time": {
+    "rows": 5811,
+    "true versions": 5760,
+    "versions lost": 59,
+    "rows minus true versions": 51,
+    "customers with a wrong current row": 35,
+    "customers with overlapping rows": 8,
+    "customers with a wrong answer on some day": 61,
+    "wrong as-of answers": 2413,
+    "as-of questions": 240000
+   },
+   "events, close-current, drop late": {
+    "rows": 5696,
+    "true versions": 5760,
+    "versions lost": 64,
+    "rows minus true versions": -64,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 6,
+    "wrong as-of answers": 13,
+    "as-of questions": 240000
+   },
+   "events, rebuild by event time": {
+    "rows": 5760,
+    "true versions": 5760,
+    "versions lost": 0,
+    "rows minus true versions": 0,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 0,
+    "wrong as-of answers": 0,
+    "as-of questions": 240000
+   }
+  },
+  {
+   "snapshot diff, SQL <>": {
+    "rows": 4089,
+    "true versions": 5671,
+    "versions lost": 1134,
+    "rows minus true versions": -1582,
+    "customers with a wrong current row": 254,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 468,
+    "wrong as-of answers": 19586,
+    "as-of questions": 240000
+   },
+   "snapshot diff, pandas !=": {
+    "rows": 72308,
+    "true versions": 5671,
+    "versions lost": 740,
+    "rows minus true versions": 66637,
+    "customers with a wrong current row": 50,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 161,
+    "wrong as-of answers": 3876,
+    "as-of questions": 240000
+   },
+   "snapshot diff, null-safe + deletes": {
+    "rows": 4512,
+    "true versions": 5671,
+    "versions lost": 740,
+    "rows minus true versions": -1159,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 69,
+    "wrong as-of answers": 96,
+    "as-of questions": 240000
+   },
+   "events, stamped at load time": {
+    "rows": 5727,
+    "true versions": 5671,
+    "versions lost": 695,
+    "rows minus true versions": 56,
+    "customers with a wrong current row": 34,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 275,
+    "wrong as-of answers": 2884,
+    "as-of questions": 240000
+   },
+   "events, close-current at event time": {
+    "rows": 5727,
+    "true versions": 5671,
+    "versions lost": 73,
+    "rows minus true versions": 56,
+    "customers with a wrong current row": 34,
+    "customers with overlapping rows": 6,
+    "customers with a wrong answer on some day": 73,
+    "wrong as-of answers": 2425,
+    "as-of questions": 240000
+   },
+   "events, close-current, drop late": {
+    "rows": 5598,
+    "true versions": 5671,
+    "versions lost": 73,
+    "rows minus true versions": -73,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 5,
+    "wrong as-of answers": 9,
+    "as-of questions": 240000
+   },
+   "events, rebuild by event time": {
+    "rows": 5671,
+    "true versions": 5671,
+    "versions lost": 0,
+    "rows minus true versions": 0,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 0,
+    "wrong as-of answers": 0,
+    "as-of questions": 240000
+   }
+  },
+  {
+   "snapshot diff, SQL <>": {
+    "rows": 4141,
+    "true versions": 5758,
+    "versions lost": 1166,
+    "rows minus true versions": -1617,
+    "customers with a wrong current row": 285,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 518,
+    "wrong as-of answers": 19868,
+    "as-of questions": 240000
+   },
+   "snapshot diff, pandas !=": {
+    "rows": 72374,
+    "true versions": 5758,
+    "versions lost": 732,
+    "rows minus true versions": 66616,
+    "customers with a wrong current row": 63,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 180,
+    "wrong as-of answers": 4603,
+    "as-of questions": 240000
+   },
+   "snapshot diff, null-safe + deletes": {
+    "rows": 4610,
+    "true versions": 5758,
+    "versions lost": 732,
+    "rows minus true versions": -1148,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 73,
+    "wrong as-of answers": 98,
+    "as-of questions": 240000
+   },
+   "events, stamped at load time": {
+    "rows": 5825,
+    "true versions": 5758,
+    "versions lost": 682,
+    "rows minus true versions": 67,
+    "customers with a wrong current row": 28,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 260,
+    "wrong as-of answers": 2734,
+    "as-of questions": 240000
+   },
+   "events, close-current at event time": {
+    "rows": 5825,
+    "true versions": 5758,
+    "versions lost": 49,
+    "rows minus true versions": 67,
+    "customers with a wrong current row": 28,
+    "customers with overlapping rows": 3,
+    "customers with a wrong answer on some day": 49,
+    "wrong as-of answers": 2220,
+    "as-of questions": 240000
+   },
+   "events, close-current, drop late": {
+    "rows": 5709,
+    "true versions": 5758,
+    "versions lost": 49,
+    "rows minus true versions": -49,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 2,
+    "wrong as-of answers": 3,
+    "as-of questions": 240000
+   },
+   "events, rebuild by event time": {
+    "rows": 5758,
+    "true versions": 5758,
+    "versions lost": 0,
+    "rows minus true versions": 0,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 0,
+    "wrong as-of answers": 0,
+    "as-of questions": 240000
+   }
+  },
+  {
+   "snapshot diff, SQL <>": {
+    "rows": 4169,
+    "true versions": 5764,
+    "versions lost": 1163,
+    "rows minus true versions": -1595,
+    "customers with a wrong current row": 267,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 486,
+    "wrong as-of answers": 19854,
+    "as-of questions": 240000
+   },
+   "snapshot diff, pandas !=": {
+    "rows": 74914,
+    "true versions": 5764,
+    "versions lost": 771,
+    "rows minus true versions": 69150,
+    "customers with a wrong current row": 57,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 157,
+    "wrong as-of answers": 4641,
+    "as-of questions": 240000
+   },
+   "snapshot diff, null-safe + deletes": {
+    "rows": 4588,
+    "true versions": 5764,
+    "versions lost": 771,
+    "rows minus true versions": -1176,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 60,
+    "wrong as-of answers": 82,
+    "as-of questions": 240000
+   },
+   "events, stamped at load time": {
+    "rows": 5825,
+    "true versions": 5764,
+    "versions lost": 719,
+    "rows minus true versions": 61,
+    "customers with a wrong current row": 30,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 293,
+    "wrong as-of answers": 2610,
+    "as-of questions": 240000
+   },
+   "events, close-current at event time": {
+    "rows": 5825,
+    "true versions": 5764,
+    "versions lost": 53,
+    "rows minus true versions": 61,
+    "customers with a wrong current row": 30,
+    "customers with overlapping rows": 6,
+    "customers with a wrong answer on some day": 53,
+    "wrong as-of answers": 1985,
+    "as-of questions": 240000
+   },
+   "events, close-current, drop late": {
+    "rows": 5710,
+    "true versions": 5764,
+    "versions lost": 54,
+    "rows minus true versions": -54,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 4,
+    "wrong as-of answers": 4,
+    "as-of questions": 240000
+   },
+   "events, rebuild by event time": {
+    "rows": 5764,
+    "true versions": 5764,
+    "versions lost": 0,
+    "rows minus true versions": 0,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 0,
+    "wrong as-of answers": 0,
+    "as-of questions": 240000
+   }
+  },
+  {
+   "snapshot diff, SQL <>": {
+    "rows": 4171,
+    "true versions": 5719,
+    "versions lost": 1119,
+    "rows minus true versions": -1548,
+    "customers with a wrong current row": 281,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 514,
+    "wrong as-of answers": 21208,
+    "as-of questions": 240000
+   },
+   "snapshot diff, pandas !=": {
+    "rows": 71738,
+    "true versions": 5719,
+    "versions lost": 705,
+    "rows minus true versions": 66019,
+    "customers with a wrong current row": 62,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 185,
+    "wrong as-of answers": 4951,
+    "as-of questions": 240000
+   },
+   "snapshot diff, null-safe + deletes": {
+    "rows": 4636,
+    "true versions": 5719,
+    "versions lost": 707,
+    "rows minus true versions": -1083,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 62,
+    "wrong as-of answers": 84,
+    "as-of questions": 240000
+   },
+   "events, stamped at load time": {
+    "rows": 5783,
+    "true versions": 5719,
+    "versions lost": 659,
+    "rows minus true versions": 64,
+    "customers with a wrong current row": 32,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 286,
+    "wrong as-of answers": 2659,
+    "as-of questions": 240000
+   },
+   "events, close-current at event time": {
+    "rows": 5783,
+    "true versions": 5719,
+    "versions lost": 53,
+    "rows minus true versions": 64,
+    "customers with a wrong current row": 32,
+    "customers with overlapping rows": 5,
+    "customers with a wrong answer on some day": 54,
+    "wrong as-of answers": 2112,
+    "as-of questions": 240000
+   },
+   "events, close-current, drop late": {
+    "rows": 5664,
+    "true versions": 5719,
+    "versions lost": 55,
+    "rows minus true versions": -55,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 5,
+    "wrong as-of answers": 9,
+    "as-of questions": 240000
+   },
+   "events, rebuild by event time": {
+    "rows": 5719,
+    "true versions": 5719,
+    "versions lost": 0,
+    "rows minus true versions": 0,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 0,
+    "wrong as-of answers": 0,
+    "as-of questions": 240000
+   }
+  },
+  {
+   "snapshot diff, SQL <>": {
+    "rows": 4175,
+    "true versions": 5729,
+    "versions lost": 1122,
+    "rows minus true versions": -1554,
+    "customers with a wrong current row": 269,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 486,
+    "wrong as-of answers": 19422,
+    "as-of questions": 240000
+   },
+   "snapshot diff, pandas !=": {
+    "rows": 73633,
+    "true versions": 5729,
+    "versions lost": 729,
+    "rows minus true versions": 67904,
+    "customers with a wrong current row": 67,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 174,
+    "wrong as-of answers": 5003,
+    "as-of questions": 240000
+   },
+   "snapshot diff, null-safe + deletes": {
+    "rows": 4601,
+    "true versions": 5729,
+    "versions lost": 729,
+    "rows minus true versions": -1128,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 69,
+    "wrong as-of answers": 86,
+    "as-of questions": 240000
+   },
+   "events, stamped at load time": {
+    "rows": 5804,
+    "true versions": 5729,
+    "versions lost": 681,
+    "rows minus true versions": 75,
+    "customers with a wrong current row": 20,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 272,
+    "wrong as-of answers": 2278,
+    "as-of questions": 240000
+   },
+   "events, close-current at event time": {
+    "rows": 5804,
+    "true versions": 5729,
+    "versions lost": 46,
+    "rows minus true versions": 75,
+    "customers with a wrong current row": 20,
+    "customers with overlapping rows": 5,
+    "customers with a wrong answer on some day": 46,
+    "wrong as-of answers": 1707,
+    "as-of questions": 240000
+   },
+   "events, close-current, drop late": {
+    "rows": 5682,
+    "true versions": 5729,
+    "versions lost": 47,
+    "rows minus true versions": -47,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 5,
+    "wrong as-of answers": 10,
+    "as-of questions": 240000
+   },
+   "events, rebuild by event time": {
+    "rows": 5729,
+    "true versions": 5729,
+    "versions lost": 0,
+    "rows minus true versions": 0,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 0,
+    "wrong as-of answers": 0,
+    "as-of questions": 240000
+   }
+  },
+  {
+   "snapshot diff, SQL <>": {
+    "rows": 4158,
+    "true versions": 5754,
+    "versions lost": 1157,
+    "rows minus true versions": -1596,
+    "customers with a wrong current row": 273,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 521,
+    "wrong as-of answers": 19835,
+    "as-of questions": 240000
+   },
+   "snapshot diff, pandas !=": {
+    "rows": 75517,
+    "true versions": 5754,
+    "versions lost": 732,
+    "rows minus true versions": 69763,
+    "customers with a wrong current row": 54,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 174,
+    "wrong as-of answers": 4226,
+    "as-of questions": 240000
+   },
+   "snapshot diff, null-safe + deletes": {
+    "rows": 4627,
+    "true versions": 5754,
+    "versions lost": 732,
+    "rows minus true versions": -1127,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 75,
+    "wrong as-of answers": 106,
+    "as-of questions": 240000
+   },
+   "events, stamped at load time": {
+    "rows": 5809,
+    "true versions": 5754,
+    "versions lost": 691,
+    "rows minus true versions": 55,
+    "customers with a wrong current row": 35,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 250,
+    "wrong as-of answers": 2814,
+    "as-of questions": 240000
+   },
+   "events, close-current at event time": {
+    "rows": 5809,
+    "true versions": 5754,
+    "versions lost": 59,
+    "rows minus true versions": 55,
+    "customers with a wrong current row": 35,
+    "customers with overlapping rows": 5,
+    "customers with a wrong answer on some day": 58,
+    "wrong as-of answers": 2393,
+    "as-of questions": 240000
+   },
+   "events, close-current, drop late": {
+    "rows": 5694,
+    "true versions": 5754,
+    "versions lost": 60,
+    "rows minus true versions": -60,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 4,
+    "wrong as-of answers": 9,
+    "as-of questions": 240000
+   },
+   "events, rebuild by event time": {
+    "rows": 5754,
+    "true versions": 5754,
+    "versions lost": 0,
+    "rows minus true versions": 0,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 0,
+    "wrong as-of answers": 0,
+    "as-of questions": 240000
+   }
+  },
+  {
+   "snapshot diff, SQL <>": {
+    "rows": 4120,
+    "true versions": 5798,
+    "versions lost": 1204,
+    "rows minus true versions": -1678,
+    "customers with a wrong current row": 299,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 528,
+    "wrong as-of answers": 22224,
+    "as-of questions": 240000
+   },
+   "snapshot diff, pandas !=": {
+    "rows": 72975,
+    "true versions": 5798,
+    "versions lost": 788,
+    "rows minus true versions": 67177,
+    "customers with a wrong current row": 78,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 202,
+    "wrong as-of answers": 5629,
+    "as-of questions": 240000
+   },
+   "snapshot diff, null-safe + deletes": {
+    "rows": 4579,
+    "true versions": 5798,
+    "versions lost": 788,
+    "rows minus true versions": -1219,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 78,
+    "wrong as-of answers": 99,
+    "as-of questions": 240000
+   },
+   "events, stamped at load time": {
+    "rows": 5871,
+    "true versions": 5798,
+    "versions lost": 746,
+    "rows minus true versions": 73,
+    "customers with a wrong current row": 30,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 265,
+    "wrong as-of answers": 2966,
+    "as-of questions": 240000
+   },
+   "events, close-current at event time": {
+    "rows": 5871,
+    "true versions": 5798,
+    "versions lost": 62,
+    "rows minus true versions": 73,
+    "customers with a wrong current row": 30,
+    "customers with overlapping rows": 6,
+    "customers with a wrong answer on some day": 63,
+    "wrong as-of answers": 2476,
+    "as-of questions": 240000
+   },
+   "events, close-current, drop late": {
+    "rows": 5735,
+    "true versions": 5798,
+    "versions lost": 63,
+    "rows minus true versions": -63,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 4,
+    "wrong as-of answers": 8,
+    "as-of questions": 240000
+   },
+   "events, rebuild by event time": {
+    "rows": 5798,
+    "true versions": 5798,
+    "versions lost": 0,
+    "rows minus true versions": 0,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 0,
+    "wrong as-of answers": 0,
+    "as-of questions": 240000
+   }
+  },
+  {
+   "snapshot diff, SQL <>": {
+    "rows": 4070,
+    "true versions": 5568,
+    "versions lost": 1069,
+    "rows minus true versions": -1498,
+    "customers with a wrong current row": 264,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 482,
+    "wrong as-of answers": 19848,
+    "as-of questions": 240000
+   },
+   "snapshot diff, pandas !=": {
+    "rows": 73306,
+    "true versions": 5568,
+    "versions lost": 707,
+    "rows minus true versions": 67738,
+    "customers with a wrong current row": 70,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 194,
+    "wrong as-of answers": 5186,
+    "as-of questions": 240000
+   },
+   "snapshot diff, null-safe + deletes": {
+    "rows": 4478,
+    "true versions": 5568,
+    "versions lost": 707,
+    "rows minus true versions": -1090,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 70,
+    "wrong as-of answers": 90,
+    "as-of questions": 240000
+   },
+   "events, stamped at load time": {
+    "rows": 5636,
+    "true versions": 5568,
+    "versions lost": 655,
+    "rows minus true versions": 68,
+    "customers with a wrong current row": 33,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 266,
+    "wrong as-of answers": 2684,
+    "as-of questions": 240000
+   },
+   "events, close-current at event time": {
+    "rows": 5636,
+    "true versions": 5568,
+    "versions lost": 57,
+    "rows minus true versions": 68,
+    "customers with a wrong current row": 33,
+    "customers with overlapping rows": 6,
+    "customers with a wrong answer on some day": 56,
+    "wrong as-of answers": 2166,
+    "as-of questions": 240000
+   },
+   "events, close-current, drop late": {
+    "rows": 5510,
+    "true versions": 5568,
+    "versions lost": 58,
+    "rows minus true versions": -58,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 4,
+    "wrong as-of answers": 6,
+    "as-of questions": 240000
+   },
+   "events, rebuild by event time": {
+    "rows": 5568,
+    "true versions": 5568,
+    "versions lost": 0,
+    "rows minus true versions": 0,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 0,
+    "wrong as-of answers": 0,
+    "as-of questions": 240000
+   }
+  },
+  {
+   "snapshot diff, SQL <>": {
+    "rows": 4160,
+    "true versions": 5720,
+    "versions lost": 1131,
+    "rows minus true versions": -1560,
+    "customers with a wrong current row": 283,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 522,
+    "wrong as-of answers": 21375,
+    "as-of questions": 240000
+   },
+   "snapshot diff, pandas !=": {
+    "rows": 75033,
+    "true versions": 5720,
+    "versions lost": 713,
+    "rows minus true versions": 69313,
+    "customers with a wrong current row": 65,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 184,
+    "wrong as-of answers": 5346,
+    "as-of questions": 240000
+   },
+   "snapshot diff, null-safe + deletes": {
+    "rows": 4622,
+    "true versions": 5720,
+    "versions lost": 715,
+    "rows minus true versions": -1098,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 66,
+    "wrong as-of answers": 93,
+    "as-of questions": 240000
+   },
+   "events, stamped at load time": {
+    "rows": 5777,
+    "true versions": 5720,
+    "versions lost": 674,
+    "rows minus true versions": 57,
+    "customers with a wrong current row": 38,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 274,
+    "wrong as-of answers": 3129,
+    "as-of questions": 240000
+   },
+   "events, close-current at event time": {
+    "rows": 5777,
+    "true versions": 5720,
+    "versions lost": 61,
+    "rows minus true versions": 57,
+    "customers with a wrong current row": 38,
+    "customers with overlapping rows": 5,
+    "customers with a wrong answer on some day": 61,
+    "wrong as-of answers": 2645,
+    "as-of questions": 240000
+   },
+   "events, close-current, drop late": {
+    "rows": 5657,
+    "true versions": 5720,
+    "versions lost": 63,
+    "rows minus true versions": -63,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 3,
+    "wrong as-of answers": 8,
+    "as-of questions": 240000
+   },
+   "events, rebuild by event time": {
+    "rows": 5720,
+    "true versions": 5720,
+    "versions lost": 0,
+    "rows minus true versions": 0,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 0,
+    "wrong as-of answers": 0,
+    "as-of questions": 240000
+   }
+  },
+  {
+   "snapshot diff, SQL <>": {
+    "rows": 4089,
+    "true versions": 5710,
+    "versions lost": 1150,
+    "rows minus true versions": -1621,
+    "customers with a wrong current row": 254,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 491,
+    "wrong as-of answers": 18693,
+    "as-of questions": 240000
+   },
+   "snapshot diff, pandas !=": {
+    "rows": 75230,
+    "true versions": 5710,
+    "versions lost": 738,
+    "rows minus true versions": 69520,
+    "customers with a wrong current row": 41,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 166,
+    "wrong as-of answers": 3274,
+    "as-of questions": 240000
+   },
+   "snapshot diff, null-safe + deletes": {
+    "rows": 4547,
+    "true versions": 5710,
+    "versions lost": 738,
+    "rows minus true versions": -1163,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 74,
+    "wrong as-of answers": 103,
+    "as-of questions": 240000
+   },
+   "events, stamped at load time": {
+    "rows": 5779,
+    "true versions": 5710,
+    "versions lost": 689,
+    "rows minus true versions": 69,
+    "customers with a wrong current row": 31,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 266,
+    "wrong as-of answers": 3088,
+    "as-of questions": 240000
+   },
+   "events, close-current at event time": {
+    "rows": 5779,
+    "true versions": 5710,
+    "versions lost": 58,
+    "rows minus true versions": 69,
+    "customers with a wrong current row": 31,
+    "customers with overlapping rows": 6,
+    "customers with a wrong answer on some day": 60,
+    "wrong as-of answers": 2568,
+    "as-of questions": 240000
+   },
+   "events, close-current, drop late": {
+    "rows": 5649,
+    "true versions": 5710,
+    "versions lost": 61,
+    "rows minus true versions": -61,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 6,
+    "wrong as-of answers": 10,
+    "as-of questions": 240000
+   },
+   "events, rebuild by event time": {
+    "rows": 5710,
+    "true versions": 5710,
+    "versions lost": 0,
+    "rows minus true versions": 0,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 0,
+    "wrong as-of answers": 0,
+    "as-of questions": 240000
+   }
+  },
+  {
+   "snapshot diff, SQL <>": {
+    "rows": 4223,
+    "true versions": 5819,
+    "versions lost": 1162,
+    "rows minus true versions": -1596,
+    "customers with a wrong current row": 258,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 502,
+    "wrong as-of answers": 19214,
+    "as-of questions": 240000
+   },
+   "snapshot diff, pandas !=": {
+    "rows": 71816,
+    "true versions": 5819,
+    "versions lost": 746,
+    "rows minus true versions": 65997,
+    "customers with a wrong current row": 58,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 180,
+    "wrong as-of answers": 4399,
+    "as-of questions": 240000
+   },
+   "snapshot diff, null-safe + deletes": {
+    "rows": 4675,
+    "true versions": 5819,
+    "versions lost": 747,
+    "rows minus true versions": -1144,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 76,
+    "wrong as-of answers": 104,
+    "as-of questions": 240000
+   },
+   "events, stamped at load time": {
+    "rows": 5874,
+    "true versions": 5819,
+    "versions lost": 702,
+    "rows minus true versions": 55,
+    "customers with a wrong current row": 35,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 275,
+    "wrong as-of answers": 2807,
+    "as-of questions": 240000
+   },
+   "events, close-current at event time": {
+    "rows": 5874,
+    "true versions": 5819,
+    "versions lost": 64,
+    "rows minus true versions": 55,
+    "customers with a wrong current row": 35,
+    "customers with overlapping rows": 8,
+    "customers with a wrong answer on some day": 61,
+    "wrong as-of answers": 2258,
+    "as-of questions": 240000
+   },
+   "events, close-current, drop late": {
+    "rows": 5755,
+    "true versions": 5819,
+    "versions lost": 64,
+    "rows minus true versions": -64,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 7,
+    "wrong as-of answers": 13,
+    "as-of questions": 240000
+   },
+   "events, rebuild by event time": {
+    "rows": 5819,
+    "true versions": 5819,
+    "versions lost": 0,
+    "rows minus true versions": 0,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 0,
+    "wrong as-of answers": 0,
+    "as-of questions": 240000
+   }
+  },
+  {
+   "snapshot diff, SQL <>": {
+    "rows": 4107,
+    "true versions": 5712,
+    "versions lost": 1148,
+    "rows minus true versions": -1605,
+    "customers with a wrong current row": 281,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 513,
+    "wrong as-of answers": 21737,
+    "as-of questions": 240000
+   },
+   "snapshot diff, pandas !=": {
+    "rows": 73857,
+    "true versions": 5712,
+    "versions lost": 733,
+    "rows minus true versions": 68145,
+    "customers with a wrong current row": 65,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 184,
+    "wrong as-of answers": 4807,
+    "as-of questions": 240000
+   },
+   "snapshot diff, null-safe + deletes": {
+    "rows": 4573,
+    "true versions": 5712,
+    "versions lost": 734,
+    "rows minus true versions": -1139,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 59,
+    "wrong as-of answers": 78,
+    "as-of questions": 240000
+   },
+   "events, stamped at load time": {
+    "rows": 5780,
+    "true versions": 5712,
+    "versions lost": 688,
+    "rows minus true versions": 68,
+    "customers with a wrong current row": 34,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 292,
+    "wrong as-of answers": 2800,
+    "as-of questions": 240000
+   },
+   "events, close-current at event time": {
+    "rows": 5780,
+    "true versions": 5712,
+    "versions lost": 63,
+    "rows minus true versions": 68,
+    "customers with a wrong current row": 34,
+    "customers with overlapping rows": 3,
+    "customers with a wrong answer on some day": 62,
+    "wrong as-of answers": 2223,
+    "as-of questions": 240000
+   },
+   "events, close-current, drop late": {
+    "rows": 5649,
+    "true versions": 5712,
+    "versions lost": 63,
+    "rows minus true versions": -63,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 3,
+    "wrong as-of answers": 6,
+    "as-of questions": 240000
+   },
+   "events, rebuild by event time": {
+    "rows": 5712,
+    "true versions": 5712,
+    "versions lost": 0,
+    "rows minus true versions": 0,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 0,
+    "wrong as-of answers": 0,
+    "as-of questions": 240000
+   }
+  },
+  {
+   "snapshot diff, SQL <>": {
+    "rows": 4155,
+    "true versions": 5672,
+    "versions lost": 1081,
+    "rows minus true versions": -1517,
+    "customers with a wrong current row": 251,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 477,
+    "wrong as-of answers": 18914,
+    "as-of questions": 240000
+   },
+   "snapshot diff, pandas !=": {
+    "rows": 75980,
+    "true versions": 5672,
+    "versions lost": 717,
+    "rows minus true versions": 70308,
+    "customers with a wrong current row": 61,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 185,
+    "wrong as-of answers": 4904,
+    "as-of questions": 240000
+   },
+   "snapshot diff, null-safe + deletes": {
+    "rows": 4564,
+    "true versions": 5672,
+    "versions lost": 717,
+    "rows minus true versions": -1108,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 69,
+    "wrong as-of answers": 91,
+    "as-of questions": 240000
+   },
+   "events, stamped at load time": {
+    "rows": 5706,
+    "true versions": 5672,
+    "versions lost": 665,
+    "rows minus true versions": 34,
+    "customers with a wrong current row": 31,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 265,
+    "wrong as-of answers": 2852,
+    "as-of questions": 240000
+   },
+   "events, close-current at event time": {
+    "rows": 5706,
+    "true versions": 5672,
+    "versions lost": 58,
+    "rows minus true versions": 34,
+    "customers with a wrong current row": 31,
+    "customers with overlapping rows": 3,
+    "customers with a wrong answer on some day": 58,
+    "wrong as-of answers": 2362,
+    "as-of questions": 240000
+   },
+   "events, close-current, drop late": {
+    "rows": 5612,
+    "true versions": 5672,
+    "versions lost": 60,
+    "rows minus true versions": -60,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 2,
+    "wrong as-of answers": 4,
+    "as-of questions": 240000
+   },
+   "events, rebuild by event time": {
+    "rows": 5672,
+    "true versions": 5672,
+    "versions lost": 0,
+    "rows minus true versions": 0,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 0,
+    "wrong as-of answers": 0,
+    "as-of questions": 240000
+   }
+  },
+  {
+   "snapshot diff, SQL <>": {
+    "rows": 4129,
+    "true versions": 5668,
+    "versions lost": 1131,
+    "rows minus true versions": -1539,
+    "customers with a wrong current row": 259,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 500,
+    "wrong as-of answers": 19419,
+    "as-of questions": 240000
+   },
+   "snapshot diff, pandas !=": {
+    "rows": 75019,
+    "true versions": 5668,
+    "versions lost": 714,
+    "rows minus true versions": 69351,
+    "customers with a wrong current row": 63,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 166,
+    "wrong as-of answers": 4621,
+    "as-of questions": 240000
+   },
+   "snapshot diff, null-safe + deletes": {
+    "rows": 4579,
+    "true versions": 5668,
+    "versions lost": 714,
+    "rows minus true versions": -1089,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 67,
+    "wrong as-of answers": 78,
+    "as-of questions": 240000
+   },
+   "events, stamped at load time": {
+    "rows": 5732,
+    "true versions": 5668,
+    "versions lost": 663,
+    "rows minus true versions": 64,
+    "customers with a wrong current row": 24,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 267,
+    "wrong as-of answers": 2002,
+    "as-of questions": 240000
+   },
+   "events, close-current at event time": {
+    "rows": 5732,
+    "true versions": 5668,
+    "versions lost": 46,
+    "rows minus true versions": 64,
+    "customers with a wrong current row": 24,
+    "customers with overlapping rows": 4,
+    "customers with a wrong answer on some day": 47,
+    "wrong as-of answers": 1447,
+    "as-of questions": 240000
+   },
+   "events, close-current, drop late": {
+    "rows": 5621,
+    "true versions": 5668,
+    "versions lost": 47,
+    "rows minus true versions": -47,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 3,
+    "wrong as-of answers": 3,
+    "as-of questions": 240000
+   },
+   "events, rebuild by event time": {
+    "rows": 5668,
+    "true versions": 5668,
+    "versions lost": 0,
+    "rows minus true versions": 0,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 0,
+    "wrong as-of answers": 0,
+    "as-of questions": 240000
+   }
+  },
+  {
+   "snapshot diff, SQL <>": {
+    "rows": 4116,
+    "true versions": 5763,
+    "versions lost": 1178,
+    "rows minus true versions": -1647,
+    "customers with a wrong current row": 287,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 512,
+    "wrong as-of answers": 21328,
+    "as-of questions": 240000
+   },
+   "snapshot diff, pandas !=": {
+    "rows": 72600,
+    "true versions": 5763,
+    "versions lost": 761,
+    "rows minus true versions": 66837,
+    "customers with a wrong current row": 71,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 183,
+    "wrong as-of answers": 5479,
+    "as-of questions": 240000
+   },
+   "snapshot diff, null-safe + deletes": {
+    "rows": 4568,
+    "true versions": 5763,
+    "versions lost": 761,
+    "rows minus true versions": -1195,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 59,
+    "wrong as-of answers": 86,
+    "as-of questions": 240000
+   },
+   "events, stamped at load time": {
+    "rows": 5835,
+    "true versions": 5763,
+    "versions lost": 718,
+    "rows minus true versions": 72,
+    "customers with a wrong current row": 30,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 278,
+    "wrong as-of answers": 3199,
+    "as-of questions": 240000
+   },
+   "events, close-current at event time": {
+    "rows": 5835,
+    "true versions": 5763,
+    "versions lost": 59,
+    "rows minus true versions": 72,
+    "customers with a wrong current row": 30,
+    "customers with overlapping rows": 10,
+    "customers with a wrong answer on some day": 58,
+    "wrong as-of answers": 2643,
+    "as-of questions": 240000
+   },
+   "events, close-current, drop late": {
+    "rows": 5703,
+    "true versions": 5763,
+    "versions lost": 60,
+    "rows minus true versions": -60,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 8,
+    "wrong as-of answers": 17,
+    "as-of questions": 240000
+   },
+   "events, rebuild by event time": {
+    "rows": 5763,
+    "true versions": 5763,
+    "versions lost": 0,
+    "rows minus true versions": 0,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 0,
+    "wrong as-of answers": 0,
+    "as-of questions": 240000
+   }
+  },
+  {
+   "snapshot diff, SQL <>": {
+    "rows": 4197,
+    "true versions": 5909,
+    "versions lost": 1244,
+    "rows minus true versions": -1712,
+    "customers with a wrong current row": 278,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 516,
+    "wrong as-of answers": 21068,
+    "as-of questions": 240000
+   },
+   "snapshot diff, pandas !=": {
+    "rows": 70029,
+    "true versions": 5909,
+    "versions lost": 792,
+    "rows minus true versions": 64120,
+    "customers with a wrong current row": 56,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 184,
+    "wrong as-of answers": 4259,
+    "as-of questions": 240000
+   },
+   "snapshot diff, null-safe + deletes": {
+    "rows": 4673,
+    "true versions": 5909,
+    "versions lost": 793,
+    "rows minus true versions": -1236,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 80,
+    "wrong as-of answers": 107,
+    "as-of questions": 240000
+   },
+   "events, stamped at load time": {
+    "rows": 5978,
+    "true versions": 5909,
+    "versions lost": 736,
+    "rows minus true versions": 69,
+    "customers with a wrong current row": 38,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 326,
+    "wrong as-of answers": 3433,
+    "as-of questions": 240000
+   },
+   "events, close-current at event time": {
+    "rows": 5978,
+    "true versions": 5909,
+    "versions lost": 71,
+    "rows minus true versions": 69,
+    "customers with a wrong current row": 38,
+    "customers with overlapping rows": 11,
+    "customers with a wrong answer on some day": 73,
+    "wrong as-of answers": 2803,
+    "as-of questions": 240000
+   },
+   "events, close-current, drop late": {
+    "rows": 5837,
+    "true versions": 5909,
+    "versions lost": 72,
+    "rows minus true versions": -72,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 8,
+    "wrong as-of answers": 16,
+    "as-of questions": 240000
+   },
+   "events, rebuild by event time": {
+    "rows": 5909,
+    "true versions": 5909,
+    "versions lost": 0,
+    "rows minus true versions": 0,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 0,
+    "wrong as-of answers": 0,
+    "as-of questions": 240000
+   }
+  },
+  {
+   "snapshot diff, SQL <>": {
+    "rows": 4162,
+    "true versions": 5719,
+    "versions lost": 1141,
+    "rows minus true versions": -1557,
+    "customers with a wrong current row": 278,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 512,
+    "wrong as-of answers": 21473,
+    "as-of questions": 240000
+   },
+   "snapshot diff, pandas !=": {
+    "rows": 72179,
+    "true versions": 5719,
+    "versions lost": 729,
+    "rows minus true versions": 66460,
+    "customers with a wrong current row": 58,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 177,
+    "wrong as-of answers": 5141,
+    "as-of questions": 240000
+   },
+   "snapshot diff, null-safe + deletes": {
+    "rows": 4616,
+    "true versions": 5719,
+    "versions lost": 729,
+    "rows minus true versions": -1103,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 70,
+    "wrong as-of answers": 83,
+    "as-of questions": 240000
+   },
+   "events, stamped at load time": {
+    "rows": 5779,
+    "true versions": 5719,
+    "versions lost": 697,
+    "rows minus true versions": 60,
+    "customers with a wrong current row": 26,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 262,
+    "wrong as-of answers": 2454,
+    "as-of questions": 240000
+   },
+   "events, close-current at event time": {
+    "rows": 5779,
+    "true versions": 5719,
+    "versions lost": 51,
+    "rows minus true versions": 60,
+    "customers with a wrong current row": 26,
+    "customers with overlapping rows": 7,
+    "customers with a wrong answer on some day": 51,
+    "wrong as-of answers": 1966,
+    "as-of questions": 240000
+   },
+   "events, close-current, drop late": {
+    "rows": 5668,
+    "true versions": 5719,
+    "versions lost": 51,
+    "rows minus true versions": -51,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 6,
+    "wrong as-of answers": 16,
+    "as-of questions": 240000
+   },
+   "events, rebuild by event time": {
+    "rows": 5719,
+    "true versions": 5719,
+    "versions lost": 0,
+    "rows minus true versions": 0,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 0,
+    "wrong as-of answers": 0,
+    "as-of questions": 240000
+   }
+  },
+  {
+   "snapshot diff, SQL <>": {
+    "rows": 4172,
+    "true versions": 5734,
+    "versions lost": 1118,
+    "rows minus true versions": -1562,
+    "customers with a wrong current row": 256,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 484,
+    "wrong as-of answers": 19589,
+    "as-of questions": 240000
+   },
+   "snapshot diff, pandas !=": {
+    "rows": 74484,
+    "true versions": 5734,
+    "versions lost": 739,
+    "rows minus true versions": 68750,
+    "customers with a wrong current row": 60,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 191,
+    "wrong as-of answers": 4864,
+    "as-of questions": 240000
+   },
+   "snapshot diff, null-safe + deletes": {
+    "rows": 4591,
+    "true versions": 5734,
+    "versions lost": 739,
+    "rows minus true versions": -1143,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 78,
+    "wrong as-of answers": 101,
+    "as-of questions": 240000
+   },
+   "events, stamped at load time": {
+    "rows": 5793,
+    "true versions": 5734,
+    "versions lost": 689,
+    "rows minus true versions": 59,
+    "customers with a wrong current row": 29,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 282,
+    "wrong as-of answers": 2514,
+    "as-of questions": 240000
+   },
+   "events, close-current at event time": {
+    "rows": 5793,
+    "true versions": 5734,
+    "versions lost": 57,
+    "rows minus true versions": 59,
+    "customers with a wrong current row": 29,
+    "customers with overlapping rows": 7,
+    "customers with a wrong answer on some day": 61,
+    "wrong as-of answers": 1933,
+    "as-of questions": 240000
+   },
+   "events, close-current, drop late": {
+    "rows": 5673,
+    "true versions": 5734,
+    "versions lost": 61,
+    "rows minus true versions": -61,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 7,
+    "wrong as-of answers": 11,
+    "as-of questions": 240000
+   },
+   "events, rebuild by event time": {
+    "rows": 5734,
+    "true versions": 5734,
+    "versions lost": 0,
+    "rows minus true versions": 0,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 0,
+    "wrong as-of answers": 0,
+    "as-of questions": 240000
+   }
+  },
+  {
+   "snapshot diff, SQL <>": {
+    "rows": 4208,
+    "true versions": 5797,
+    "versions lost": 1153,
+    "rows minus true versions": -1589,
+    "customers with a wrong current row": 262,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 486,
+    "wrong as-of answers": 18372,
+    "as-of questions": 240000
+   },
+   "snapshot diff, pandas !=": {
+    "rows": 73848,
+    "true versions": 5797,
+    "versions lost": 742,
+    "rows minus true versions": 68051,
+    "customers with a wrong current row": 40,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 155,
+    "wrong as-of answers": 3373,
+    "as-of questions": 240000
+   },
+   "snapshot diff, null-safe + deletes": {
+    "rows": 4648,
+    "true versions": 5797,
+    "versions lost": 742,
+    "rows minus true versions": -1149,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 67,
+    "wrong as-of answers": 93,
+    "as-of questions": 240000
+   },
+   "events, stamped at load time": {
+    "rows": 5845,
+    "true versions": 5797,
+    "versions lost": 693,
+    "rows minus true versions": 48,
+    "customers with a wrong current row": 31,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 291,
+    "wrong as-of answers": 2634,
+    "as-of questions": 240000
+   },
+   "events, close-current at event time": {
+    "rows": 5845,
+    "true versions": 5797,
+    "versions lost": 71,
+    "rows minus true versions": 48,
+    "customers with a wrong current row": 31,
+    "customers with overlapping rows": 9,
+    "customers with a wrong answer on some day": 70,
+    "wrong as-of answers": 2108,
+    "as-of questions": 240000
+   },
+   "events, close-current, drop late": {
+    "rows": 5725,
+    "true versions": 5797,
+    "versions lost": 72,
+    "rows minus true versions": -72,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 8,
+    "wrong as-of answers": 10,
+    "as-of questions": 240000
+   },
+   "events, rebuild by event time": {
+    "rows": 5797,
+    "true versions": 5797,
+    "versions lost": 0,
+    "rows minus true versions": 0,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 0,
+    "wrong as-of answers": 0,
+    "as-of questions": 240000
+   }
+  },
+  {
+   "snapshot diff, SQL <>": {
+    "rows": 4181,
+    "true versions": 5729,
+    "versions lost": 1134,
+    "rows minus true versions": -1548,
+    "customers with a wrong current row": 284,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 510,
+    "wrong as-of answers": 20184,
+    "as-of questions": 240000
+   },
+   "snapshot diff, pandas !=": {
+    "rows": 73350,
+    "true versions": 5729,
+    "versions lost": 711,
+    "rows minus true versions": 67621,
+    "customers with a wrong current row": 55,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 165,
+    "wrong as-of answers": 4264,
+    "as-of questions": 240000
+   },
+   "snapshot diff, null-safe + deletes": {
+    "rows": 4638,
+    "true versions": 5729,
+    "versions lost": 711,
+    "rows minus true versions": -1091,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 61,
+    "wrong as-of answers": 80,
+    "as-of questions": 240000
+   },
+   "events, stamped at load time": {
+    "rows": 5787,
+    "true versions": 5729,
+    "versions lost": 674,
+    "rows minus true versions": 58,
+    "customers with a wrong current row": 27,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 264,
+    "wrong as-of answers": 2369,
+    "as-of questions": 240000
+   },
+   "events, close-current at event time": {
+    "rows": 5787,
+    "true versions": 5729,
+    "versions lost": 49,
+    "rows minus true versions": 58,
+    "customers with a wrong current row": 27,
+    "customers with overlapping rows": 6,
+    "customers with a wrong answer on some day": 49,
+    "wrong as-of answers": 1828,
+    "as-of questions": 240000
+   },
+   "events, close-current, drop late": {
+    "rows": 5680,
+    "true versions": 5729,
+    "versions lost": 49,
+    "rows minus true versions": -49,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 6,
+    "wrong as-of answers": 11,
+    "as-of questions": 240000
+   },
+   "events, rebuild by event time": {
+    "rows": 5729,
+    "true versions": 5729,
+    "versions lost": 0,
+    "rows minus true versions": 0,
+    "customers with a wrong current row": 0,
+    "customers with overlapping rows": 0,
+    "customers with a wrong answer on some day": 0,
+    "wrong as-of answers": 0,
+    "as-of questions": 240000
+   }
+  }
+ ]
+}

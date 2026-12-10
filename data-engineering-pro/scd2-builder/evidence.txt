@@ -1,0 +1,74 @@
+SCD2 builders: seven ways to keep customer history, scored against the true history
+main world Generator(225), spread over seeds 1-30; SQL builders run in SQLite, fictional data
+
+1) The history that was generated
+                                            count
+   customers                                2,000
+   true versions                            5,695
+   change events                            3,806
+   versions that never reach an end of day    716
+   versions with a null phone               1,664
+   events that arrive late                    306
+   late events overtaken by a newer one        66
+   deleted customers                          111
+   re-created customers                        56
+
+2) Clean history (no hazard switched on): the fixture every builder passes
+   builder                              versions lost  rows minus true versions  wrong as-of answers
+   snapshot diff, SQL <>                            0                         0                    0
+   snapshot diff, pandas !=                         0                         0                    0
+   snapshot diff, null-safe + deletes               0                         0                    0
+   events, stamped at load time                     0                         0                    0
+   events, close-current at event time              0                         0                    0
+   events, close-current, drop late                 0                         0                    0
+   events, rebuild by event time                    0                         0                    0
+
+3) One hazard at a time: wrong as-of answers (of 240,000 customer-days)
+   builder                              same-day changes   nulls  late events  replayed batch  missed nightly run  deletes
+   snapshot diff, SQL <>                               0  19,498            0               0                  91    4,772
+   snapshot diff, pandas !=                            0       0            0               0                  91    4,772
+   snapshot diff, null-safe + deletes                  0       0            0               0                  91        0
+   events, stamped at load time                        0       0          842               0                   0        0
+   events, close-current at event time                 0       0          232               0                   0        0
+   events, close-current, drop late                    0       0            5               0                   0        0
+   events, rebuild by event time                       0       0            0               0                   0        0
+
+4) One hazard at a time: versions lost
+   builder                              same-day changes  nulls  late events  replayed batch  missed nightly run  deletes
+   snapshot diff, SQL <>                             726    473            0               0                   0        2
+   snapshot diff, pandas !=                          726      0            0               0                   0        2
+   snapshot diff, null-safe + deletes                726      0            0               0                   0        2
+   events, stamped at load time                      726      0           11               0                   0        2
+   events, close-current at event time                 0      0            5               0                   0        0
+   events, close-current, drop late                    0      0            5               0                   0        0
+   events, rebuild by event time                       0      0            0               0                   0        0
+
+5) One hazard at a time: rows minus true versions
+   builder                              same-day changes   nulls  late events  replayed batch  missed nightly run  deletes
+   snapshot diff, SQL <>                          -1,125    -479            0               0                   0      -63
+   snapshot diff, pandas !=                       -1,125  71,162            0               0                   0      -63
+   snapshot diff, null-safe + deletes             -1,125       0            0               0                   0       -2
+   events, stamped at load time                        0       0            0              44                   0        0
+   events, close-current at event time                 0       0            0              44                   0        0
+   events, close-current, drop late                    0       0           -5               0                   0        0
+   events, rebuild by event time                       0       0            0               0                   0        0
+
+6) Every hazard at once (5,695 true versions, 240,000 as-of questions)
+   builder                                rows  versions lost  rows - truth  wrong current  overlapping  customers hit  wrong as-of
+   snapshot diff, SQL <>                 4,102          1,129        -1,593            267            0            490       20,230
+   snapshot diff, pandas !=             72,660            716        66,965             55            0            168        4,617
+   snapshot diff, null-safe + deletes    4,554            717        -1,141              0            0             64           92
+   events, stamped at load time          5,765            682            70             35            0            275        3,596
+   events, close-current at event time   5,765             65            70             35            8             66        3,106
+   events, close-current, drop late      5,630             65           -65              0            0              7           11
+   events, rebuild by event time         5,695              0             0              0            0              0            0
+
+7) Over 30 seeds, every hazard at once: lowest-highest
+   builder                              versions lost  wrong as-of answers  wrong current
+   snapshot diff, SQL <>                  1,069-1,244        18,372-22,224        240-299
+   snapshot diff, pandas !=                   676-792          3,274-6,165          40-81
+   snapshot diff, null-safe + deletes         676-793               78-126            0-0
+   events, stamped at load time               637-746          2,002-3,569          18-38
+   events, close-current at event time          46-73          1,447-2,866          18-38
+   events, close-current, drop late             47-73                 3-17            0-0
+   events, rebuild by event time                  0-0                  0-0            0-0
