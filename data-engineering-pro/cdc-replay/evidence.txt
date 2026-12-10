@@ -1,0 +1,46 @@
+cdc-replay evidence: 20,000 change events on 2,000 accounts (Generator(226)), 9 appliers in SQLite 3.51.1 (Python 3.11.11), each hazard alone and all three, a dedupe-window sweep and 30 seeds. Every value fictional.
+
+1. Each hazard alone. Mirror: rows wrong (stale / zombie / missing). Ledger: accounts wrong, net money error
+   applier                                            clean log      retry queue only       ops replay only   consumer crash only             all three
+   mirror: blind upsert                                   0/0/0               44/20/0             554/84/11                 0/0/0            234/129/11
+   mirror: blind upsert, atomic offsets                   0/0/0               44/20/0             554/84/11                 0/0/0            234/129/11
+   mirror: LSN-guarded upsert                             0/0/0                0/20/0                0/84/0                 0/0/0               0/129/0
+   mirror: guarded + tombstones                           0/0/0                 0/0/0                 0/0/0                 0/0/0                 0/0/0
+   ledger: add every message                               0 +0                  0 +0          664 +413,635          912 +992,947        562 +1,266,828
+   ledger: add, atomic offsets                             0 +0                  0 +0          664 +413,635                  0 +0          336 +411,951
+   ledger: LSN high-water mark                             0 +0          258 -122,662                  0 +0                  0 +0          258 -122,662
+   ledger: dedupe ids, 1,000-msg window                    0 +0                  0 +0          664 +413,635                  0 +0          336 +411,951
+   ledger: dedupe ids, keep all                            0 +0                  0 +0                  0 +0                  0 +0                  0 +0
+   log sizes: clean log 20,000 messages (0 retried late, 0 re-sent), 0 crashes; retry queue only 20,000 messages (392 retried late, 0 re-sent), 0 crashes; ops replay only 21,000 messages (0 retried late, 1,000 re-sent), 0 crashes; consumer crash only 20,000 messages (0 retried late, 0 re-sent), 8 crashes; all three 21,000 messages (392 retried late, 1,000 re-sent), 8 crashes
+
+2. All three hazards: 1,567 open accounts, ledger true total 8,141,799
+   applier                                 wrong        over     under  messages applied  txns  ids held
+   mirror: blind upsert                      374           0         0            23,014     0         0
+   mirror: blind upsert, atomic offsets      374           0         0            23,014    43         0
+   mirror: LSN-guarded upsert                129           0         0            23,014     0         0
+   mirror: guarded + tombstones                0           0         0            23,014     0         0
+   ledger: add every message                 562   1,282,330    15,502            23,014     0         0
+   ledger: add, atomic offsets               336     418,129     6,178            23,014    43         0
+   ledger: LSN high-water mark               258      11,726   134,388            23,014     0         0
+   ledger: dedupe ids, 1,000-msg window      336     418,129     6,178            23,014     0     1,001
+   ledger: dedupe ids, keep all                0           0         0            23,014     0    20,000
+
+3. What exactly-once costs: event ids the dedupe table holds against what still double-counts (all three hazards)
+   window         0 messages: holds      1 ids,  562 accounts wrong, over  1,282,330, under  15,502
+   window       100 messages: holds    101 ids,  553 accounts wrong, over  1,232,949, under  13,638
+   window       500 messages: holds    501 ids,  357 accounts wrong, over    502,337, under   7,565
+   window     1,000 messages: holds  1,001 ids,  336 accounts wrong, over    418,129, under   6,178
+   window     5,000 messages: holds  5,001 ids,  336 accounts wrong, over    418,129, under   6,178
+   window    10,000 messages: holds  9,983 ids,  336 accounts wrong, over    418,129, under   6,178
+   window  keep all messages: holds 20,000 ids,    0 accounts wrong, over          0, under       0
+
+4. Over 30 seeds, all three hazards: rows or accounts wrong and net money error (min-max)
+   mirror: blind upsert                   wrong  174-715  
+   mirror: blind upsert, atomic offsets   wrong  174-715  
+   mirror: LSN-guarded upsert             wrong   35-162  
+   mirror: guarded + tombstones           wrong    0-0    
+   ledger: add every message              wrong  693-1330    net +908,877 to +1,569,154
+   ledger: add, atomic offsets            wrong  122-746     net +360,974 to +466,429
+   ledger: LSN high-water mark            wrong  253-297     net -181,556 to -84,382
+   ledger: dedupe ids, 1,000-msg window   wrong  122-740     net +360,974 to +466,429
+   ledger: dedupe ids, keep all           wrong    0-0       net +0 to +0
