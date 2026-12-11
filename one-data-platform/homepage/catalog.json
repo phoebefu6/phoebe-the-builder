@@ -3162,5 +3162,19 @@
     "product_slug": "data-engineering-pro",
     "repo_url": "https://github.com/phoebefu6/phoebe-the-builder/tree/main/data-engineering-pro/cdc-replay",
     "colab_url": "https://colab.research.google.com/github/phoebefu6/phoebe-the-builder/blob/main/data-engineering-pro/cdc-replay/demo.ipynb"
+  },
+  {
+    "day": 227,
+    "slug": "watermark-lateness",
+    "name": "The Late Events Never Landed - One Day of Courier Events Through Eight Watermark Strategies: a Global Watermark Drops a Stalled Region's Whole 25-Minute Dinner Backlog (705 Events), a Per-Partition Minimum Saves It but Holds Night Windows 4h46m on an Idle Partition, the Idleness Timeout Drops the Same 705 Again Because Idle and Stalled Look Identical, Underground Couriers Lose 39.1% of Their Revenue While Everyone Else Loses 1.25%, and Only 2 h Allowed Lateness With 1,814 Corrections Ends Exact",
+    "task": "trust",
+    "task_title": "Prove it is right",
+    "problem": "One region's producer stalled for 25 minutes at the dinner peak; when it caught up, the live revenue dashboard threw away every one of those orders without an error, and couriers working underground lost 39% of their revenue every day.",
+    "status": "done",
+    "date": "2026-12-11",
+    "product_line": "Data Engineering Pro",
+    "product_slug": "data-engineering-pro",
+    "repo_url": "https://github.com/phoebefu6/phoebe-the-builder/tree/main/data-engineering-pro/watermark-lateness",
+    "colab_url": "https://colab.research.google.com/github/phoebefu6/phoebe-the-builder/blob/main/data-engineering-pro/watermark-lateness/demo.ipynb"
   }
 ]
