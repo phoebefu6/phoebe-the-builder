@@ -1,0 +1,55 @@
+watermark-lateness evidence: one fictional day of courier events (Generator(227), 59,254 events with all three hazards), 288 five-minute event-time windows, 8 strategies, numpy 1.26.4 (Python 3.11.11), each hazard alone, a delay sweep and 30 seeds.
+
+1. Each hazard alone: events dropped / windows whose first published revenue is wrong / p99 wait after the window ends
+   strategy                                                 clean      offline couriers        producer stall        idle partition             all three
+   processing-time windows                               0/220/0s              0/288/0s              0/220/0s              0/208/0s              0/286/0s
+   global watermark, 10 s                               22/21/25s          1463/260/26s            727/24/25s             24/21/25s          2086/260/25s
+   global watermark, 2 min                              0/0/2m19s        1204/251/2m19s           705/4/2m19s             0/0/2m19s        1835/248/2m20s
+   global watermark, 30 min                            0/0/30m18s          63/49/30m18s            0/0/30m18s            0/0/30m17s          67/56/30m17s
+   per-partition min, 2 min                             0/0/3m22s        1185/251/3m26s            0/0/10m42s             0/0/4h46m        1018/203/4h46m
+   per-partition min, 2 min, idle 1 min                 0/0/3m07s        1186/251/3m07s           705/4/3m07s             0/0/3m02s        1814/245/3m11s
+   per-partition min + idle + 2 h updates               0/0/3m07s           0/251/3m07s             0/4/3m07s             0/0/3m02s           0/245/3m11s
+   nightly batch at 01:00                              0/0/24h40m            0/0/24h40m            0/0/24h40m            0/0/24h40m            0/0/24h40m
+   late beyond 2 min: clean 0; offline couriers 1,519; producer stall 809; idle partition 0; all three 2,259
+
+2. All three hazards: 59,254 events, 2,259 arrive more than 2 min late (longest 1h19m), revenue 157,081,241 cents
+   strategy                                 dropped revenue lost first wrong final wrong 18:00-18:25 short  wait p50      p99      max corrections
+   processing-time windows                        0         0.0%         286         286             29.3%        0s       0s       0s           0
+   global watermark, 10 s                     2,086        3.57%         260         260             25.2%       12s      25s      30s           0
+   global watermark, 2 min                    1,835        3.16%         248         248             24.9%     2m03s    2m20s    2m24s           0
+   global watermark, 30 min                      67        0.12%          56          56              0.1%    30m03s   30m17s   30m30s           0
+   per-partition min, 2 min                   1,018        1.72%         203         203              1.1%     2m25s    4h46m    5h00m           0
+   per-partition min, 2 min, idle 1 min       1,814        3.12%         245         245             24.8%     2m20s    3m11s    3m45s           0
+   per-partition min + idle + 2 h updates         0         0.0%         245           0             24.8%     2m20s    3m11s    3m45s       1,814
+   nightly batch at 01:00                         0         0.0%           0           0              0.0%    12h57m   24h40m   24h55m           0
+
+3. Who loses the dropped revenue (all three hazards): share of each group's revenue dropped
+   processing-time windows                  underground couriers   0.0%   everyone else   0.0%
+   global watermark, 10 s                   underground couriers  46.6%   everyone else  1.29%
+   global watermark, 2 min                  underground couriers  39.1%   everyone else  1.25%
+   global watermark, 30 min                 underground couriers   2.3%   everyone else   0.0%
+   per-partition min, 2 min                 underground couriers  34.1%   everyone else   0.0%
+   per-partition min, 2 min, idle 1 min     underground couriers  38.3%   everyone else  1.25%
+   per-partition min + idle + 2 h updates   underground couriers   0.0%   everyone else   0.0%
+   nightly batch at 01:00                   underground couriers   0.0%   everyone else   0.0%
+
+4. Global watermark delay sweep (all three hazards): completeness bought with waiting
+   delay      0s: revenue lost  3.95% (underground  47.6%), 18:00-18:25 short  25.5%, windows wrong 264, wait p50      3s
+   delay     10s: revenue lost  3.57% (underground  46.6%), 18:00-18:25 short  25.2%, windows wrong 260, wait p50     12s
+   delay   1m00s: revenue lost  3.36% (underground  43.1%), 18:00-18:25 short  25.1%, windows wrong 253, wait p50   1m03s
+   delay   2m00s: revenue lost  3.16% (underground  39.1%), 18:00-18:25 short  24.9%, windows wrong 248, wait p50   2m03s
+   delay   5m00s: revenue lost  2.35% (underground  29.3%), 18:00-18:25 short  18.7%, windows wrong 226, wait p50   5m03s
+   delay  10m00s: revenue lost  1.42% (underground  17.1%), 18:00-18:25 short  11.6%, windows wrong 178, wait p50  10m03s
+   delay  30m00s: revenue lost  0.12% (underground   2.3%), 18:00-18:25 short   0.1%, windows wrong  56, wait p50  30m03s
+   delay   1h00m: revenue lost   0.0% (underground   0.1%), 18:00-18:25 short   0.0%, windows wrong   3, wait p50   1h00m
+   delay   2h00m: revenue lost   0.0% (underground   0.0%), 18:00-18:25 short   0.0%, windows wrong   0, wait p50   2h00m
+
+5. Over 30 seeds, all three hazards (min-max)
+   processing-time windows                  revenue lost   0.0-0.0  % underground   0.0-0.0  % final wrong 283-288 wait p99 0s-0s
+   global watermark, 10 s                   revenue lost  3.37-3.69 % underground  44.6-48.8 % final wrong 244-269 wait p99 23s-33s
+   global watermark, 2 min                  revenue lost  2.95-3.28 % underground  36.6-41.5 % final wrong 235-259 wait p99 2m13s-2m23s
+   global watermark, 30 min                 revenue lost   0.1-0.15 % underground   2.0-3.0  % final wrong  47-67  wait p99 30m15s-30m24s
+   per-partition min, 2 min                 revenue lost  1.58-1.83 % underground  32.0-36.6 % final wrong 194-211 wait p99 4h45m-4h48m
+   per-partition min, 2 min, idle 1 min     revenue lost  2.92-3.24 % underground  36.0-41.0 % final wrong 232-256 wait p99 2m57s-3m11s
+   per-partition min + idle + 2 h updates   revenue lost   0.0-0.0  % underground   0.0-0.0  % final wrong   0-0   wait p99 2m57s-3m11s
+   nightly batch at 01:00                   revenue lost   0.0-0.0  % underground   0.0-0.0  % final wrong   0-0   wait p99 24h40m-24h40m
