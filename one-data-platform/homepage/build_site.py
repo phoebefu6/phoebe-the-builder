@@ -225,6 +225,7 @@ TASK_OF = {
     "hash-stability": "trust",
     "scd2-builder": "trust",
     "cdc-replay": "trust",
+    "watermark-lateness": "trust",
     "prompt-linter": "evaluate", "prompt-registry": "evaluate",
     "fewshot-selector": "evaluate", "llm-router": "evaluate",
     "llm-cost-tracker": "evaluate", "token-cost-estimator": "evaluate",
