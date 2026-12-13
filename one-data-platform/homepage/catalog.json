@@ -3176,5 +3176,19 @@
     "product_slug": "data-engineering-pro",
     "repo_url": "https://github.com/phoebefu6/phoebe-the-builder/tree/main/data-engineering-pro/watermark-lateness",
     "colab_url": "https://colab.research.google.com/github/phoebefu6/phoebe-the-builder/blob/main/data-engineering-pro/watermark-lateness/demo.ipynb"
+  },
+  {
+    "day": 228,
+    "slug": "schema-evolution-compat",
+    "name": "The Consumer Broke - Twelve Schema Changes Read Both Ways by Four Real Readers, the Registry Was Wrong for 7 of the 12 Reads It Called Safe and Has Add-Required and Remove-Field Swapped, Avro Is Never Silent While Parquet and Protobuf Return Wrong Rows With No Error 10 Times Each, float -> double Reads 1,000 Prices as 0.0 in Protobuf, and a Rename Is Free in Protobuf and a Column of Nulls in Parquet",
+    "task": "trust",
+    "task_title": "Prove it is right",
+    "problem": "The schema registry said the change was safe, the deploy went out, and the downstream job kept running and filled every row of the new column with nulls - no error anywhere, because whether a change is compatible depends on which reader opens the\u2026",
+    "status": "done",
+    "date": "2026-12-13",
+    "product_line": "Data Engineering Pro",
+    "product_slug": "data-engineering-pro",
+    "repo_url": "https://github.com/phoebefu6/phoebe-the-builder/tree/main/data-engineering-pro/schema-evolution-compat",
+    "colab_url": "https://colab.research.google.com/github/phoebefu6/phoebe-the-builder/blob/main/data-engineering-pro/schema-evolution-compat/demo.ipynb"
   }
 ]
