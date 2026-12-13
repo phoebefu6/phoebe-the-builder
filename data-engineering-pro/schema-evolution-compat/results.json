@@ -1,0 +1,1032 @@
+{
+ "tally": {
+  "cells": 96,
+  "safe_but_silent": 12,
+  "safe_but_refused": 8,
+  "break_but_exact": 25,
+  "agree": 51
+ },
+ "by_direction": {
+  "safe, a reader went wrong": [
+   "add field with default (backward)",
+   "add required field (backward)",
+   "remove field (forward)",
+   "widen int -> long (forward)",
+   "widen float -> double (backward)",
+   "widen float -> double (forward)",
+   "required -> nullable (forward)"
+  ],
+  "safe, all four exact": [
+   "add field with default (forward)",
+   "widen int -> long (backward)",
+   "required -> nullable (backward)",
+   "reorder fields (backward)",
+   "reorder fields (forward)"
+  ],
+  "break, all four exact": [
+   "add required field (forward)",
+   "remove field (backward)",
+   "narrow long -> int (forward)",
+   "nullable -> required (forward)"
+  ],
+  "break, a reader went wrong": [
+   "rename field (backward)",
+   "rename field (forward)",
+   "rename field + alias (backward)",
+   "rename field + alias (forward)",
+   "narrow long -> int (backward)",
+   "int -> string (backward)",
+   "int -> string (forward)",
+   "nullable -> required (backward)"
+  ]
+ },
+ "per_format": {
+  "avro": {
+   "EXACT": 12,
+   "REFUSED": 6,
+   "NEEDLESS": 6,
+   "SILENT": 0,
+   "silent_rows": 0
+  },
+  "parquet": {
+   "EXACT": 13,
+   "REFUSED": 1,
+   "NEEDLESS": 0,
+   "SILENT": 10,
+   "silent_rows": 8875
+  },
+  "json": {
+   "EXACT": 14,
+   "REFUSED": 4,
+   "NEEDLESS": 4,
+   "SILENT": 2,
+   "silent_rows": 1078
+  },
+  "protobuf": {
+   "EXACT": 14,
+   "REFUSED": 0,
+   "NEEDLESS": 0,
+   "SILENT": 10,
+   "silent_rows": 8015
+  }
+ },
+ "seeds": {
+  "distinct_outcome_grids": 1,
+  "partial_silent_rows": {
+   "narrow long -> int / backward / json": [
+    105,
+    102,
+    109,
+    103,
+    113,
+    89,
+    110,
+    109,
+    107,
+    98,
+    92,
+    96,
+    106,
+    82,
+    92,
+    91,
+    104,
+    110,
+    94,
+    104,
+    110,
+    84,
+    91,
+    76,
+    93,
+    93,
+    99,
+    116,
+    98,
+    104
+   ],
+   "narrow long -> int / backward / protobuf": [
+    105,
+    102,
+    109,
+    103,
+    113,
+    89,
+    110,
+    109,
+    107,
+    98,
+    92,
+    96,
+    106,
+    82,
+    92,
+    91,
+    104,
+    110,
+    94,
+    104,
+    110,
+    84,
+    91,
+    76,
+    93,
+    93,
+    99,
+    116,
+    98,
+    104
+   ],
+   "widen float -> double / forward / parquet": [
+    962,
+    975,
+    948,
+    957,
+    954,
+    960,
+    972,
+    963,
+    957,
+    963,
+    960,
+    958,
+    958,
+    967,
+    962,
+    959,
+    963,
+    962,
+    961,
+    952,
+    955,
+    966,
+    954,
+    959,
+    961,
+    965,
+    956,
+    968,
+    960,
+    959
+   ],
+   "widen float -> double / forward / json": [
+    962,
+    975,
+    948,
+    957,
+    954,
+    960,
+    972,
+    963,
+    957,
+    963,
+    960,
+    958,
+    958,
+    967,
+    962,
+    959,
+    963,
+    962,
+    961,
+    952,
+    955,
+    966,
+    954,
+    959,
+    961,
+    965,
+    956,
+    968,
+    960,
+    959
+   ],
+   "nullable -> required / backward / parquet": [
+    677,
+    686,
+    685,
+    703,
+    705,
+    682,
+    703,
+    692,
+    693,
+    696,
+    682,
+    703,
+    695,
+    678,
+    702,
+    706,
+    693,
+    702,
+    692,
+    692,
+    700,
+    699,
+    695,
+    696,
+    700,
+    697,
+    681,
+    693,
+    685,
+    721
+   ],
+   "nullable -> required / backward / protobuf": [
+    677,
+    686,
+    685,
+    703,
+    705,
+    682,
+    703,
+    692,
+    693,
+    696,
+    682,
+    703,
+    695,
+    678,
+    702,
+    706,
+    693,
+    702,
+    692,
+    692,
+    700,
+    699,
+    695,
+    696,
+    700,
+    697,
+    681,
+    693,
+    685,
+    721
+   ],
+   "required -> nullable / forward / parquet": [
+    217,
+    197,
+    212,
+    211,
+    196,
+    189,
+    192,
+    180,
+    204,
+    205,
+    178,
+    202,
+    184,
+    200,
+    207,
+    196,
+    202,
+    210,
+    191,
+    210,
+    193,
+    213,
+    193,
+    201,
+    216,
+    187,
+    238,
+    206,
+    192,
+    209
+   ],
+   "required -> nullable / forward / protobuf": [
+    217,
+    197,
+    212,
+    211,
+    196,
+    189,
+    192,
+    180,
+    204,
+    205,
+    178,
+    202,
+    184,
+    200,
+    207,
+    196,
+    202,
+    210,
+    191,
+    210,
+    193,
+    213,
+    193,
+    201,
+    216,
+    187,
+    238,
+    206,
+    192,
+    209
+   ]
+  }
+ },
+ "grid": {
+  "add field with default": {
+   "registry": {
+    "backward": "safe",
+    "forward": "safe"
+   },
+   "backward": {
+    "avro": {
+     "outcome": "EXACT",
+     "wrong": 0,
+     "must_refuse": 0,
+     "error": ""
+    },
+    "parquet": {
+     "outcome": "SILENT",
+     "wrong": 1000,
+     "must_refuse": 0,
+     "error": ""
+    },
+    "json": {
+     "outcome": "EXACT",
+     "wrong": 0,
+     "must_refuse": 0,
+     "error": ""
+    },
+    "protobuf": {
+     "outcome": "SILENT",
+     "wrong": 1000,
+     "must_refuse": 0,
+     "error": ""
+    }
+   },
+   "forward": {
+    "avro": {
+     "outcome": "EXACT",
+     "wrong": 0,
+     "must_refuse": 0,
+     "error": ""
+    },
+    "parquet": {
+     "outcome": "EXACT",
+     "wrong": 0,
+     "must_refuse": 0,
+     "error": ""
+    },
+    "json": {
+     "outcome": "EXACT",
+     "wrong": 0,
+     "must_refuse": 0,
+     "error": ""
+    },
+    "protobuf": {
+     "outcome": "EXACT",
+     "wrong": 0,
+     "must_refuse": 0,
+     "error": ""
+    }
+   }
+  },
+  "add required field": {
+   "registry": {
+    "backward": "safe",
+    "forward": "break"
+   },
+   "backward": {
+    "avro": {
+     "outcome": "REFUSED",
+     "wrong": 0,
+     "must_refuse": 1000,
+     "error": "SchemaResolutionError"
+    },
+    "parquet": {
+     "outcome": "SILENT",
+     "wrong": 1000,
+     "must_refuse": 1000,
+     "error": ""
+    },
+    "json": {
+     "outcome": "REFUSED",
+     "wrong": 0,
+     "must_refuse": 1000,
+     "error": "ValidationError"
+    },
+    "protobuf": {
+     "outcome": "SILENT",
+     "wrong": 1000,
+     "must_refuse": 1000,
+     "error": ""
+    }
+   },
+   "forward": {
+    "avro": {
+     "outcome": "EXACT",
+     "wrong": 0,
+     "must_refuse": 0,
+     "error": ""
+    },
+    "parquet": {
+     "outcome": "EXACT",
+     "wrong": 0,
+     "must_refuse": 0,
+     "error": ""
+    },
+    "json": {
+     "outcome": "EXACT",
+     "wrong": 0,
+     "must_refuse": 0,
+     "error": ""
+    },
+    "protobuf": {
+     "outcome": "EXACT",
+     "wrong": 0,
+     "must_refuse": 0,
+     "error": ""
+    }
+   }
+  },
+  "remove field": {
+   "registry": {
+    "backward": "break",
+    "forward": "safe"
+   },
+   "backward": {
+    "avro": {
+     "outcome": "EXACT",
+     "wrong": 0,
+     "must_refuse": 0,
+     "error": ""
+    },
+    "parquet": {
+     "outcome": "EXACT",
+     "wrong": 0,
+     "must_refuse": 0,
+     "error": ""
+    },
+    "json": {
+     "outcome": "EXACT",
+     "wrong": 0,
+     "must_refuse": 0,
+     "error": ""
+    },
+    "protobuf": {
+     "outcome": "EXACT",
+     "wrong": 0,
+     "must_refuse": 0,
+     "error": ""
+    }
+   },
+   "forward": {
+    "avro": {
+     "outcome": "REFUSED",
+     "wrong": 0,
+     "must_refuse": 1000,
+     "error": "SchemaResolutionError"
+    },
+    "parquet": {
+     "outcome": "SILENT",
+     "wrong": 1000,
+     "must_refuse": 1000,
+     "error": ""
+    },
+    "json": {
+     "outcome": "REFUSED",
+     "wrong": 0,
+     "must_refuse": 1000,
+     "error": "ValidationError"
+    },
+    "protobuf": {
+     "outcome": "SILENT",
+     "wrong": 1000,
+     "must_refuse": 1000,
+     "error": ""
+    }
+   }
+  },
+  "rename field": {
+   "registry": {
+    "backward": "break",
+    "forward": "break"
+   },
+   "backward": {
+    "avro": {
+     "outcome": "NEEDLESS",
+     "wrong": 0,
+     "must_refuse": 0,
+     "error": "SchemaResolutionError"
+    },
+    "parquet": {
+     "outcome": "SILENT",
+     "wrong": 1000,
+     "must_refuse": 0,
+     "error": ""
+    },
+    "json": {
+     "outcome": "NEEDLESS",
+     "wrong": 0,
+     "must_refuse": 0,
+     "error": "ValidationError"
+    },
+    "protobuf": {
+     "outcome": "EXACT",
+     "wrong": 0,
+     "must_refuse": 0,
+     "error": ""
+    }
+   },
+   "forward": {
+    "avro": {
+     "outcome": "NEEDLESS",
+     "wrong": 0,
+     "must_refuse": 0,
+     "error": "SchemaResolutionError"
+    },
+    "parquet": {
+     "outcome": "SILENT",
+     "wrong": 1000,
+     "must_refuse": 0,
+     "error": ""
+    },
+    "json": {
+     "outcome": "NEEDLESS",
+     "wrong": 0,
+     "must_refuse": 0,
+     "error": "ValidationError"
+    },
+    "protobuf": {
+     "outcome": "EXACT",
+     "wrong": 0,
+     "must_refuse": 0,
+     "error": ""
+    }
+   }
+  },
+  "rename field + alias": {
+   "registry": {
+    "backward": "break",
+    "forward": "break"
+   },
+   "backward": {
+    "avro": {
+     "outcome": "EXACT",
+     "wrong": 0,
+     "must_refuse": 0,
+     "error": ""
+    },
+    "parquet": {
+     "outcome": "SILENT",
+     "wrong": 1000,
+     "must_refuse": 0,
+     "error": ""
+    },
+    "json": {
+     "outcome": "EXACT",
+     "wrong": 0,
+     "must_refuse": 0,
+     "error": ""
+    },
+    "protobuf": {
+     "outcome": "EXACT",
+     "wrong": 0,
+     "must_refuse": 0,
+     "error": ""
+    }
+   },
+   "forward": {
+    "avro": {
+     "outcome": "NEEDLESS",
+     "wrong": 0,
+     "must_refuse": 0,
+     "error": "SchemaResolutionError"
+    },
+    "parquet": {
+     "outcome": "SILENT",
+     "wrong": 1000,
+     "must_refuse": 0,
+     "error": ""
+    },
+    "json": {
+     "outcome": "NEEDLESS",
+     "wrong": 0,
+     "must_refuse": 0,
+     "error": "ValidationError"
+    },
+    "protobuf": {
+     "outcome": "EXACT",
+     "wrong": 0,
+     "must_refuse": 0,
+     "error": ""
+    }
+   }
+  },
+  "widen int -> long": {
+   "registry": {
+    "backward": "safe",
+    "forward": "safe"
+   },
+   "backward": {
+    "avro": {
+     "outcome": "EXACT",
+     "wrong": 0,
+     "must_refuse": 0,
+     "error": ""
+    },
+    "parquet": {
+     "outcome": "EXACT",
+     "wrong": 0,
+     "must_refuse": 0,
+     "error": ""
+    },
+    "json": {
+     "outcome": "EXACT",
+     "wrong": 0,
+     "must_refuse": 0,
+     "error": ""
+    },
+    "protobuf": {
+     "outcome": "EXACT",
+     "wrong": 0,
+     "must_refuse": 0,
+     "error": ""
+    }
+   },
+   "forward": {
+    "avro": {
+     "outcome": "NEEDLESS",
+     "wrong": 0,
+     "must_refuse": 0,
+     "error": "SchemaResolutionError"
+    },
+    "parquet": {
+     "outcome": "EXACT",
+     "wrong": 0,
+     "must_refuse": 0,
+     "error": ""
+    },
+    "json": {
+     "outcome": "EXACT",
+     "wrong": 0,
+     "must_refuse": 0,
+     "error": ""
+    },
+    "protobuf": {
+     "outcome": "EXACT",
+     "wrong": 0,
+     "must_refuse": 0,
+     "error": ""
+    }
+   }
+  },
+  "narrow long -> int": {
+   "registry": {
+    "backward": "break",
+    "forward": "break"
+   },
+   "backward": {
+    "avro": {
+     "outcome": "REFUSED",
+     "wrong": 0,
+     "must_refuse": 109,
+     "error": "SchemaResolutionError"
+    },
+    "parquet": {
+     "outcome": "REFUSED",
+     "wrong": 0,
+     "must_refuse": 109,
+     "error": "ArrowInvalid"
+    },
+    "json": {
+     "outcome": "SILENT",
+     "wrong": 109,
+     "must_refuse": 109,
+     "error": ""
+    },
+    "protobuf": {
+     "outcome": "SILENT",
+     "wrong": 109,
+     "must_refuse": 109,
+     "error": ""
+    }
+   },
+   "forward": {
+    "avro": {
+     "outcome": "EXACT",
+     "wrong": 0,
+     "must_refuse": 0,
+     "error": ""
+    },
+    "parquet": {
+     "outcome": "EXACT",
+     "wrong": 0,
+     "must_refuse": 0,
+     "error": ""
+    },
+    "json": {
+     "outcome": "EXACT",
+     "wrong": 0,
+     "must_refuse": 0,
+     "error": ""
+    },
+    "protobuf": {
+     "outcome": "EXACT",
+     "wrong": 0,
+     "must_refuse": 0,
+     "error": ""
+    }
+   }
+  },
+  "widen float -> double": {
+   "registry": {
+    "backward": "safe",
+    "forward": "safe"
+   },
+   "backward": {
+    "avro": {
+     "outcome": "EXACT",
+     "wrong": 0,
+     "must_refuse": 0,
+     "error": ""
+    },
+    "parquet": {
+     "outcome": "EXACT",
+     "wrong": 0,
+     "must_refuse": 0,
+     "error": ""
+    },
+    "json": {
+     "outcome": "EXACT",
+     "wrong": 0,
+     "must_refuse": 0,
+     "error": ""
+    },
+    "protobuf": {
+     "outcome": "SILENT",
+     "wrong": 1000,
+     "must_refuse": 0,
+     "error": ""
+    }
+   },
+   "forward": {
+    "avro": {
+     "outcome": "REFUSED",
+     "wrong": 0,
+     "must_refuse": 969,
+     "error": "SchemaResolutionError"
+    },
+    "parquet": {
+     "outcome": "SILENT",
+     "wrong": 969,
+     "must_refuse": 969,
+     "error": ""
+    },
+    "json": {
+     "outcome": "SILENT",
+     "wrong": 969,
+     "must_refuse": 969,
+     "error": ""
+    },
+    "protobuf": {
+     "outcome": "SILENT",
+     "wrong": 1000,
+     "must_refuse": 969,
+     "error": ""
+    }
+   }
+  },
+  "int -> string": {
+   "registry": {
+    "backward": "break",
+    "forward": "break"
+   },
+   "backward": {
+    "avro": {
+     "outcome": "NEEDLESS",
+     "wrong": 0,
+     "must_refuse": 0,
+     "error": "SchemaResolutionError"
+    },
+    "parquet": {
+     "outcome": "EXACT",
+     "wrong": 0,
+     "must_refuse": 0,
+     "error": ""
+    },
+    "json": {
+     "outcome": "NEEDLESS",
+     "wrong": 0,
+     "must_refuse": 0,
+     "error": "ValidationError"
+    },
+    "protobuf": {
+     "outcome": "SILENT",
+     "wrong": 1000,
+     "must_refuse": 0,
+     "error": ""
+    }
+   },
+   "forward": {
+    "avro": {
+     "outcome": "NEEDLESS",
+     "wrong": 0,
+     "must_refuse": 0,
+     "error": "SchemaResolutionError"
+    },
+    "parquet": {
+     "outcome": "EXACT",
+     "wrong": 0,
+     "must_refuse": 0,
+     "error": ""
+    },
+    "json": {
+     "outcome": "EXACT",
+     "wrong": 0,
+     "must_refuse": 0,
+     "error": ""
+    },
+    "protobuf": {
+     "outcome": "SILENT",
+     "wrong": 1000,
+     "must_refuse": 0,
+     "error": ""
+    }
+   }
+  },
+  "nullable -> required": {
+   "registry": {
+    "backward": "break",
+    "forward": "break"
+   },
+   "backward": {
+    "avro": {
+     "outcome": "REFUSED",
+     "wrong": 0,
+     "must_refuse": 684,
+     "error": "SchemaResolutionError"
+    },
+    "parquet": {
+     "outcome": "SILENT",
+     "wrong": 684,
+     "must_refuse": 684,
+     "error": ""
+    },
+    "json": {
+     "outcome": "REFUSED",
+     "wrong": 0,
+     "must_refuse": 684,
+     "error": "ValidationError"
+    },
+    "protobuf": {
+     "outcome": "SILENT",
+     "wrong": 684,
+     "must_refuse": 684,
+     "error": ""
+    }
+   },
+   "forward": {
+    "avro": {
+     "outcome": "EXACT",
+     "wrong": 0,
+     "must_refuse": 0,
+     "error": ""
+    },
+    "parquet": {
+     "outcome": "EXACT",
+     "wrong": 0,
+     "must_refuse": 0,
+     "error": ""
+    },
+    "json": {
+     "outcome": "EXACT",
+     "wrong": 0,
+     "must_refuse": 0,
+     "error": ""
+    },
+    "protobuf": {
+     "outcome": "EXACT",
+     "wrong": 0,
+     "must_refuse": 0,
+     "error": ""
+    }
+   }
+  },
+  "required -> nullable": {
+   "registry": {
+    "backward": "safe",
+    "forward": "safe"
+   },
+   "backward": {
+    "avro": {
+     "outcome": "EXACT",
+     "wrong": 0,
+     "must_refuse": 0,
+     "error": ""
+    },
+    "parquet": {
+     "outcome": "EXACT",
+     "wrong": 0,
+     "must_refuse": 0,
+     "error": ""
+    },
+    "json": {
+     "outcome": "EXACT",
+     "wrong": 0,
+     "must_refuse": 0,
+     "error": ""
+    },
+    "protobuf": {
+     "outcome": "EXACT",
+     "wrong": 0,
+     "must_refuse": 0,
+     "error": ""
+    }
+   },
+   "forward": {
+    "avro": {
+     "outcome": "REFUSED",
+     "wrong": 0,
+     "must_refuse": 222,
+     "error": "SchemaResolutionError"
+    },
+    "parquet": {
+     "outcome": "SILENT",
+     "wrong": 222,
+     "must_refuse": 222,
+     "error": ""
+    },
+    "json": {
+     "outcome": "REFUSED",
+     "wrong": 0,
+     "must_refuse": 222,
+     "error": "ValidationError"
+    },
+    "protobuf": {
+     "outcome": "SILENT",
+     "wrong": 222,
+     "must_refuse": 222,
+     "error": ""
+    }
+   }
+  },
+  "reorder fields": {
+   "registry": {
+    "backward": "safe",
+    "forward": "safe"
+   },
+   "backward": {
+    "avro": {
+     "outcome": "EXACT",
+     "wrong": 0,
+     "must_refuse": 0,
+     "error": ""
+    },
+    "parquet": {
+     "outcome": "EXACT",
+     "wrong": 0,
+     "must_refuse": 0,
+     "error": ""
+    },
+    "json": {
+     "outcome": "EXACT",
+     "wrong": 0,
+     "must_refuse": 0,
+     "error": ""
+    },
+    "protobuf": {
+     "outcome": "EXACT",
+     "wrong": 0,
+     "must_refuse": 0,
+     "error": ""
+    }
+   },
+   "forward": {
+    "avro": {
+     "outcome": "EXACT",
+     "wrong": 0,
+     "must_refuse": 0,
+     "error": ""
+    },
+    "parquet": {
+     "outcome": "EXACT",
+     "wrong": 0,
+     "must_refuse": 0,
+     "error": ""
+    },
+    "json": {
+     "outcome": "EXACT",
+     "wrong": 0,
+     "must_refuse": 0,
+     "error": ""
+    },
+    "protobuf": {
+     "outcome": "EXACT",
+     "wrong": 0,
+     "must_refuse": 0,
+     "error": ""
+    }
+   }
+  }
+ }
+}
