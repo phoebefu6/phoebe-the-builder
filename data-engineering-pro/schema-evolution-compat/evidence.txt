@@ -1,0 +1,55 @@
+schema-evolution-compat evidence - seed 228, 1,000 orders per batch, python 3.11.11
+Reads: EXACT = every row as intended; REFUSED = raised, and some row had to be refused;
+NEEDLESS = raised although every row was readable; SILENT = no error, (n) rows wrong.
+
+1. Twelve changes, both directions, four real readers
+   add field with default backward registry safe  | avro EXACT  parquet SILENT(1000)  json EXACT  protobuf SILENT(1000)
+   add field with default forward  registry safe  | avro EXACT  parquet EXACT  json EXACT  protobuf EXACT
+   add required field     backward registry safe  | avro REFUSED  parquet SILENT(1000)  json REFUSED  protobuf SILENT(1000)
+   add required field     forward  registry break | avro EXACT  parquet EXACT  json EXACT  protobuf EXACT
+   remove field           backward registry break | avro EXACT  parquet EXACT  json EXACT  protobuf EXACT
+   remove field           forward  registry safe  | avro REFUSED  parquet SILENT(1000)  json REFUSED  protobuf SILENT(1000)
+   rename field           backward registry break | avro NEEDLESS  parquet SILENT(1000)  json NEEDLESS  protobuf EXACT
+   rename field           forward  registry break | avro NEEDLESS  parquet SILENT(1000)  json NEEDLESS  protobuf EXACT
+   rename field + alias   backward registry break | avro EXACT  parquet SILENT(1000)  json EXACT  protobuf EXACT
+   rename field + alias   forward  registry break | avro NEEDLESS  parquet SILENT(1000)  json NEEDLESS  protobuf EXACT
+   widen int -> long      backward registry safe  | avro EXACT  parquet EXACT  json EXACT  protobuf EXACT
+   widen int -> long      forward  registry safe  | avro NEEDLESS  parquet EXACT  json EXACT  protobuf EXACT
+   narrow long -> int     backward registry break | avro REFUSED  parquet REFUSED  json SILENT(109)  protobuf SILENT(109)
+   narrow long -> int     forward  registry break | avro EXACT  parquet EXACT  json EXACT  protobuf EXACT
+   widen float -> double  backward registry safe  | avro EXACT  parquet EXACT  json EXACT  protobuf SILENT(1000)
+   widen float -> double  forward  registry safe  | avro REFUSED  parquet SILENT(969)  json SILENT(969)  protobuf SILENT(1000)
+   int -> string          backward registry break | avro NEEDLESS  parquet EXACT  json NEEDLESS  protobuf SILENT(1000)
+   int -> string          forward  registry break | avro NEEDLESS  parquet EXACT  json EXACT  protobuf SILENT(1000)
+   nullable -> required   backward registry break | avro REFUSED  parquet SILENT(684)  json REFUSED  protobuf SILENT(684)
+   nullable -> required   forward  registry break | avro EXACT  parquet EXACT  json EXACT  protobuf EXACT
+   required -> nullable   backward registry safe  | avro EXACT  parquet EXACT  json EXACT  protobuf EXACT
+   required -> nullable   forward  registry safe  | avro REFUSED  parquet SILENT(222)  json REFUSED  protobuf SILENT(222)
+   reorder fields         backward registry safe  | avro EXACT  parquet EXACT  json EXACT  protobuf EXACT
+   reorder fields         forward  registry safe  | avro EXACT  parquet EXACT  json EXACT  protobuf EXACT
+
+2. The Day 98 registry verdict against the readers, per (change, direction, format) cell
+   96 cells: agree 51, said safe but SILENT 12, said safe but refused 8, said break but EXACT 25
+
+3. Per (change, direction), all four readers together
+   registry safe, a reader went wrong: 7 - add field with default (backward); add required field (backward); remove field (forward); widen int -> long (forward); widen float -> double (backward); widen float -> double (forward); required -> nullable (forward)
+   registry safe, all four exact: 5 - add field with default (forward); widen int -> long (backward); required -> nullable (backward); reorder fields (backward); reorder fields (forward)
+   registry break, all four exact: 4 - add required field (forward); remove field (backward); narrow long -> int (forward); nullable -> required (forward)
+   registry break, a reader went wrong: 8 - rename field (backward); rename field (forward); rename field + alias (backward); rename field + alias (forward); narrow long -> int (backward); int -> string (backward); int -> string (forward); nullable -> required (backward)
+
+4. Per format, over the 24 (change, direction) reads
+   avro      EXACT 12  REFUSED  6  NEEDLESS  6  SILENT  0  silent rows 0
+   parquet   EXACT 13  REFUSED  1  NEEDLESS  0  SILENT 10  silent rows 8,875
+   json      EXACT 14  REFUSED  4  NEEDLESS  4  SILENT  2  silent rows 1,078
+   protobuf  EXACT 14  REFUSED  0  NEEDLESS  0  SILENT 10  silent rows 8,015
+
+5. Seeds 1-30
+   distinct outcome grids across 30 seeds: 1
+   narrow long -> int / backward / json: silent rows 76-116 of 1,000 (median 102)
+   narrow long -> int / backward / protobuf: silent rows 76-116 of 1,000 (median 102)
+   widen float -> double / forward / parquet: silent rows 948-975 of 1,000 (median 960)
+   widen float -> double / forward / json: silent rows 948-975 of 1,000 (median 960)
+   nullable -> required / backward / parquet: silent rows 677-721 of 1,000 (median 695)
+   nullable -> required / backward / protobuf: silent rows 677-721 of 1,000 (median 695)
+   required -> nullable / forward / parquet: silent rows 178-238 of 1,000 (median 202)
+   required -> nullable / forward / protobuf: silent rows 178-238 of 1,000 (median 202)
