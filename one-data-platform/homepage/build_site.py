@@ -227,6 +227,7 @@ TASK_OF = {
     "cdc-replay": "trust",
     "watermark-lateness": "trust",
     "schema-evolution-compat": "trust",
+    "partition-pruning": "trust",
     "prompt-linter": "evaluate", "prompt-registry": "evaluate",
     "fewshot-selector": "evaluate", "llm-router": "evaluate",
     "llm-cost-tracker": "evaluate", "token-cost-estimator": "evaluate",

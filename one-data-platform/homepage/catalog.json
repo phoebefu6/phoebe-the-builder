@@ -3190,5 +3190,19 @@
     "product_slug": "data-engineering-pro",
     "repo_url": "https://github.com/phoebefu6/phoebe-the-builder/tree/main/data-engineering-pro/schema-evolution-compat",
     "colab_url": "https://colab.research.google.com/github/phoebefu6/phoebe-the-builder/blob/main/data-engineering-pro/schema-evolution-compat/demo.ipynb"
+  },
+  {
+    "day": 229,
+    "slug": "partition-pruning",
+    "name": "The Filter Did Not Prune - One Hive-Partitioned Table (180 Files) Through DuckDB, DuckDB With dt as Text, pyarrow and pandas, Counted File by File: a Cast, strftime, Date Arithmetic and a Python UDF on dt All Still Prune, a Timestamp Filter Without dt Opens All 180 Files for Rows dt= Reads in 3 (26.2x the Bytes), Text-Typed dt Makes a Join Against a DATE Table Scan Everything (28.4x), and dt >= '2026-3-1' Returns 0 of 74,400 Rows With No Error Wherever dt Is Text",
+    "task": "trust",
+    "task_title": "Prove it is right",
+    "problem": "The query asked for one day of a partitioned table and read all of it - not because of a function around the date column, as the usual advice says, but because the filter was on the timestamp instead of the partition column, or because the date\u2026",
+    "status": "done",
+    "date": "2026-12-14",
+    "product_line": "Data Engineering Pro",
+    "product_slug": "data-engineering-pro",
+    "repo_url": "https://github.com/phoebefu6/phoebe-the-builder/tree/main/data-engineering-pro/partition-pruning",
+    "colab_url": "https://colab.research.google.com/github/phoebefu6/phoebe-the-builder/blob/main/data-engineering-pro/partition-pruning/demo.ipynb"
   }
 ]
