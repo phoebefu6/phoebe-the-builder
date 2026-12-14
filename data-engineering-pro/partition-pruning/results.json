@@ -1,0 +1,618 @@
+{
+ "grid": {
+  "dt = '2026-03-04'": {
+   "want_rows": 2400,
+   "need_files": 2,
+   "duckdb": {
+    "rows": 2400,
+    "files": 3,
+    "bytes": 115268,
+    "error": null,
+    "verdict": "PRUNED",
+    "pct_of_full": 1.3
+   },
+   "duckdb-text": {
+    "rows": 2400,
+    "files": 3,
+    "bytes": 115268,
+    "error": null,
+    "verdict": "PRUNED",
+    "pct_of_full": 1.3
+   },
+   "pyarrow": {
+    "rows": 2400,
+    "files": 3,
+    "bytes": 177565,
+    "error": null,
+    "verdict": "PRUNED",
+    "pct_of_full": 1.4
+   },
+   "pandas": {
+    "rows": 2400,
+    "files": 3,
+    "bytes": 177565,
+    "error": null,
+    "verdict": "PRUNED",
+    "pct_of_full": 1.4
+   }
+  },
+  "dt = DATE '2026-03-04'": {
+   "want_rows": 2400,
+   "need_files": 2,
+   "duckdb": {
+    "rows": 2400,
+    "files": 3,
+    "bytes": 115268,
+    "error": null,
+    "verdict": "PRUNED",
+    "pct_of_full": 1.3
+   },
+   "duckdb-text": {
+    "rows": 2400,
+    "files": 3,
+    "bytes": 115268,
+    "error": null,
+    "verdict": "PRUNED",
+    "pct_of_full": 1.3
+   },
+   "pyarrow": {
+    "rows": null,
+    "files": 1,
+    "bytes": 36785,
+    "error": "ArrowNotImplementedError: Function 'equal' has no kernel matching input types (string, date32[day])",
+    "verdict": "REFUSED",
+    "pct_of_full": 0.3
+   },
+   "pandas": {
+    "rows": null,
+    "files": 1,
+    "bytes": 36785,
+    "error": "ArrowNotImplementedError: Function 'equal' has no kernel matching input types (string, date32[day])",
+    "verdict": "REFUSED",
+    "pct_of_full": 0.3
+   }
+  },
+  "dt >= '2026-3-1' (no zero pad)": {
+   "want_rows": 74400,
+   "need_files": 62,
+   "duckdb": {
+    "rows": 74400,
+    "files": 63,
+    "bytes": 3081660,
+    "error": null,
+    "verdict": "PRUNED",
+    "pct_of_full": 34.6
+   },
+   "duckdb-text": {
+    "rows": 0,
+    "files": 1,
+    "bytes": 16384,
+    "error": null,
+    "verdict": "WRONG",
+    "pct_of_full": 0.2
+   },
+   "pyarrow": {
+    "rows": 0,
+    "files": 1,
+    "bytes": 36785,
+    "error": null,
+    "verdict": "WRONG",
+    "pct_of_full": 0.3
+   },
+   "pandas": {
+    "rows": 0,
+    "files": 1,
+    "bytes": 36785,
+    "error": null,
+    "verdict": "WRONG",
+    "pct_of_full": 0.3
+   }
+  },
+  "dt BETWEEN 1 and 7 March": {
+   "want_rows": 16800,
+   "need_files": 14,
+   "duckdb": {
+    "rows": 16800,
+    "files": 15,
+    "bytes": 708546,
+    "error": null,
+    "verdict": "PRUNED",
+    "pct_of_full": 8.0
+   },
+   "duckdb-text": {
+    "rows": 16800,
+    "files": 15,
+    "bytes": 708546,
+    "error": null,
+    "verdict": "PRUNED",
+    "pct_of_full": 8.0
+   },
+   "pyarrow": {
+    "rows": 16800,
+    "files": 15,
+    "bytes": 1022193,
+    "error": null,
+    "verdict": "PRUNED",
+    "pct_of_full": 8.0
+   },
+   "pandas": {
+    "rows": 16800,
+    "files": 15,
+    "bytes": 1022193,
+    "error": null,
+    "verdict": "PRUNED",
+    "pct_of_full": 8.0
+   }
+  },
+  "CAST(dt AS VARCHAR) = ...": {
+   "want_rows": 2400,
+   "need_files": 2,
+   "duckdb": {
+    "rows": 2400,
+    "files": 3,
+    "bytes": 115268,
+    "error": null,
+    "verdict": "PRUNED",
+    "pct_of_full": 1.3
+   },
+   "duckdb-text": {
+    "rows": 2400,
+    "files": 3,
+    "bytes": 115268,
+    "error": null,
+    "verdict": "PRUNED",
+    "pct_of_full": 1.3
+   },
+   "pyarrow": {
+    "rows": 2400,
+    "files": 3,
+    "bytes": 177565,
+    "error": null,
+    "verdict": "PRUNED",
+    "pct_of_full": 1.4
+   },
+   "pandas": null
+  },
+  "month of dt = March (function)": {
+   "want_rows": 74400,
+   "need_files": 62,
+   "duckdb": {
+    "rows": 74400,
+    "files": 63,
+    "bytes": 3081660,
+    "error": null,
+    "verdict": "PRUNED",
+    "pct_of_full": 34.6
+   },
+   "duckdb-text": {
+    "rows": null,
+    "files": 1,
+    "bytes": 16384,
+    "error": "BinderException: Binder Error: Could not choose a best candidate function for the function call \"strftime(V",
+    "verdict": "REFUSED",
+    "pct_of_full": 0.2
+   },
+   "pyarrow": {
+    "rows": 74400,
+    "files": 63,
+    "bytes": 4400709,
+    "error": null,
+    "verdict": "PRUNED",
+    "pct_of_full": 34.6
+   },
+   "pandas": null
+  },
+  "dt + 1 day = 5 March (arithmetic)": {
+   "want_rows": 2400,
+   "need_files": 2,
+   "duckdb": {
+    "rows": 2400,
+    "files": 3,
+    "bytes": 115268,
+    "error": null,
+    "verdict": "PRUNED",
+    "pct_of_full": 1.3
+   },
+   "duckdb-text": {
+    "rows": null,
+    "files": 1,
+    "bytes": 16384,
+    "error": "BinderException: Binder Error: No function matches the given name and argument types '+(VARCHAR, INTERVAL)'",
+    "verdict": "REFUSED",
+    "pct_of_full": 0.2
+   },
+   "pyarrow": null,
+   "pandas": null
+  },
+  "py_udf(dt) = ... (Python UDF)": {
+   "want_rows": 2400,
+   "need_files": 2,
+   "duckdb": {
+    "rows": 2400,
+    "files": 3,
+    "bytes": 115268,
+    "error": null,
+    "verdict": "PRUNED",
+    "pct_of_full": 1.3
+   },
+   "duckdb-text": {
+    "rows": 2400,
+    "files": 3,
+    "bytes": 115268,
+    "error": null,
+    "verdict": "PRUNED",
+    "pct_of_full": 1.3
+   },
+   "pyarrow": null,
+   "pandas": null
+  },
+  "dt = ... OR amount > 400": {
+   "want_rows": 2515,
+   "need_files": 94,
+   "duckdb": {
+    "rows": 2515,
+    "files": 180,
+    "bytes": 8898320,
+    "error": null,
+    "verdict": "SCANNED",
+    "pct_of_full": 100.0
+   },
+   "duckdb-text": {
+    "rows": 2515,
+    "files": 180,
+    "bytes": 8898320,
+    "error": null,
+    "verdict": "SCANNED",
+    "pct_of_full": 100.0
+   },
+   "pyarrow": {
+    "rows": 2515,
+    "files": 180,
+    "bytes": 7366051,
+    "error": null,
+    "verdict": "SCANNED",
+    "pct_of_full": 58.0
+   },
+   "pandas": {
+    "rows": 2515,
+    "files": 180,
+    "bytes": 7366051,
+    "error": null,
+    "verdict": "SCANNED",
+    "pct_of_full": 58.0
+   }
+  },
+  "event_ts within the day (no dt)": {
+   "want_rows": 2400,
+   "need_files": 2,
+   "duckdb": {
+    "rows": 2400,
+    "files": 180,
+    "bytes": 3015236,
+    "error": null,
+    "verdict": "SCANNED",
+    "pct_of_full": 33.9
+   },
+   "duckdb-text": {
+    "rows": 2400,
+    "files": 180,
+    "bytes": 3015236,
+    "error": null,
+    "verdict": "SCANNED",
+    "pct_of_full": 33.9
+   },
+   "pyarrow": {
+    "rows": 2400,
+    "files": 180,
+    "bytes": 6731175,
+    "error": null,
+    "verdict": "SCANNED",
+    "pct_of_full": 53.0
+   },
+   "pandas": {
+    "rows": 2400,
+    "files": 180,
+    "bytes": 6731175,
+    "error": null,
+    "verdict": "SCANNED",
+    "pct_of_full": 53.0
+   }
+  },
+  "event_ts within the day AND dt = ...": {
+   "want_rows": 2400,
+   "need_files": 2,
+   "duckdb": {
+    "rows": 2400,
+    "files": 3,
+    "bytes": 115268,
+    "error": null,
+    "verdict": "PRUNED",
+    "pct_of_full": 1.3
+   },
+   "duckdb-text": {
+    "rows": 2400,
+    "files": 3,
+    "bytes": 115268,
+    "error": null,
+    "verdict": "PRUNED",
+    "pct_of_full": 1.3
+   },
+   "pyarrow": {
+    "rows": 2400,
+    "files": 3,
+    "bytes": 177565,
+    "error": null,
+    "verdict": "PRUNED",
+    "pct_of_full": 1.4
+   },
+   "pandas": {
+    "rows": 2400,
+    "files": 3,
+    "bytes": 177565,
+    "error": null,
+    "verdict": "PRUNED",
+    "pct_of_full": 1.4
+   }
+  },
+  "dt IN (literal list)": {
+   "want_rows": 7200,
+   "need_files": 6,
+   "duckdb": {
+    "rows": 7200,
+    "files": 7,
+    "bytes": 312956,
+    "error": null,
+    "verdict": "PRUNED",
+    "pct_of_full": 3.5
+   },
+   "duckdb-text": {
+    "rows": 7200,
+    "files": 7,
+    "bytes": 312956,
+    "error": null,
+    "verdict": "PRUNED",
+    "pct_of_full": 3.5
+   },
+   "pyarrow": {
+    "rows": 7200,
+    "files": 7,
+    "bytes": 458965,
+    "error": null,
+    "verdict": "PRUNED",
+    "pct_of_full": 3.6
+   },
+   "pandas": {
+    "rows": 7200,
+    "files": 7,
+    "bytes": 458965,
+    "error": null,
+    "verdict": "PRUNED",
+    "pct_of_full": 3.6
+   }
+  },
+  "dt IN (SELECT d FROM promo_days)": {
+   "want_rows": 7200,
+   "need_files": 6,
+   "duckdb": {
+    "rows": 7200,
+    "files": 7,
+    "bytes": 312956,
+    "error": null,
+    "verdict": "PRUNED",
+    "pct_of_full": 3.5
+   },
+   "duckdb-text": {
+    "rows": null,
+    "files": 1,
+    "bytes": 16384,
+    "error": "BinderException: Binder Error: Cannot compare values of type VARCHAR and DATE in IN/ANY/ALL clause - an exp",
+    "verdict": "REFUSED",
+    "pct_of_full": 0.2
+   },
+   "pyarrow": null,
+   "pandas": null
+  },
+  "JOIN promo_days ON dt": {
+   "want_rows": 7200,
+   "need_files": 6,
+   "duckdb": {
+    "rows": 7200,
+    "files": 7,
+    "bytes": 312956,
+    "error": null,
+    "verdict": "PRUNED",
+    "pct_of_full": 3.5
+   },
+   "duckdb-text": {
+    "rows": 7200,
+    "files": 180,
+    "bytes": 8898320,
+    "error": null,
+    "verdict": "SCANNED",
+    "pct_of_full": 100.0
+   },
+   "pyarrow": null,
+   "pandas": null
+  },
+  "dt = (SELECT max(d) FROM promo_days)": {
+   "want_rows": 2400,
+   "need_files": 2,
+   "duckdb": {
+    "rows": 2400,
+    "files": 3,
+    "bytes": 115249,
+    "error": null,
+    "verdict": "PRUNED",
+    "pct_of_full": 1.3
+   },
+   "duckdb-text": {
+    "rows": 2400,
+    "files": 180,
+    "bytes": 8898320,
+    "error": null,
+    "verdict": "SCANNED",
+    "pct_of_full": 100.0
+   },
+   "pyarrow": null,
+   "pandas": null
+  },
+  "lower(region) = 'eu' AND dt = ...": {
+   "want_rows": 1200,
+   "need_files": 1,
+   "duckdb": {
+    "rows": 1200,
+    "files": 2,
+    "bytes": 65852,
+    "error": null,
+    "verdict": "PRUNED",
+    "pct_of_full": 0.7
+   },
+   "duckdb-text": {
+    "rows": 1200,
+    "files": 2,
+    "bytes": 65852,
+    "error": null,
+    "verdict": "PRUNED",
+    "pct_of_full": 0.7
+   },
+   "pyarrow": {
+    "rows": 1200,
+    "files": 2,
+    "bytes": 107227,
+    "error": null,
+    "verdict": "PRUNED",
+    "pct_of_full": 0.8
+   },
+   "pandas": null
+  },
+  "customer_id = 1234 (unsorted column)": {
+   "want_rows": 37,
+   "need_files": 33,
+   "duckdb": {
+    "rows": 37,
+    "files": 180,
+    "bytes": 8898320,
+    "error": null,
+    "verdict": "SCANNED",
+    "pct_of_full": 100.0
+   },
+   "duckdb-text": {
+    "rows": 37,
+    "files": 180,
+    "bytes": 8898320,
+    "error": null,
+    "verdict": "SCANNED",
+    "pct_of_full": 100.0
+   },
+   "pyarrow": {
+    "rows": 37,
+    "files": 180,
+    "bytes": 12704505,
+    "error": null,
+    "verdict": "SCANNED",
+    "pct_of_full": 100.0
+   },
+   "pandas": {
+    "rows": 37,
+    "files": 180,
+    "bytes": 12704505,
+    "error": null,
+    "verdict": "SCANNED",
+    "pct_of_full": 100.0
+   }
+  }
+ },
+ "tally": {
+  "duckdb": {
+   "PRUNED": 14,
+   "SCANNED": 3,
+   "WRONG": 0,
+   "REFUSED": 0,
+   "n/a": 0
+  },
+  "duckdb-text": {
+   "PRUNED": 8,
+   "SCANNED": 5,
+   "WRONG": 1,
+   "REFUSED": 3,
+   "n/a": 0
+  },
+  "pyarrow": {
+   "PRUNED": 7,
+   "SCANNED": 3,
+   "WRONG": 1,
+   "REFUSED": 1,
+   "n/a": 5
+  },
+  "pandas": {
+   "PRUNED": 4,
+   "SCANNED": 3,
+   "WRONG": 1,
+   "REFUSED": 1,
+   "n/a": 8
+  }
+ },
+ "pairs": [
+  [
+   "timestamp filter vs the same plus dt",
+   "duckdb",
+   3,
+   180,
+   26.2
+  ],
+  [
+   "timestamp filter vs the same plus dt",
+   "pyarrow",
+   3,
+   180,
+   37.9
+  ],
+  [
+   "join on dt: typed DATE vs left as text",
+   "duckdb",
+   7,
+   180,
+   28.4
+  ],
+  [
+   "scalar subquery: typed DATE vs left as text",
+   "duckdb",
+   3,
+   180,
+   77.2
+  ]
+ ],
+ "wrong": [
+  [
+   "dt >= '2026-3-1' (no zero pad)",
+   "duckdb-text",
+   0,
+   74400
+  ],
+  [
+   "dt >= '2026-3-1' (no zero pad)",
+   "pyarrow",
+   0,
+   74400
+  ],
+  [
+   "dt >= '2026-3-1' (no zero pad)",
+   "pandas",
+   0,
+   74400
+  ]
+ ],
+ "seeds": {
+  "n": 30,
+  "distinct_grids": 1,
+  "duckdb_ts_pct_min": 33.9,
+  "duckdb_ts_pct_max": 33.9
+ },
+ "total_files": 180,
+ "full_scan_bytes": {
+  "duckdb": 8898320,
+  "duckdb-text": 8898320,
+  "pyarrow": 12704505,
+  "pandas": 12704505
+ }
+}
