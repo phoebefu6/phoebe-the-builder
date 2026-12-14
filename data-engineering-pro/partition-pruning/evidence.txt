@@ -1,0 +1,53 @@
+partition-pruning evidence (seed 229, fictional events)
+
+table: 90 days x 2 regions = 180 files, 1200 rows each, row groups of 200; full scan bytes {'duckdb': 8898320, 'duckdb-text': 8898320, 'pyarrow': 12704505, 'pandas': 12704505}
+
+1. Every query, every reader (verdict, files opened, bytes as % of that reader's full scan)
+query                                        want need  duckdb                  duckdb-text             pyarrow                 pandas                  
+dt = '2026-03-04'                            2400    2  PRUNED 3f 1.3%          PRUNED 3f 1.3%          PRUNED 3f 1.4%          PRUNED 3f 1.4%          
+dt = DATE '2026-03-04'                       2400    2  PRUNED 3f 1.3%          PRUNED 3f 1.3%          REFUSED                 REFUSED                 
+dt >= '2026-3-1' (no zero pad)              74400   62  PRUNED 63f 34.6%        WRONG 1f 0.2%           WRONG 1f 0.3%           WRONG 1f 0.3%           
+dt BETWEEN 1 and 7 March                    16800   14  PRUNED 15f 8.0%         PRUNED 15f 8.0%         PRUNED 15f 8.0%         PRUNED 15f 8.0%         
+CAST(dt AS VARCHAR) = ...                    2400    2  PRUNED 3f 1.3%          PRUNED 3f 1.3%          PRUNED 3f 1.4%          -                       
+month of dt = March (function)              74400   62  PRUNED 63f 34.6%        REFUSED                 PRUNED 63f 34.6%        -                       
+dt + 1 day = 5 March (arithmetic)            2400    2  PRUNED 3f 1.3%          REFUSED                 -                       -                       
+py_udf(dt) = ... (Python UDF)                2400    2  PRUNED 3f 1.3%          PRUNED 3f 1.3%          -                       -                       
+dt = ... OR amount > 400                     2515   94  SCANNED 180f 100.0%     SCANNED 180f 100.0%     SCANNED 180f 58.0%      SCANNED 180f 58.0%      
+event_ts within the day (no dt)              2400    2  SCANNED 180f 33.9%      SCANNED 180f 33.9%      SCANNED 180f 53.0%      SCANNED 180f 53.0%      
+event_ts within the day AND dt = ...         2400    2  PRUNED 3f 1.3%          PRUNED 3f 1.3%          PRUNED 3f 1.4%          PRUNED 3f 1.4%          
+dt IN (literal list)                         7200    6  PRUNED 7f 3.5%          PRUNED 7f 3.5%          PRUNED 7f 3.6%          PRUNED 7f 3.6%          
+dt IN (SELECT d FROM promo_days)             7200    6  PRUNED 7f 3.5%          REFUSED                 -                       -                       
+JOIN promo_days ON dt                        7200    6  PRUNED 7f 3.5%          SCANNED 180f 100.0%     -                       -                       
+dt = (SELECT max(d) FROM promo_days)         2400    2  PRUNED 3f 1.3%          SCANNED 180f 100.0%     -                       -                       
+lower(region) = 'eu' AND dt = ...            1200    1  PRUNED 2f 0.7%          PRUNED 2f 0.7%          PRUNED 2f 0.8%          -                       
+customer_id = 1234 (unsorted column)           37   33  SCANNED 180f 100.0%     SCANNED 180f 100.0%     SCANNED 180f 100.0%     SCANNED 180f 100.0%     
+
+2. Same rows, different cost
+timestamp filter vs the same plus dt (duckdb): 3 files -> 180 files, 26.2x the bytes
+timestamp filter vs the same plus dt (pyarrow): 3 files -> 180 files, 37.9x the bytes
+join on dt: typed DATE vs left as text (duckdb): 7 files -> 180 files, 28.4x the bytes
+scalar subquery: typed DATE vs left as text (duckdb): 3 files -> 180 files, 77.2x the bytes
+
+3. No error, wrong rows
+dt >= '2026-3-1' (no zero pad) | duckdb-text: 0 rows, want 74400
+dt >= '2026-3-1' (no zero pad) | pyarrow: 0 rows, want 74400
+dt >= '2026-3-1' (no zero pad) | pandas: 0 rows, want 74400
+
+4. Per reader
+duckdb: PRUNED 14, SCANNED 3, WRONG 0, REFUSED 0, n/a 0
+duckdb-text: PRUNED 8, SCANNED 5, WRONG 1, REFUSED 3, n/a 0
+pyarrow: PRUNED 7, SCANNED 3, WRONG 1, REFUSED 1, n/a 5
+pandas: PRUNED 4, SCANNED 3, WRONG 1, REFUSED 1, n/a 8
+
+5. Over seeds
+30 seeds, distinct verdict-and-file-count grids: 1
+duckdb timestamp filter without dt reads 33.9-33.9% of a full scan
+
+Refusals
+dt = DATE '2026-03-04' | pyarrow: ArrowNotImplementedError: Function 'equal' has no kernel matching input types (string, date32[day])
+dt = DATE '2026-03-04' | pandas: ArrowNotImplementedError: Function 'equal' has no kernel matching input types (string, date32[day])
+month of dt = March (function) | duckdb-text: BinderException: Binder Error: Could not choose a best candidate function for the function call "strftime(V
+dt + 1 day = 5 March (arithmetic) | duckdb-text: BinderException: Binder Error: No function matches the given name and argument types '+(VARCHAR, INTERVAL)'
+dt IN (SELECT d FROM promo_days) | duckdb-text: BinderException: Binder Error: Cannot compare values of type VARCHAR and DATE in IN/ANY/ALL clause - an exp
+
+python 3.11.11, duckdb 1.5.3, pyarrow 14.0.2, pandas 2.1.4
