@@ -1,0 +1,63 @@
+small-files-problem evidence (seed 230, fictional events)
+
+table: 1,000,000 events, one day, written in arrival order as 1 to 4,096 Parquet files; rows wanted: one hour 41,605, customer 1234 16
+
+1. Counted reads (duckdb | pyarrow): files opened, read calls, MB read; every answer checked
+layout                query                                             duckdb                     pyarrow
+1 file, 1 row group   SUM(amount) (one column)         1f      2c    2.11MB    ok     1f      3c    2.22MB    ok
+1 file, 1 row group   one hour by event_ts             1f      4c   14.77MB    ok     1f      3c   14.88MB    ok
+1 file, 1 row group   customer_id = 1234               1f      4c   14.77MB    ok     1f      3c   14.88MB    ok
+1 file, 8 row groups  SUM(amount) (one column)         1f      9c    2.78MB    ok     1f     10c    2.88MB    ok
+1 file, 8 row groups  one hour by event_ts             1f      4c    2.59MB    ok     1f      3c    2.69MB    ok
+1 file, 8 row groups  customer_id = 1234               1f     23c   18.37MB    ok     1f      3c   20.58MB    ok
+8 files               SUM(amount) (one column)         8f     16c    2.88MB    ok     8f     17c    3.34MB    ok
+8 files               one hour by event_ts             8f     11c    2.69MB    ok     8f     10c    3.15MB    ok
+8 files               customer_id = 1234               8f     30c   18.47MB    ok     8f     17c   21.04MB    ok
+64 files              SUM(amount) (one column)        64f    128c    5.94MB    ok    64f    129c    9.15MB    ok
+64 files              one hour by event_ts            64f     73c    2.16MB    ok    64f     68c    5.37MB    ok
+64 files              customer_id = 1234              64f    160c   11.06MB    ok    64f    129c   28.01MB    ok
+512 files             SUM(amount) (one column)       512f   1024c   14.36MB    ok   512f   1025c   31.32MB    ok
+512 files             one hour by event_ts           512f    534c    9.45MB    ok   512f    535c   26.41MB    ok
+512 files             customer_id = 1234             512f   1024c   33.06MB    ok   512f   1025c   50.02MB    ok
+4,096 files           SUM(amount) (one column)      4096f   8192c   39.01MB    ok  4096f   8193c   39.02MB    ok
+4,096 files           one hour by event_ts          4096f   4267c   33.59MB    ok  4096f   4268c   33.60MB    ok
+4,096 files           customer_id = 1234            4096f   8182c   59.82MB    ok  4096f   8183c   59.82MB    ok
+
+2. Read calls per file and bytes on disk
+1 file, 1 row group     14.75 MB on disk (0.72x of 8 files), 2.00 duckdb read calls per file for SUM(amount) (one column)
+1 file, 8 row groups    20.46 MB on disk (1.00x of 8 files), 9.00 duckdb read calls per file for SUM(amount) (one column)
+8 files                 20.46 MB on disk (1.00x of 8 files), 2.00 duckdb read calls per file for SUM(amount) (one column)
+64 files                23.83 MB on disk (1.16x of 8 files), 2.00 duckdb read calls per file for SUM(amount) (one column)
+512 files               25.31 MB on disk (1.24x of 8 files), 2.00 duckdb read calls per file for SUM(amount) (one column)
+4,096 files             32.44 MB on disk (1.59x of 8 files), 2.00 duckdb read calls per file for SUM(amount) (one column)
+
+3. Remote model (assumed: $0.0004/1k GET, 30 ms first byte, 16 in flight, 200 MB/s), duckdb, SUM(amount) (one column)
+1 file, 1 row group    $0.000006 per query, 0.071 s per query, $4.23 a year at 2,000 queries a day
+1 file, 8 row groups   $0.000009 per query, 0.074 s per query, $6.28 a year at 2,000 queries a day
+8 files                $0.000011 per query, 0.074 s per query, $8.32 a year at 2,000 queries a day
+64 files               $0.000056 per query, 0.300 s per query, $41.03 a year at 2,000 queries a day
+512 files              $0.000415 per query, 2.022 s per query, $302.66 a year at 2,000 queries a day
+4,096 files            $0.003302 per query, 15.705 s per query, $2,410.31 a year at 2,000 queries a day
+extrapolated to 2,000,000 files at the measured 2.00 calls per file: $1.61 and 2.1 h per full query before a byte of data is streamed
+
+4. Compaction break-even (4,096 files -> 8 files)
+compaction requests: $0.003317; saves $0.003290 and 15.631 s per full query; pays back after 2 queries
+compaction reads every file once (8192 calls), the same calls as one full query (8192)
+
+5. Over-compaction: one file, one row group vs eight row groups (duckdb MB read)
+SUM(amount) (one column)        2.11 MB vs    2.78 MB (0.8x)
+one hour by event_ts           14.77 MB vs    2.59 MB (5.7x)
+customer_id = 1234             14.77 MB vs   18.37 MB (0.8x)
+one hour by event_ts: 8 files 2.69 MB, 4,096 files 33.59 MB, 1 file 1 row group 14.77 MB
+10 seeds: distinct full-scan files-and-calls grids 1, wrong answers 0, one hour by event_ts 4,096 vs 8 files 6.4-12.5x the bytes
+
+6. Local wall time, median of 5, SSD (not reproducible to the character; never asserted)
+1 file, 1 row group   SUM(amount) duckdb    8.1 ms pyarrow    3.3 ms  one duckdb   30.4 ms pyarrow   13.5 ms  customer_id duckdb   19.3 ms pyarrow   11.8 ms
+1 file, 8 row groups  SUM(amount) duckdb    6.8 ms pyarrow    1.1 ms  one duckdb   21.2 ms pyarrow    3.0 ms  customer_id duckdb   10.9 ms pyarrow   11.0 ms
+8 files               SUM(amount) duckdb    6.8 ms pyarrow    1.5 ms  one duckdb   20.1 ms pyarrow    2.6 ms  customer_id duckdb   10.8 ms pyarrow    7.5 ms
+64 files              SUM(amount) duckdb    9.3 ms pyarrow    6.1 ms  one duckdb   20.1 ms pyarrow    6.4 ms  customer_id duckdb   10.7 ms pyarrow   12.3 ms
+512 files             SUM(amount) duckdb   25.9 ms pyarrow   36.5 ms  one duckdb   56.9 ms pyarrow   34.7 ms  customer_id duckdb   27.8 ms pyarrow   57.9 ms
+4,096 files           SUM(amount) duckdb  164.0 ms pyarrow  319.9 ms  one duckdb  185.1 ms pyarrow  292.3 ms  customer_id duckdb  197.8 ms pyarrow  456.3 ms
+compaction 4,096 files -> 8 files: 0.57 s
+
+python 3.11.11, duckdb 1.5.3, pyarrow 14.0.2
