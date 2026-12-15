@@ -228,6 +228,7 @@ TASK_OF = {
     "watermark-lateness": "trust",
     "schema-evolution-compat": "trust",
     "partition-pruning": "trust",
+    "small-files-problem": "decide",
     "prompt-linter": "evaluate", "prompt-registry": "evaluate",
     "fewshot-selector": "evaluate", "llm-router": "evaluate",
     "llm-cost-tracker": "evaluate", "token-cost-estimator": "evaluate",
