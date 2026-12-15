@@ -1,0 +1,546 @@
+{
+ "layouts": {
+  "1 file, 1 row group": {
+   "files": 1,
+   "bytes_on_disk": 14753012,
+   "q": {
+    "SUM(amount) (one column)": {
+     "duckdb": {
+      "rows": 1,
+      "files": 1,
+      "calls": 2,
+      "bytes": 2107720,
+      "ok": true,
+      "remote": {
+       "usd": 5.8e-06,
+       "secs": 0.071
+      },
+      "wall_s": 0.0081
+     },
+     "pyarrow": {
+      "rows": 1,
+      "files": 1,
+      "calls": 3,
+      "bytes": 2222408,
+      "ok": true,
+      "remote": {
+       "usd": 6.200000000000001e-06,
+       "secs": 0.071
+      },
+      "wall_s": 0.0033
+     }
+    },
+    "one hour by event_ts": {
+     "duckdb": {
+      "rows": 41605,
+      "files": 1,
+      "calls": 4,
+      "bytes": 14767862,
+      "ok": true,
+      "remote": {
+       "usd": 6.6e-06,
+       "secs": 0.134
+      },
+      "wall_s": 0.0304
+     },
+     "pyarrow": {
+      "rows": 41605,
+      "files": 1,
+      "calls": 3,
+      "bytes": 14882784,
+      "ok": true,
+      "remote": {
+       "usd": 6.200000000000001e-06,
+       "secs": 0.134
+      },
+      "wall_s": 0.0135
+     }
+    },
+    "customer_id = 1234": {
+     "duckdb": {
+      "rows": 16,
+      "files": 1,
+      "calls": 4,
+      "bytes": 14767866,
+      "ok": true,
+      "remote": {
+       "usd": 6.6e-06,
+       "secs": 0.134
+      },
+      "wall_s": 0.0193
+     },
+     "pyarrow": {
+      "rows": 16,
+      "files": 1,
+      "calls": 3,
+      "bytes": 14882784,
+      "ok": true,
+      "remote": {
+       "usd": 6.200000000000001e-06,
+       "secs": 0.134
+      },
+      "wall_s": 0.0118
+     }
+    }
+   }
+  },
+  "1 file, 8 row groups": {
+   "files": 1,
+   "bytes_on_disk": 20458124,
+   "q": {
+    "SUM(amount) (one column)": {
+     "duckdb": {
+      "rows": 1,
+      "files": 1,
+      "calls": 9,
+      "bytes": 2781873,
+      "ok": true,
+      "remote": {
+       "usd": 8.6e-06,
+       "secs": 0.074
+      },
+      "wall_s": 0.0068
+     },
+     "pyarrow": {
+      "rows": 1,
+      "files": 1,
+      "calls": 10,
+      "bytes": 2880177,
+      "ok": true,
+      "remote": {
+       "usd": 9e-06,
+       "secs": 0.074
+      },
+      "wall_s": 0.0011
+     }
+    },
+    "one hour by event_ts": {
+     "duckdb": {
+      "rows": 41605,
+      "files": 1,
+      "calls": 4,
+      "bytes": 2589606,
+      "ok": true,
+      "remote": {
+       "usd": 6.6e-06,
+       "secs": 0.073
+      },
+      "wall_s": 0.0212
+     },
+     "pyarrow": {
+      "rows": 41605,
+      "files": 1,
+      "calls": 3,
+      "bytes": 2688134,
+      "ok": true,
+      "remote": {
+       "usd": 6.200000000000001e-06,
+       "secs": 0.073
+      },
+      "wall_s": 0.003
+     }
+    },
+    "customer_id = 1234": {
+     "duckdb": {
+      "rows": 16,
+      "files": 1,
+      "calls": 23,
+      "bytes": 18373901,
+      "ok": true,
+      "remote": {
+       "usd": 1.42e-05,
+       "secs": 0.182
+      },
+      "wall_s": 0.0109
+     },
+     "pyarrow": {
+      "rows": 16,
+      "files": 1,
+      "calls": 3,
+      "bytes": 20584083,
+      "ok": true,
+      "remote": {
+       "usd": 6.200000000000001e-06,
+       "secs": 0.163
+      },
+      "wall_s": 0.011
+     }
+    }
+   }
+  },
+  "8 files": {
+   "files": 8,
+   "bytes_on_disk": 20462611,
+   "q": {
+    "SUM(amount) (one column)": {
+     "duckdb": {
+      "rows": 1,
+      "files": 8,
+      "calls": 16,
+      "bytes": 2880177,
+      "ok": true,
+      "remote": {
+       "usd": 1.1400000000000001e-05,
+       "secs": 0.074
+      },
+      "wall_s": 0.0068
+     },
+     "pyarrow": {
+      "rows": 1,
+      "files": 8,
+      "calls": 17,
+      "bytes": 3338929,
+      "ok": true,
+      "remote": {
+       "usd": 1.18e-05,
+       "secs": 0.107
+      },
+      "wall_s": 0.0015
+     }
+    },
+    "one hour by event_ts": {
+     "duckdb": {
+      "rows": 41605,
+      "files": 8,
+      "calls": 11,
+      "bytes": 2687905,
+      "ok": true,
+      "remote": {
+       "usd": 9.400000000000001e-06,
+       "secs": 0.073
+      },
+      "wall_s": 0.0201
+     },
+     "pyarrow": {
+      "rows": 41605,
+      "files": 8,
+      "calls": 10,
+      "bytes": 3146879,
+      "ok": true,
+      "remote": {
+       "usd": 9e-06,
+       "secs": 0.076
+      },
+      "wall_s": 0.0026
+     }
+    },
+    "customer_id = 1234": {
+     "duckdb": {
+      "rows": 16,
+      "files": 8,
+      "calls": 30,
+      "bytes": 18472205,
+      "ok": true,
+      "remote": {
+       "usd": 1.7e-05,
+       "secs": 0.182
+      },
+      "wall_s": 0.0108
+     },
+     "pyarrow": {
+      "rows": 16,
+      "files": 8,
+      "calls": 17,
+      "bytes": 21042219,
+      "ok": true,
+      "remote": {
+       "usd": 1.18e-05,
+       "secs": 0.195
+      },
+      "wall_s": 0.0075
+     }
+    }
+   }
+  },
+  "64 files": {
+   "files": 64,
+   "bytes_on_disk": 23834061,
+   "q": {
+    "SUM(amount) (one column)": {
+     "duckdb": {
+      "rows": 1,
+      "files": 64,
+      "calls": 128,
+      "bytes": 5939179,
+      "ok": true,
+      "remote": {
+       "usd": 5.6200000000000004e-05,
+       "secs": 0.3
+      },
+      "wall_s": 0.0093
+     },
+     "pyarrow": {
+      "rows": 1,
+      "files": 64,
+      "calls": 129,
+      "bytes": 9150443,
+      "ok": true,
+      "remote": {
+       "usd": 5.66e-05,
+       "secs": 0.346
+      },
+      "wall_s": 0.0061
+     }
+    },
+    "one hour by event_ts": {
+     "duckdb": {
+      "rows": 41605,
+      "files": 64,
+      "calls": 73,
+      "bytes": 2161416,
+      "ok": true,
+      "remote": {
+       "usd": 3.4200000000000005e-05,
+       "secs": 0.191
+      },
+      "wall_s": 0.0201
+     },
+     "pyarrow": {
+      "rows": 41605,
+      "files": 64,
+      "calls": 68,
+      "bytes": 5373331,
+      "ok": true,
+      "remote": {
+       "usd": 3.2200000000000003e-05,
+       "secs": 0.207
+      },
+      "wall_s": 0.0064
+     }
+    },
+    "customer_id = 1234": {
+     "duckdb": {
+      "rows": 16,
+      "files": 64,
+      "calls": 160,
+      "bytes": 11056409,
+      "ok": true,
+      "remote": {
+       "usd": 6.9e-05,
+       "secs": 0.385
+      },
+      "wall_s": 0.0107
+     },
+     "pyarrow": {
+      "rows": 16,
+      "files": 64,
+      "calls": 129,
+      "bytes": 28013517,
+      "ok": true,
+      "remote": {
+       "usd": 5.66e-05,
+       "secs": 0.44
+      },
+      "wall_s": 0.0123
+     }
+    }
+   }
+  },
+  "512 files": {
+   "files": 512,
+   "bytes_on_disk": 25305317,
+   "q": {
+    "SUM(amount) (one column)": {
+     "duckdb": {
+      "rows": 1,
+      "files": 512,
+      "calls": 1024,
+      "bytes": 14357713,
+      "ok": true,
+      "remote": {
+       "usd": 0.00041460000000000005,
+       "secs": 2.022
+      },
+      "wall_s": 0.0259
+     },
+     "pyarrow": {
+      "rows": 1,
+      "files": 512,
+      "calls": 1025,
+      "bytes": 31323867,
+      "ok": true,
+      "remote": {
+       "usd": 0.00041500000000000006,
+       "secs": 2.137
+      },
+      "wall_s": 0.0365
+     }
+    },
+    "one hour by event_ts": {
+     "duckdb": {
+      "rows": 41605,
+      "files": 512,
+      "calls": 534,
+      "bytes": 9448710,
+      "ok": true,
+      "remote": {
+       "usd": 0.00021860000000000003,
+       "secs": 1.097
+      },
+      "wall_s": 0.0569
+     },
+     "pyarrow": {
+      "rows": 41605,
+      "files": 512,
+      "calls": 535,
+      "bytes": 26414864,
+      "ok": true,
+      "remote": {
+       "usd": 0.00021900000000000004,
+       "secs": 1.182
+      },
+      "wall_s": 0.0347
+     }
+    },
+    "customer_id = 1234": {
+     "duckdb": {
+      "rows": 16,
+      "files": 512,
+      "calls": 1024,
+      "bytes": 33055461,
+      "ok": true,
+      "remote": {
+       "usd": 0.00041460000000000005,
+       "secs": 2.115
+      },
+      "wall_s": 0.0278
+     },
+     "pyarrow": {
+      "rows": 16,
+      "files": 512,
+      "calls": 1025,
+      "bytes": 50021615,
+      "ok": true,
+      "remote": {
+       "usd": 0.00041500000000000006,
+       "secs": 2.23
+      },
+      "wall_s": 0.0579
+     }
+    }
+   }
+  },
+  "4,096 files": {
+   "files": 4096,
+   "bytes_on_disk": 32443637,
+   "q": {
+    "SUM(amount) (one column)": {
+     "duckdb": {
+      "rows": 1,
+      "files": 4096,
+      "calls": 8192,
+      "bytes": 39007383,
+      "ok": true,
+      "remote": {
+       "usd": 0.0033018,
+       "secs": 15.705
+      },
+      "wall_s": 0.164
+     },
+     "pyarrow": {
+      "rows": 1,
+      "files": 4096,
+      "calls": 8193,
+      "bytes": 39015286,
+      "ok": true,
+      "remote": {
+       "usd": 0.0033022,
+       "secs": 15.735
+      },
+      "wall_s": 0.3199
+     }
+    },
+    "one hour by event_ts": {
+     "duckdb": {
+      "rows": 41605,
+      "files": 4096,
+      "calls": 4267,
+      "bytes": 33589382,
+      "ok": true,
+      "remote": {
+       "usd": 0.0017318000000000001,
+       "secs": 8.328
+      },
+      "wall_s": 0.1851
+     },
+     "pyarrow": {
+      "rows": 41605,
+      "files": 4096,
+      "calls": 4268,
+      "bytes": 33597285,
+      "ok": true,
+      "remote": {
+       "usd": 0.0017322000000000001,
+       "secs": 8.328
+      },
+      "wall_s": 0.2923
+     }
+    },
+    "customer_id = 1234": {
+     "duckdb": {
+      "rows": 16,
+      "files": 4096,
+      "calls": 8182,
+      "bytes": 59815155,
+      "ok": true,
+      "remote": {
+       "usd": 0.0032978,
+       "secs": 15.809
+      },
+      "wall_s": 0.1978
+     },
+     "pyarrow": {
+      "rows": 16,
+      "files": 4096,
+      "calls": 8183,
+      "bytes": 59823058,
+      "ok": true,
+      "remote": {
+       "usd": 0.0032982,
+       "secs": 15.809
+      },
+      "wall_s": 0.4563
+     }
+    }
+   }
+  }
+ },
+ "want": {
+  "SUM(amount) (one column)": 1,
+  "one hour by event_ts": 41605,
+  "customer_id = 1234": 16
+ },
+ "break_even": {
+  "compaction_usd": 0.003317,
+  "saved_per_query_usd": 0.0032904,
+  "queries": 2,
+  "saved_secs_per_query": 15.631
+ },
+ "two_million": {
+  "usd": 1.61,
+  "secs": 7560.0
+ },
+ "per_file_calls": 2.0,
+ "seeds": {
+  "n": 10,
+  "distinct_grids": 1,
+  "wrong_answers": 0,
+  "hour_ratio_min": 6.4,
+  "hour_ratio_max": 12.5
+ },
+ "compact_to_8": {
+  "secs": 0.57,
+  "bytes": 20575948,
+  "src_files": 4096,
+  "dst_files": 8
+ },
+ "assumptions": {
+  "get_usd_per_1k": 0.0004,
+  "put_usd_per_1k": 0.005,
+  "list_keys_per_call": 1000,
+  "first_byte_ms": 30.0,
+  "parallel_requests": 16,
+  "throughput_mb_s": 200.0,
+  "queries_per_day": 2000
+ }
+}
