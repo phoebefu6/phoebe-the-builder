@@ -3218,5 +3218,19 @@
     "product_slug": "data-engineering-pro",
     "repo_url": "https://github.com/phoebefu6/phoebe-the-builder/tree/main/data-engineering-pro/small-files-problem",
     "colab_url": "https://colab.research.google.com/github/phoebefu6/phoebe-the-builder/blob/main/data-engineering-pro/small-files-problem/demo.ipynb"
+  },
+  {
+    "day": 231,
+    "slug": "query-cost-guard",
+    "name": "One Query Scanned Four Terabytes - Seven Pre-Flight Guards Judge 21 Queries Before They Run, Scored Against Counted Bytes: Banning SELECT * Lets $109.89 of $144.59 Over-Budget Spend Through, an AND/OR Without Brackets Names dt and Still Reads $18.44, the Plan Plus Parquet Footers Misses Nothing at Five Budgets but Over-Calls a LIMIT 10 by 150.6x, and a Cross Join That Scans $0.03 Builds 19.7M Rows No Byte Budget Can See",
+    "task": "decide",
+    "task_title": "Choose, and be able to defend it",
+    "problem": "Someone ran one query and it read the whole four-terabyte table. The team banned SELECT the next day, and the bill did not move - because nobody had checked which queries the rule actually\u2026",
+    "status": "done",
+    "date": "2026-12-16",
+    "product_line": "Data Engineering Pro",
+    "product_slug": "data-engineering-pro",
+    "repo_url": "https://github.com/phoebefu6/phoebe-the-builder/tree/main/data-engineering-pro/query-cost-guard",
+    "colab_url": "https://colab.research.google.com/github/phoebefu6/phoebe-the-builder/blob/main/data-engineering-pro/query-cost-guard/demo.ipynb"
   }
 ]
