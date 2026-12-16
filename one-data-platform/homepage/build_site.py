@@ -229,6 +229,7 @@ TASK_OF = {
     "schema-evolution-compat": "trust",
     "partition-pruning": "trust",
     "small-files-problem": "decide",
+    "query-cost-guard": "decide",
     "prompt-linter": "evaluate", "prompt-registry": "evaluate",
     "fewshot-selector": "evaluate", "llm-router": "evaluate",
     "llm-cost-tracker": "evaluate", "token-cost-estimator": "evaluate",
