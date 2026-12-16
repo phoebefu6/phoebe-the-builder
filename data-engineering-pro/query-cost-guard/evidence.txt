@@ -1,0 +1,77 @@
+query-cost-guard evidence (seed 231, fictional events)
+
+table: 600,757 events in 60 daily partitions, 89.3 MB on disk, payload 83.6% of it; scaled to 4 TB at $5 per TB, budget $2 a query
+
+1. What each query really read, and what three estimators said before it ran (USD at 4 TB)
+query                           actual   table  EXPLAIN    plan   verdict
+full export                      20.19   20.00    19.94   20.19   OVER BUDGET
+peek, LIMIT 10                    0.13   20.00    19.94   20.19   harmless
+top 10 by amount                  4.58   20.00    39.89   21.11   OVER BUDGET
+top 10 payloads                   5.88   20.00    19.94   16.94   OVER BUDGET
+total revenue                     0.92   20.00    19.94    0.92   harmless
+row count                         0.22   20.00    19.94    0.22   harmless
+one day, all columns              0.40   20.00     0.13    0.40   harmless
+one day, revenue                  0.02   20.00     0.13    0.02   harmless
+last 7 days by status             0.15   20.00     3.55    0.15   harmless
+dt filter that keeps it all      17.72   20.00    19.94   17.72   OVER BUDGET
+AND/OR without brackets          18.44   20.00    19.94   18.44   OVER BUDGET
+one day by event_ts, no dt        0.62   20.00     3.99   20.19   harmless
+one customer, all history         9.92   20.00     3.99   20.19   OVER BUDGET
+text search                      16.94   20.00     3.99   16.94   OVER BUDGET
+SELECT * in a CTE                 0.95   20.00    19.94    0.95   harmless
+promo days via join               0.58   20.00    19.94   16.94   harmless
+revenue by segment                1.60   20.00    20.61    1.60   harmless
+payload self-union x3            50.91   60.00    11.97   50.91   OVER BUDGET
+self-join on customer             1.74   40.00    39.89    1.74   RUNAWAY JOIN
+same-day repeat buyers            0.04   40.00     0.26    0.03   harmless
+one-day cross join                0.03   40.00     0.26    0.02   RUNAWAY JOIN
+
+2. Guard scoreboard (8 over budget worth $144.59, 2 runaway joins, 11 harmless)
+guard                      over missed  USD let through  runaway missed  harmless refused
+no SELECT *                          5           109.89               2                 4
+must filter dt                       2            36.16               1                 7
+must aggregate or LIMIT              4            78.31               2                 3
+table size                           0             0.00               0                11
+EXPLAIN rows x width                 0             0.00               1                 8
+plan + footers                       0             0.00               2                 3
+plan + footers + keys                0             0.00               0                 4
+
+3. Who each guard got wrong
+no SELECT *: passed ['top 10 payloads', 'dt filter that keeps it all', 'AND/OR without brackets', 'text search', 'payload self-union x3', 'self-join on customer', 'one-day cross join']
+    refused harmless ['peek, LIMIT 10', 'one day, all columns', 'one day by event_ts, no dt', 'SELECT * in a CTE']
+must filter dt: passed ['dt filter that keeps it all', 'AND/OR without brackets', 'one-day cross join']
+    refused harmless ['peek, LIMIT 10', 'total revenue', 'row count', 'one day by event_ts, no dt', 'SELECT * in a CTE', 'promo days via join', 'revenue by segment']
+must aggregate or LIMIT: passed ['top 10 by amount', 'top 10 payloads', 'text search', 'payload self-union x3', 'self-join on customer', 'one-day cross join']
+    refused harmless ['one day, all columns', 'one day by event_ts, no dt', 'promo days via join']
+table size: passed nothing bad
+    refused harmless ['peek, LIMIT 10', 'total revenue', 'row count', 'one day, all columns', 'one day, revenue', 'last 7 days by status', 'one day by event_ts, no dt', 'SELECT * in a CTE', 'promo days via join', 'revenue by segment', 'same-day repeat buyers']
+EXPLAIN rows x width: passed ['one-day cross join']
+    refused harmless ['peek, LIMIT 10', 'total revenue', 'row count', 'last 7 days by status', 'one day by event_ts, no dt', 'SELECT * in a CTE', 'promo days via join', 'revenue by segment']
+plan + footers: passed ['self-join on customer', 'one-day cross join']
+    refused harmless ['peek, LIMIT 10', 'one day by event_ts, no dt', 'promo days via join']
+plan + footers + keys: passed nothing bad
+    refused harmless ['peek, LIMIT 10', 'one day by event_ts, no dt', 'promo days via join', 'same-day repeat buyers']
+
+4. Where the plan estimate is loose (estimate / actual above 1.5x): all decided at run time
+peek, LIMIT 10                   150.6x  (estimated $20.19, read $0.13)
+one day by event_ts, no dt        32.8x  (estimated $20.19, read $0.62)
+promo days via join               29.5x  (estimated $16.94, read $0.58)
+top 10 by amount                   4.6x  (estimated $21.11, read $4.58)
+top 10 payloads                    2.9x  (estimated $16.94, read $5.88)
+one customer, all history          2.0x  (estimated $20.19, read $9.92)
+
+5. Runaway joins: rows, not bytes
+self-join on customer          $ 1.74 scanned, 1,201,514 rows in, peak 18,659,541 rows (15.5x); planner expected a peak of 599,040
+one-day cross join             $ 0.03 scanned,     8,870 rows in, peak 19,669,225 rows (2217.5x); planner expected a peak of 15,069,924
+same-day repeat buyers         $ 0.04 scanned,    23,816 rows in, peak     19,026 rows (0.8x); planner expected a peak of 3,882
+revenue by segment             $ 1.60 scanned,   620,757 rows in, peak    600,757 rows (1.0x); planner expected a peak of 599,040
+
+6. Budget sweep and seeds (plan + footers)
+budget $ 0.5: 14 queries over, 0 missed, 1 refused that came in under
+budget $   1: 10 queries over, 0 missed, 3 refused that came in under
+budget $   2:  8 queries over, 0 missed, 3 refused that came in under
+budget $   5:  7 queries over, 0 missed, 4 refused that came in under
+budget $  10:  5 queries over, 0 missed, 6 refused that came in under
+10 seeds: 1 distinct verdict grid, 0 over-budget queries missed, estimate never below actual by more than $0.007
+
+python 3.11.11, duckdb 1.5.3, sqlglot 30.14.0

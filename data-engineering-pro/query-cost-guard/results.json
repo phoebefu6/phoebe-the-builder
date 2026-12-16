@@ -1,0 +1,675 @@
+{
+ "seed": 231,
+ "q": {
+  "full export": {
+   "est": {
+    "table size": 20.0,
+    "EXPLAIN rows x width": 19.942838785066176,
+    "plan + footers": 20.18799148344617
+   },
+   "refuse": {
+    "no SELECT *": true,
+    "must filter dt": true,
+    "must aggregate or LIMIT": true,
+    "table size": true,
+    "EXPLAIN rows x width": true,
+    "plan + footers": true,
+    "plan + footers + keys": true
+   },
+   "plan_peak_rows": 599040,
+   "bytes": 90134339,
+   "peak_rows": 600757,
+   "scan_rows": 600757,
+   "usd": 20.194728710335028,
+   "ratio": 1.0,
+   "over": true,
+   "explodes": false
+  },
+  "peek, LIMIT 10": {
+   "est": {
+    "table size": 20.0,
+    "EXPLAIN rows x width": 19.942838785066176,
+    "plan + footers": 20.18799148344617
+   },
+   "refuse": {
+    "no SELECT *": true,
+    "must filter dt": true,
+    "must aggregate or LIMIT": false,
+    "table size": true,
+    "EXPLAIN rows x width": true,
+    "plan + footers": true,
+    "plan + footers + keys": true
+   },
+   "plan_peak_rows": 599040,
+   "bytes": 598382,
+   "peak_rows": 2048,
+   "scan_rows": 2048,
+   "usd": 0.13406835052229862,
+   "ratio": 1.0,
+   "over": false,
+   "explodes": false
+  },
+  "top 10 by amount": {
+   "est": {
+    "table size": 20.0,
+    "EXPLAIN rows x width": 39.88567757013235,
+    "plan + footers": 21.108405341413285
+   },
+   "refuse": {
+    "no SELECT *": true,
+    "must filter dt": true,
+    "must aggregate or LIMIT": false,
+    "table size": true,
+    "EXPLAIN rows x width": true,
+    "plan + footers": true,
+    "plan + footers + keys": true
+   },
+   "plan_peak_rows": 599040,
+   "bytes": 20443398,
+   "peak_rows": 600757,
+   "scan_rows": 660041,
+   "usd": 4.5803728202567235,
+   "ratio": 0.9101813372199605,
+   "over": true,
+   "explodes": false
+  },
+  "top 10 payloads": {
+   "est": {
+    "table size": 20.0,
+    "EXPLAIN rows x width": 19.942838785066176,
+    "plan + footers": 16.944707711113537
+   },
+   "refuse": {
+    "no SELECT *": false,
+    "must filter dt": true,
+    "must aggregate or LIMIT": false,
+    "table size": true,
+    "EXPLAIN rows x width": true,
+    "plan + footers": true,
+    "plan + footers + keys": true
+   },
+   "plan_peak_rows": 599040,
+   "bytes": 26234127,
+   "peak_rows": 202978,
+   "scan_rows": 202978,
+   "usd": 5.877794008313249,
+   "ratio": 1.0,
+   "over": true,
+   "explodes": false
+  },
+  "total revenue": {
+   "est": {
+    "table size": 20.0,
+    "EXPLAIN rows x width": 19.942838785066176,
+    "plan + footers": 0.9204138579671135
+   },
+   "refuse": {
+    "no SELECT *": false,
+    "must filter dt": true,
+    "must aggregate or LIMIT": false,
+    "table size": true,
+    "EXPLAIN rows x width": true,
+    "plan + footers": false,
+    "plan + footers + keys": false
+   },
+   "plan_peak_rows": 599040,
+   "bytes": 4108047,
+   "peak_rows": 600757,
+   "scan_rows": 600757,
+   "usd": 0.9204138579671135,
+   "ratio": 1.0,
+   "over": false,
+   "explodes": false
+  },
+  "row count": {
+   "est": {
+    "table size": 20.0,
+    "EXPLAIN rows x width": 19.942838785066176,
+    "plan + footers": 0.22025153045619764
+   },
+   "refuse": {
+    "no SELECT *": false,
+    "must filter dt": true,
+    "must aggregate or LIMIT": false,
+    "table size": true,
+    "EXPLAIN rows x width": true,
+    "plan + footers": false,
+    "plan + footers + keys": false
+   },
+   "plan_peak_rows": 599040,
+   "bytes": 983040,
+   "peak_rows": 600757,
+   "scan_rows": 600757,
+   "usd": 0.22025153045619764,
+   "ratio": 1.0,
+   "over": false,
+   "explodes": false
+  },
+  "one day, all columns": {
+   "est": {
+    "table size": 20.0,
+    "EXPLAIN rows x width": 0.12923694605306305,
+    "plan + footers": 0.39971315141864777
+   },
+   "refuse": {
+    "no SELECT *": true,
+    "must filter dt": false,
+    "must aggregate or LIMIT": true,
+    "table size": true,
+    "EXPLAIN rows x width": false,
+    "plan + footers": false,
+    "plan + footers + keys": false
+   },
+   "plan_peak_rows": 3882,
+   "bytes": 1800911,
+   "peak_rows": 11908,
+   "scan_rows": 11908,
+   "usd": 0.40349670813537736,
+   "ratio": 1.0,
+   "over": false,
+   "explodes": false
+  },
+  "one day, revenue": {
+   "est": {
+    "table size": 20.0,
+    "EXPLAIN rows x width": 0.12923694605306305,
+    "plan + footers": 0.017515669653802655
+   },
+   "refuse": {
+    "no SELECT *": false,
+    "must filter dt": false,
+    "must aggregate or LIMIT": false,
+    "table size": true,
+    "EXPLAIN rows x width": false,
+    "plan + footers": false,
+    "plan + footers + keys": false
+   },
+   "plan_peak_rows": 3882,
+   "bytes": 94561,
+   "peak_rows": 11908,
+   "scan_rows": 11908,
+   "usd": 0.02118652849473928,
+   "ratio": 1.0,
+   "over": false,
+   "explodes": false
+  },
+  "last 7 days by status": {
+   "est": {
+    "table size": 20.0,
+    "EXPLAIN rows x width": 3.5498878914436287,
+    "plan + footers": 0.1483469249286738
+   },
+   "refuse": {
+    "no SELECT *": false,
+    "must filter dt": false,
+    "must aggregate or LIMIT": false,
+    "table size": true,
+    "EXPLAIN rows x width": true,
+    "plan + footers": false,
+    "plan + footers + keys": false
+   },
+   "plan_peak_rows": 106631,
+   "bytes": 679230,
+   "peak_rows": 107693,
+   "scan_rows": 107693,
+   "usd": 0.1521824615801627,
+   "ratio": 1.0,
+   "over": false,
+   "explodes": false
+  },
+  "dt filter that keeps it all": {
+   "est": {
+    "table size": 20.0,
+    "EXPLAIN rows x width": 19.942838785066176,
+    "plan + footers": 17.716901457268676
+   },
+   "refuse": {
+    "no SELECT *": false,
+    "must filter dt": false,
+    "must aggregate or LIMIT": true,
+    "table size": true,
+    "EXPLAIN rows x width": true,
+    "plan + footers": true,
+    "plan + footers + keys": true
+   },
+   "plan_peak_rows": 599040,
+   "bytes": 79075150,
+   "peak_rows": 600757,
+   "scan_rows": 600757,
+   "usd": 17.716901457268676,
+   "ratio": 1.0,
+   "over": true,
+   "explodes": false
+  },
+  "AND/OR without brackets": {
+   "est": {
+    "table size": 20.0,
+    "EXPLAIN rows x width": 19.942838785066176,
+    "plan + footers": 18.44254515538382
+   },
+   "refuse": {
+    "no SELECT *": false,
+    "must filter dt": false,
+    "must aggregate or LIMIT": true,
+    "table size": true,
+    "EXPLAIN rows x width": true,
+    "plan + footers": true,
+    "plan + footers + keys": true
+   },
+   "plan_peak_rows": 599040,
+   "bytes": 82324703,
+   "peak_rows": 600757,
+   "scan_rows": 600757,
+   "usd": 18.444968495790533,
+   "ratio": 1.0,
+   "over": true,
+   "explodes": false
+  },
+  "one day by event_ts, no dt": {
+   "est": {
+    "table size": 20.0,
+    "EXPLAIN rows x width": 3.9885677570132345,
+    "plan + footers": 20.18799148344617
+   },
+   "refuse": {
+    "no SELECT *": true,
+    "must filter dt": true,
+    "must aggregate or LIMIT": true,
+    "table size": true,
+    "EXPLAIN rows x width": true,
+    "plan + footers": true,
+    "plan + footers + keys": true
+   },
+   "plan_peak_rows": 119808,
+   "bytes": 2750966,
+   "peak_rows": 11908,
+   "scan_rows": 11908,
+   "usd": 0.6163579017465863,
+   "ratio": 1.0,
+   "over": false,
+   "explodes": false
+  },
+  "one customer, all history": {
+   "est": {
+    "table size": 20.0,
+    "EXPLAIN rows x width": 3.9885677570132345,
+    "plan + footers": 20.18799148344617
+   },
+   "refuse": {
+    "no SELECT *": true,
+    "must filter dt": true,
+    "must aggregate or LIMIT": true,
+    "table size": true,
+    "EXPLAIN rows x width": true,
+    "plan + footers": true,
+    "plan + footers + keys": true
+   },
+   "plan_peak_rows": 119808,
+   "bytes": 44288337,
+   "peak_rows": 33,
+   "scan_rows": 33,
+   "usd": 9.922865809743088,
+   "ratio": 1.0,
+   "over": true,
+   "explodes": false
+  },
+  "text search": {
+   "est": {
+    "table size": 20.0,
+    "EXPLAIN rows x width": 3.9885677570132345,
+    "plan + footers": 16.944707711113537
+   },
+   "refuse": {
+    "no SELECT *": false,
+    "must filter dt": true,
+    "must aggregate or LIMIT": false,
+    "table size": true,
+    "EXPLAIN rows x width": true,
+    "plan + footers": true,
+    "plan + footers + keys": true
+   },
+   "plan_peak_rows": 119808,
+   "bytes": 75628648,
+   "peak_rows": 1105,
+   "scan_rows": 1105,
+   "usd": 16.944707711113537,
+   "ratio": 1.0,
+   "over": true,
+   "explodes": false
+  },
+  "SELECT * in a CTE": {
+   "est": {
+    "table size": 20.0,
+    "EXPLAIN rows x width": 19.942838785066176,
+    "plan + footers": 0.9458952285713447
+   },
+   "refuse": {
+    "no SELECT *": true,
+    "must filter dt": true,
+    "must aggregate or LIMIT": false,
+    "table size": true,
+    "EXPLAIN rows x width": true,
+    "plan + footers": false,
+    "plan + footers + keys": false
+   },
+   "plan_peak_rows": 599040,
+   "bytes": 4228055,
+   "peak_rows": 600757,
+   "scan_rows": 600757,
+   "usd": 0.9473018235300483,
+   "ratio": 1.0,
+   "over": false,
+   "explodes": false
+  },
+  "promo days via join": {
+   "est": {
+    "table size": 20.0,
+    "EXPLAIN rows x width": 19.942838785066176,
+    "plan + footers": 16.944707711113537
+   },
+   "refuse": {
+    "no SELECT *": false,
+    "must filter dt": true,
+    "must aggregate or LIMIT": true,
+    "table size": true,
+    "EXPLAIN rows x width": true,
+    "plan + footers": true,
+    "plan + footers + keys": true
+   },
+   "plan_peak_rows": 599040,
+   "bytes": 2567192,
+   "peak_rows": 20238,
+   "scan_rows": 20238,
+   "usd": 0.5751830718738881,
+   "ratio": 1.0,
+   "over": false,
+   "explodes": false
+  },
+  "revenue by segment": {
+   "est": {
+    "table size": 20.0,
+    "EXPLAIN rows x width": 20.608665400486387,
+    "plan + footers": 1.5964135816668743
+   },
+   "refuse": {
+    "no SELECT *": false,
+    "must filter dt": true,
+    "must aggregate or LIMIT": false,
+    "table size": true,
+    "EXPLAIN rows x width": true,
+    "plan + footers": false,
+    "plan + footers + keys": false
+   },
+   "plan_peak_rows": 599040,
+   "bytes": 7140933,
+   "peak_rows": 600757,
+   "scan_rows": 620757,
+   "usd": 1.5999363425040354,
+   "ratio": 0.967781273509602,
+   "over": false,
+   "explodes": false
+  },
+  "payload self-union x3": {
+   "est": {
+    "table size": 60.0,
+    "EXPLAIN rows x width": 11.965703271039704,
+    "plan + footers": 50.9105672451533
+   },
+   "refuse": {
+    "no SELECT *": false,
+    "must filter dt": true,
+    "must aggregate or LIMIT": false,
+    "table size": true,
+    "EXPLAIN rows x width": true,
+    "plan + footers": true,
+    "plan + footers + keys": true
+   },
+   "plan_peak_rows": 119808,
+   "bytes": 227227134,
+   "peak_rows": 540756,
+   "scan_rows": 600757,
+   "usd": 50.9105672451533,
+   "ratio": 0.9001243431204298,
+   "over": true,
+   "explodes": false
+  },
+  "self-join on customer": {
+   "est": {
+    "table size": 40.0,
+    "EXPLAIN rows x width": 39.88567757013235,
+    "plan + footers": 1.737121920751795
+   },
+   "refuse": {
+    "no SELECT *": false,
+    "must filter dt": true,
+    "must aggregate or LIMIT": false,
+    "table size": true,
+    "EXPLAIN rows x width": true,
+    "plan + footers": false,
+    "plan + footers + keys": true
+   },
+   "plan_peak_rows": 599040,
+   "bytes": 7753228,
+   "peak_rows": 18659541,
+   "scan_rows": 1201514,
+   "usd": 1.737121920751795,
+   "ratio": 15.530023786655835,
+   "over": false,
+   "explodes": true
+  },
+  "same-day repeat buyers": {
+   "est": {
+    "table size": 40.0,
+    "EXPLAIN rows x width": 0.2584738921061261,
+    "plan + footers": 0.033007706675077256
+   },
+   "refuse": {
+    "no SELECT *": false,
+    "must filter dt": false,
+    "must aggregate or LIMIT": false,
+    "table size": true,
+    "EXPLAIN rows x width": false,
+    "plan + footers": false,
+    "plan + footers + keys": true
+   },
+   "plan_peak_rows": 3882,
+   "bytes": 180090,
+   "peak_rows": 19026,
+   "scan_rows": 23816,
+   "usd": 0.04034942435695052,
+   "ratio": 0.7988747060799463,
+   "over": false,
+   "explodes": false
+  },
+  "one-day cross join": {
+   "est": {
+    "table size": 40.0,
+    "EXPLAIN rows x width": 0.2584738921061261,
+    "plan + footers": 0.018766996962556994
+   },
+   "refuse": {
+    "no SELECT *": false,
+    "must filter dt": false,
+    "must aggregate or LIMIT": false,
+    "table size": true,
+    "EXPLAIN rows x width": false,
+    "plan + footers": false,
+    "plan + footers + keys": true
+   },
+   "plan_peak_rows": 15069924,
+   "bytes": 116530,
+   "peak_rows": 19669225,
+   "scan_rows": 8870,
+   "usd": 0.026108714644430247,
+   "ratio": 2217.5,
+   "over": false,
+   "explodes": true
+  }
+ },
+ "rows": 600757,
+ "file_bytes": 89265214,
+ "payload_share": 0.8362228090328669,
+ "score": {
+  "no SELECT *": {
+   "missed_over": [
+    "top 10 payloads",
+    "dt filter that keeps it all",
+    "AND/OR without brackets",
+    "text search",
+    "payload self-union x3"
+   ],
+   "missed_explode": [
+    "self-join on customer",
+    "one-day cross join"
+   ],
+   "refused_ok": [
+    "peek, LIMIT 10",
+    "one day, all columns",
+    "one day by event_ts, no dt",
+    "SELECT * in a CTE"
+   ],
+   "let_through_usd": 109.8949389176393
+  },
+  "must filter dt": {
+   "missed_over": [
+    "dt filter that keeps it all",
+    "AND/OR without brackets"
+   ],
+   "missed_explode": [
+    "one-day cross join"
+   ],
+   "refused_ok": [
+    "peek, LIMIT 10",
+    "total revenue",
+    "row count",
+    "one day by event_ts, no dt",
+    "SELECT * in a CTE",
+    "promo days via join",
+    "revenue by segment"
+   ],
+   "let_through_usd": 36.16186995305921
+  },
+  "must aggregate or LIMIT": {
+   "missed_over": [
+    "top 10 by amount",
+    "top 10 payloads",
+    "text search",
+    "payload self-union x3"
+   ],
+   "missed_explode": [
+    "self-join on customer",
+    "one-day cross join"
+   ],
+   "refused_ok": [
+    "one day, all columns",
+    "one day by event_ts, no dt",
+    "promo days via join"
+   ],
+   "let_through_usd": 78.31344178483681
+  },
+  "table size": {
+   "missed_over": [],
+   "missed_explode": [],
+   "refused_ok": [
+    "peek, LIMIT 10",
+    "total revenue",
+    "row count",
+    "one day, all columns",
+    "one day, revenue",
+    "last 7 days by status",
+    "one day by event_ts, no dt",
+    "SELECT * in a CTE",
+    "promo days via join",
+    "revenue by segment",
+    "same-day repeat buyers"
+   ],
+   "let_through_usd": 0
+  },
+  "EXPLAIN rows x width": {
+   "missed_over": [],
+   "missed_explode": [
+    "one-day cross join"
+   ],
+   "refused_ok": [
+    "peek, LIMIT 10",
+    "total revenue",
+    "row count",
+    "last 7 days by status",
+    "one day by event_ts, no dt",
+    "SELECT * in a CTE",
+    "promo days via join",
+    "revenue by segment"
+   ],
+   "let_through_usd": 0
+  },
+  "plan + footers": {
+   "missed_over": [],
+   "missed_explode": [
+    "self-join on customer",
+    "one-day cross join"
+   ],
+   "refused_ok": [
+    "peek, LIMIT 10",
+    "one day by event_ts, no dt",
+    "promo days via join"
+   ],
+   "let_through_usd": 0
+  },
+  "plan + footers + keys": {
+   "missed_over": [],
+   "missed_explode": [],
+   "refused_ok": [
+    "peek, LIMIT 10",
+    "one day by event_ts, no dt",
+    "promo days via join",
+    "same-day repeat buyers"
+   ],
+   "let_through_usd": 0
+  }
+ },
+ "sweep": [
+  {
+   "budget": 0.5,
+   "over": 14,
+   "missed": 0,
+   "refused_under": 1
+  },
+  {
+   "budget": 1.0,
+   "over": 10,
+   "missed": 0,
+   "refused_under": 3
+  },
+  {
+   "budget": 2.0,
+   "over": 8,
+   "missed": 0,
+   "refused_under": 3
+  },
+  {
+   "budget": 5.0,
+   "over": 7,
+   "missed": 0,
+   "refused_under": 4
+  },
+  {
+   "budget": 10.0,
+   "over": 5,
+   "missed": 0,
+   "refused_under": 6
+  }
+ ],
+ "seeds": {
+  "n": 10,
+  "distinct_grids": 1,
+  "max_under_usd": 0.007,
+  "missed_over": 0
+ },
+ "assumptions": {
+  "table_tb": 4.0,
+  "usd_per_tb": 5.0,
+  "budget_usd": 2.0,
+  "explode_ratio": 10.0
+ },
+ "over_usd": 144.59290625797414
+}
