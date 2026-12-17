@@ -1,0 +1,64 @@
+storage-tiering evidence (seed 232, fictional datasets, AWS us-east-1 list prices of 2026-12-14)
+
+1. The whole lake, one year: what the storage rates promise and what the bill says (USD)
+policy                      promised   cut   billed   cut  reads that waited
+leave in Standard              7,772    0%    7,841    0%                  0
+IA at 30 days                  4,772   39%    6,727   14%                  0
+textbook 30/90/180             2,052   74%    5,773   26%              7,826
+Glacier IR at 30 days          2,343   70%    7,205    8%                  0
+Deep Archive at 30 days        1,483   81%    6,036   23%             10,169
+Intelligent-Tiering            2,670   66%    4,993   36%                  0
+
+2. Dataset by dataset, billed (USD). * = cheapest, ! = some reads waited for a restore
+                                  clickstream       training set  quarter-end files        audit trail  nightly snapshots           app logs
+leave in Standard                       3,026              2,270                454                756                966               369*
+IA at 30 days                           1,761              2,600                281                434              1,281                369
+textbook 30/90/180                      715*!             3,087!               160!                161              1,281                369
+Glacier IR at 30 days                     785              4,441                167                175              1,268                369
+Deep Archive at 30 days                  745!             3,635!              138*!                95*             1,054!                369
+Intelligent-Tiering                     1,417             1,802*                221                268               917*                369
+best policy per dataset: 4,037; using only those where no read waited: 4,135
+
+3. Where the textbook 30/90/180 money went (USD)
+                           storage       padding        moving       reading  early delete      watching
+clickstream                    511             0             7           184            13             0
+training set                   383             0            11         2,683            10             0
+quarter-end files               77             1            35            46             2             0
+audit trail                    128             1            29             0             3             0
+nightly snapshots              903             0             1             2           374             0
+app logs (20 KB)               302             0             0            66             0             0
+
+4. Small objects: 20 KB logs, with S3's 128 KB size filter, without it, and packed into 128 MB objects (USD)
+leave in Standard               369      369      333
+IA at 30 days                   369    1,812      203
+textbook 30/90/180              369    5,106       84
+Glacier IR at 30 days           369    1,869       97
+Deep Archive at 30 days         369    3,899       60
+Intelligent-Tiering             369      752      137
+
+5. Break-even lines, straight from the rates
+class            20 KB repaid in   smallest size repaid in 12 months   full reads a month that undo it
+IA                         never                              108 KB                              1.05
+Glacier IR                 never                               98 KB                              0.63
+Glacier FR            29.5 years                              151 KB                              1.24
+Deep Archive          19.5 years                              208 KB                              0.86
+
+6. One surprise: a single backfill reads every live partition once, on day 200 (USD)
+IA at 30 days              adds   150 against a year's saving of  1,114 (13%)
+textbook 30/90/180         adds   445 against a year's saving of  2,068 (22%)
+Glacier IR at 30 days      adds   458 against a year's saving of    636 (72%)
+Deep Archive at 30 days    adds   504 against a year's saving of  1,805 (28%)
+Intelligent-Tiering        adds   525 against a year's saving of  2,848 (18%)
+
+7. Year two, after the one-off move of old data is paid, and other seeds
+leave in Standard          year one   0% off, year two   0% off
+IA at 30 days              year one  14% off, year two  25% off
+textbook 30/90/180         year one  26% off, year two  49% off
+Glacier IR at 30 days      year one   8% off, year two  34% off
+Deep Archive at 30 days    year one  23% off, year two  47% off
+Intelligent-Tiering        year one  36% off, year two  52% off
+still dearer than Standard in year two, training set: Glacier IR at 30 days
+still dearer than Standard in year two, nightly snapshots: IA at 30 days, textbook 30/90/180, Glacier IR at 30 days, Deep Archive at 30 days
+10 seeds: 1 distinct set of winners, 1 without waiting; textbook 30/90/180 cut 26.2% to 26.4%
+
+python 3.11.11
