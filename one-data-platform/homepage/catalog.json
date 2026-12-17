@@ -3232,5 +3232,19 @@
     "product_slug": "data-engineering-pro",
     "repo_url": "https://github.com/phoebefu6/phoebe-the-builder/tree/main/data-engineering-pro/query-cost-guard",
     "colab_url": "https://colab.research.google.com/github/phoebefu6/phoebe-the-builder/blob/main/data-engineering-pro/query-cost-guard/demo.ipynb"
+  },
+  {
+    "day": 232,
+    "slug": "storage-tiering",
+    "name": "Cold Storage Was Not Cheaper - Six Fictional Datasets Through Six S3 Lifecycle Policies at AWS List Prices, Billed Day by Day: the Textbook 30/90/180 Rule Promises 74% Off and Delivers 26%, Deep Archive Promises the Most and Comes Third of Five, a Training Set Re-Read Every Two Weeks and Snapshots Kept 35 Days End Up Dearer Than Doing Nothing, a 20 KB Object Repays Its Move to Deep Archive After 19.5 Years, and Choosing per Dataset Cuts 47% With No Read Waiting",
+    "task": "decide",
+    "task_title": "Choose, and be able to defend it",
+    "problem": "The price list said cold storage would cut the bill by three quarters. A year later it was down by one quarter, because nobody had counted what it costs to move the data, read it back, or\u2026",
+    "status": "done",
+    "date": "2026-12-17",
+    "product_line": "Data Engineering Pro",
+    "product_slug": "data-engineering-pro",
+    "repo_url": "https://github.com/phoebefu6/phoebe-the-builder/tree/main/data-engineering-pro/storage-tiering",
+    "colab_url": "https://colab.research.google.com/github/phoebefu6/phoebe-the-builder/blob/main/data-engineering-pro/storage-tiering/demo.ipynb"
   }
 ]
