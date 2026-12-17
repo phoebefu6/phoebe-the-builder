@@ -1,0 +1,817 @@
+{
+ "r": {
+  "clickstream": {
+   "leave in Standard": {
+    "usd": {
+     "storage": 3024.96,
+     "padding": 0.0,
+     "moving": 0.0,
+     "reading": 0.9951359999999998,
+     "early delete": 0.0,
+     "watching": 0.0
+    },
+    "total": 3025.955136,
+    "waits": 0,
+    "by_year": [
+     3025.955136
+    ],
+    "sticker": 3024.96
+   },
+   "IA at 30 days": {
+    "usd": {
+     "storage": 1719.6000000000085,
+     "padding": 0.0,
+     "moving": 1.1200000000000168,
+     "reading": 40.24911999999986,
+     "early delete": 0.0,
+     "watching": 0.0
+    },
+    "total": 1760.9691200000086,
+    "waits": 0,
+    "by_year": [
+     1760.9691200000086
+    ],
+    "sticker": 1719.5999999999997
+   },
+   "textbook 30/90/180": {
+    "usd": {
+     "storage": 510.7967999999975,
+     "padding": 0.19463789062499934,
+     "moving": 7.257600000000008,
+     "reading": 184.17295956164364,
+     "early delete": 13.06168259043236,
+     "watching": 0.0
+    },
+    "total": 715.4836800426986,
+    "waits": 333,
+    "by_year": [
+     715.4836800426986
+    ],
+    "sticker": 510.7967999999998
+   },
+   "Glacier IR at 30 days": {
+    "usd": {
+     "storage": 662.8800000000009,
+     "padding": 0.0,
+     "moving": 2.2400000000000335,
+     "reading": 119.97888000000033,
+     "early delete": 0.0,
+     "watching": 0.0
+    },
+    "total": 785.0988800000013,
+    "waits": 0,
+    "by_year": [
+     785.0988800000013
+    ],
+    "sticker": 662.88
+   },
+   "Deep Archive at 30 days": {
+    "usd": {
+     "storage": 288.6768000000002,
+     "padding": 0.20456953124999994,
+     "moving": 5.600000000000002,
+     "reading": 450.11140997260384,
+     "early delete": 0.0,
+     "watching": 0.0
+    },
+    "total": 744.592779503854,
+    "waits": 874,
+    "by_year": [
+     744.592779503854
+    ],
+    "sticker": 288.6768
+   },
+   "Intelligent-Tiering": {
+    "usd": {
+     "storage": 1412.449972602739,
+     "padding": 0.0,
+     "moving": 0.5840000000000001,
+     "reading": 0.9951359999999998,
+     "early delete": 0.0,
+     "watching": 2.6304000000000003
+    },
+    "total": 1416.6595086027392,
+    "waits": 0,
+    "by_year": [
+     1416.6595086027392
+    ],
+    "sticker": 785.28
+   }
+  },
+  "training set": {
+   "leave in Standard": {
+    "usd": {
+     "storage": 2268.7200000000003,
+     "padding": 0.0,
+     "moving": 0.0,
+     "reading": 0.9110399999999997,
+     "early delete": 0.0,
+     "watching": 0.0
+    },
+    "total": 2269.63104,
+    "waits": 0,
+    "by_year": [
+     2269.63104
+    ],
+    "sticker": 2268.72
+   },
+   "IA at 30 days": {
+    "usd": {
+     "storage": 1289.7000000000014,
+     "padding": 0.0,
+     "moving": 1.6799999999999848,
+     "reading": 1308.6652800000008,
+     "early delete": 0.0,
+     "watching": 0.0
+    },
+    "total": 2600.045280000002,
+    "waits": 0,
+    "by_year": [
+     2600.045280000002
+    ],
+    "sticker": 1289.6999999999996
+   },
+   "textbook 30/90/180": {
+    "usd": {
+     "storage": 383.09760000000506,
+     "padding": 0.29195683593749977,
+     "moving": 10.88639999999982,
+     "reading": 2682.626090958906,
+     "early delete": 9.800770460991007,
+     "watching": 0.0
+    },
+    "total": 3086.7028182558392,
+    "waits": 7150,
+    "by_year": [
+     3086.7028182558392
+    ],
+    "sticker": 383.0975999999999
+   },
+   "Glacier IR at 30 days": {
+    "usd": {
+     "storage": 497.16000000000184,
+     "padding": 0.0,
+     "moving": 3.3599999999999697,
+     "reading": 3940.4788800000015,
+     "early delete": 0.0,
+     "watching": 0.0
+    },
+    "total": 4440.998880000003,
+    "waits": 0,
+    "by_year": [
+     4440.998880000003
+    ],
+    "sticker": 497.16000000000025
+   },
+   "Deep Archive at 30 days": {
+    "usd": {
+     "storage": 216.50760000000116,
+     "padding": 0.306854296875,
+     "moving": 8.399999999999872,
+     "reading": 3409.981176986305,
+     "early delete": 0.0,
+     "watching": 0.0
+    },
+    "total": 3635.195631283181,
+    "waits": 8710,
+    "by_year": [
+     3635.195631283181
+    ],
+    "sticker": 216.5075999999999
+   },
+   "Intelligent-Tiering": {
+    "usd": {
+     "storage": 1796.5144109589037,
+     "padding": 0.0,
+     "moving": 0.8760000000000001,
+     "reading": 0.9110399999999997,
+     "early delete": 0.0,
+     "watching": 3.945599999999999
+    },
+    "total": 1802.2470509589036,
+    "waits": 0,
+    "by_year": [
+     1802.2470509589036
+    ],
+    "sticker": 588.9600000000006
+   }
+  },
+  "quarter-end files": {
+   "leave in Standard": {
+    "usd": {
+     "storage": 453.74400000000054,
+     "padding": 0.0,
+     "moving": 0.0,
+     "reading": 0.21596159999999998,
+     "early delete": 0.0,
+     "watching": 0.0
+    },
+    "total": 453.95996160000055,
+    "waits": 0,
+    "by_year": [
+     453.95996160000055
+    ],
+    "sticker": 453.74400000000054
+   },
+   "IA at 30 days": {
+    "usd": {
+     "storage": 257.94000000000034,
+     "padding": 0.0,
+     "moving": 5.375999999999968,
+     "reading": 17.974608,
+     "early delete": 0.0,
+     "watching": 0.0
+    },
+    "total": 281.2906080000003,
+    "waits": 0,
+    "by_year": [
+     281.2906080000003
+    ],
+    "sticker": 257.94
+   },
+   "textbook 30/90/180": {
+    "usd": {
+     "storage": 76.6195199999993,
+     "padding": 0.9342618749999956,
+     "moving": 34.83648000000058,
+     "reading": 45.52440565479452,
+     "early delete": 1.9872052011986303,
+     "watching": 0.0
+    },
+    "total": 159.901872730993,
+    "waits": 343,
+    "by_year": [
+     159.901872730993
+    ],
+    "sticker": 76.61951999999994
+   },
+   "Glacier IR at 30 days": {
+    "usd": {
+     "storage": 99.43200000000027,
+     "padding": 0.0,
+     "moving": 10.751999999999937,
+     "reading": 56.984303999999995,
+     "early delete": 0.0,
+     "watching": 0.0
+    },
+    "total": 167.1683040000002,
+    "waits": 0,
+    "by_year": [
+     167.1683040000002
+    ],
+    "sticker": 99.43200000000002
+   },
+   "Deep Archive at 30 days": {
+    "usd": {
+     "storage": 43.30152000000018,
+     "padding": 0.9819337499999998,
+     "moving": 26.879999999999757,
+     "reading": 66.84088214794521,
+     "early delete": 0.0,
+     "watching": 0.0
+    },
+    "total": 138.00433589794517,
+    "waits": 583,
+    "by_year": [
+     138.00433589794517
+    ],
+    "sticker": 43.301519999999975
+   },
+   "Intelligent-Tiering": {
+    "usd": {
+     "storage": 205.1798794520547,
+     "padding": 0.0,
+     "moving": 2.8032000000000004,
+     "reading": 0.21596159999999998,
+     "early delete": 0.0,
+     "watching": 12.62592
+    },
+    "total": 220.82496105205473,
+    "waits": 0,
+    "by_year": [
+     220.82496105205473
+    ],
+    "sticker": 117.79199999999999
+   }
+  },
+  "audit trail": {
+   "leave in Standard": {
+    "usd": {
+     "storage": 756.24,
+     "padding": 0.0,
+     "moving": 0.0,
+     "reading": 0.0,
+     "early delete": 0.0,
+     "watching": 0.0
+    },
+    "total": 756.24,
+    "waits": 0,
+    "by_year": [
+     756.24
+    ],
+    "sticker": 756.24
+   },
+   "IA at 30 days": {
+    "usd": {
+     "storage": 429.90000000000214,
+     "padding": 0.0,
+     "moving": 4.480000000000067,
+     "reading": 0.0,
+     "early delete": 0.0,
+     "watching": 0.0
+    },
+    "total": 434.3800000000022,
+    "waits": 0,
+    "by_year": [
+     434.3800000000022
+    ],
+    "sticker": 429.8999999999999
+   },
+   "textbook 30/90/180": {
+    "usd": {
+     "storage": 127.69919999999938,
+     "padding": 0.7785515624999974,
+     "moving": 29.030400000000032,
+     "reading": 0.0,
+     "early delete": 3.28796323844178,
+     "watching": 0.0
+    },
+    "total": 160.7961148009412,
+    "waits": 0,
+    "by_year": [
+     160.7961148009412
+    ],
+    "sticker": 127.69919999999995
+   },
+   "Glacier IR at 30 days": {
+    "usd": {
+     "storage": 165.72000000000023,
+     "padding": 0.0,
+     "moving": 8.960000000000134,
+     "reading": 0.0,
+     "early delete": 0.0,
+     "watching": 0.0
+    },
+    "total": 174.68000000000035,
+    "waits": 0,
+    "by_year": [
+     174.68000000000035
+    ],
+    "sticker": 165.72
+   },
+   "Deep Archive at 30 days": {
+    "usd": {
+     "storage": 72.16920000000005,
+     "padding": 0.8182781249999997,
+     "moving": 22.40000000000001,
+     "reading": 0.0,
+     "early delete": 0.0,
+     "watching": 0.0
+    },
+    "total": 95.38747812500006,
+    "waits": 0,
+    "by_year": [
+     95.38747812500006
+    ],
+    "sticker": 72.1692
+   },
+   "Intelligent-Tiering": {
+    "usd": {
+     "storage": 254.77315068493144,
+     "padding": 0.0,
+     "moving": 2.3360000000000003,
+     "reading": 0.0,
+     "early delete": 0.0,
+     "watching": 10.521600000000001
+    },
+    "total": 267.6307506849314,
+    "waits": 0,
+    "by_year": [
+     267.6307506849314
+    ],
+    "sticker": 196.32
+   }
+  },
+  "nightly snapshots": {
+   "leave in Standard": {
+    "usd": {
+     "storage": 966.0000000000072,
+     "padding": 0.0,
+     "moving": 0.0,
+     "reading": 0.01712000000000002,
+     "early delete": 0.0,
+     "watching": 0.0
+    },
+    "total": 966.0171200000071,
+    "waits": 0,
+    "by_year": [
+     966.0171200000071
+    ],
+    "sticker": 966.0000000000072
+   },
+   "IA at 30 days": {
+    "usd": {
+     "storage": 902.9999999999908,
+     "padding": 0.0,
+     "moving": 1.476000000000001,
+     "reading": 2.0176000000000047,
+     "early delete": 374.3835616438354,
+     "watching": 0.0
+    },
+    "total": 1280.8771616438262,
+    "waits": 0,
+    "by_year": [
+     1280.8771616438262
+    ],
+    "sticker": 903.0000000000043
+   },
+   "textbook 30/90/180": {
+    "usd": {
+     "storage": 902.9999999999908,
+     "padding": 0.0,
+     "moving": 1.476000000000001,
+     "reading": 2.0176000000000047,
+     "early delete": 374.3835616438354,
+     "watching": 0.0
+    },
+    "total": 1280.8771616438262,
+    "waits": 0,
+    "by_year": [
+     1280.8771616438262
+    ],
+    "sticker": 903.0000000000043
+   },
+   "Glacier IR at 30 days": {
+    "usd": {
+     "storage": 851.9999999999894,
+     "padding": 0.0,
+     "moving": 2.952000000000002,
+     "reading": 6.024800000000008,
+     "early delete": 407.013698630135,
+     "watching": 0.0
+    },
+    "total": 1267.9904986301244,
+    "waits": 0,
+    "by_year": [
+     1267.9904986301244
+    ],
+    "sticker": 852.000000000006
+   },
+   "Deep Archive at 30 days": {
+    "usd": {
+     "storage": 833.9400000000011,
+     "padding": 0.004936523437500012,
+     "moving": 7.379999999999931,
+     "reading": 5.11575013698631,
+     "early delete": 207.53529090860332,
+     "watching": 0.0
+    },
+    "total": 1053.9759775690281,
+    "waits": 2,
+    "by_year": [
+     1053.9759775690281
+    ],
+    "sticker": 833.9400000000022
+   },
+   "Intelligent-Tiering": {
+    "usd": {
+     "storage": 915.945205479454,
+     "padding": 0.0,
+     "moving": 0.136,
+     "reading": 0.01712000000000002,
+     "early delete": 0.0,
+     "watching": 0.4199999999999975
+    },
+    "total": 916.5183254794539,
+    "waits": 0,
+    "by_year": [
+     916.5183254794539
+    ],
+    "sticker": 903.0000000000043
+   }
+  },
+  "app logs (20 KB)": {
+   "leave in Standard": {
+    "usd": {
+     "storage": 302.4959999999998,
+     "padding": 0.0,
+     "moving": 0.0,
+     "reading": 66.4797183999998,
+     "early delete": 0.0,
+     "watching": 0.0
+    },
+    "total": 368.9757183999996,
+    "waits": 0,
+    "by_year": [
+     368.9757183999996
+    ],
+    "sticker": 302.4959999999999
+   },
+   "IA at 30 days": {
+    "usd": {
+     "storage": 302.4959999999998,
+     "padding": 0.0,
+     "moving": 0.0,
+     "reading": 66.4797183999998,
+     "early delete": 0.0,
+     "watching": 0.0
+    },
+    "total": 368.9757183999996,
+    "waits": 0,
+    "by_year": [
+     368.9757183999996
+    ],
+    "sticker": 171.95999999999998
+   },
+   "textbook 30/90/180": {
+    "usd": {
+     "storage": 302.4959999999998,
+     "padding": 0.0,
+     "moving": 0.0,
+     "reading": 66.4797183999998,
+     "early delete": 0.0,
+     "watching": 0.0
+    },
+    "total": 368.9757183999996,
+    "waits": 0,
+    "by_year": [
+     368.9757183999996
+    ],
+    "sticker": 51.07967999999997
+   },
+   "Glacier IR at 30 days": {
+    "usd": {
+     "storage": 302.4959999999998,
+     "padding": 0.0,
+     "moving": 0.0,
+     "reading": 66.4797183999998,
+     "early delete": 0.0,
+     "watching": 0.0
+    },
+    "total": 368.9757183999996,
+    "waits": 0,
+    "by_year": [
+     368.9757183999996
+    ],
+    "sticker": 66.28800000000003
+   },
+   "Deep Archive at 30 days": {
+    "usd": {
+     "storage": 302.4959999999998,
+     "padding": 0.0,
+     "moving": 0.0,
+     "reading": 66.4797183999998,
+     "early delete": 0.0,
+     "watching": 0.0
+    },
+    "total": 368.9757183999996,
+    "waits": 0,
+    "by_year": [
+     368.9757183999996
+    ],
+    "sticker": 28.867679999999993
+   },
+   "Intelligent-Tiering": {
+    "usd": {
+     "storage": 302.4959999999998,
+     "padding": 0.0,
+     "moving": 0.0,
+     "reading": 66.4797183999998,
+     "early delete": 0.0,
+     "watching": 0.0
+    },
+    "total": 368.9757183999996,
+    "waits": 0,
+    "by_year": [
+     368.9757183999996
+    ],
+    "sticker": 78.52800000000005
+   }
+  }
+ },
+ "best": {
+  "clickstream": "textbook 30/90/180",
+  "training set": "Intelligent-Tiering",
+  "quarter-end files": "Deep Archive at 30 days",
+  "audit trail": "Deep Archive at 30 days",
+  "nightly snapshots": "Intelligent-Tiering",
+  "app logs (20 KB)": "leave in Standard"
+ },
+ "best_instant": {
+  "clickstream": "Glacier IR at 30 days",
+  "training set": "Intelligent-Tiering",
+  "quarter-end files": "Glacier IR at 30 days",
+  "audit trail": "Deep Archive at 30 days",
+  "nightly snapshots": "Intelligent-Tiering",
+  "app logs (20 KB)": "leave in Standard"
+ },
+ "mix": {
+  "any": 4036.6165889040008,
+  "instant": 4135.3957569633585
+ },
+ "unfiltered": {
+  "leave in Standard": {
+   "usd": {
+    "storage": 302.4959999999998,
+    "padding": 0.0,
+    "moving": 0.0,
+    "reading": 66.4797183999998,
+    "early delete": 0.0,
+    "watching": 0.0
+   },
+   "total": 368.9757183999996,
+   "waits": 0,
+   "by_year": [
+    368.9757183999996
+   ],
+   "sticker": 302.4959999999999
+  },
+  "IA at 30 days": {
+   "usd": {
+    "storage": 171.95999999999984,
+    "padding": 839.16,
+    "moving": 734.0032000000093,
+    "reading": 66.4797183999998,
+    "early delete": 0.0,
+    "watching": 0.0
+   },
+   "total": 1811.602918400009,
+   "waits": 0,
+   "by_year": [
+    1811.602918400009
+   ],
+   "sticker": 171.95999999999998
+  },
+  "textbook 30/90/180": {
+   "usd": {
+    "storage": 51.079679999999435,
+    "padding": 224.75788799999987,
+    "moving": 4756.340735999991,
+    "reading": 66.4797183999998,
+    "early delete": 7.175855342465751,
+    "watching": 0.0
+   },
+   "total": 5105.833877742456,
+   "waits": 0,
+   "by_year": [
+    5105.833877742456
+   ],
+   "sticker": 51.07967999999997
+  },
+  "Glacier IR at 30 days": {
+   "usd": {
+    "storage": 66.28799999999966,
+    "padding": 268.53119999999996,
+    "moving": 1468.0064000000186,
+    "reading": 66.4797183999998,
+    "early delete": 0.0,
+    "watching": 0.0
+   },
+   "total": 1869.3053184000182,
+   "waits": 0,
+   "by_year": [
+    1869.3053184000182
+   ],
+   "sticker": 66.28800000000003
+  },
+  "Deep Archive at 30 days": {
+   "usd": {
+    "storage": 28.867679999999766,
+    "padding": 134.06668799999997,
+    "moving": 3670.0159999999346,
+    "reading": 66.4797183999998,
+    "early delete": 0.0,
+    "watching": 0.0
+   },
+   "total": 3899.430086399934,
+   "waits": 0,
+   "by_year": [
+    3899.430086399934
+   ],
+   "sticker": 28.867679999999993
+  },
+  "Intelligent-Tiering": {
+   "usd": {
+    "storage": 302.4959999999999,
+    "padding": 0.0,
+    "moving": 382.73024000000004,
+    "reading": 66.4797183999998,
+    "early delete": 0.0,
+    "watching": 0.0
+   },
+   "total": 751.7059583999998,
+   "waits": 0,
+   "by_year": [
+    751.7059583999998
+   ],
+   "sticker": 78.52800000000005
+  }
+ },
+ "packed": {
+  "gets_usd": 30.618419199999998,
+  "usd": {
+   "leave in Standard": 333.12456319999984,
+   "IA at 30 days": 202.70056319999983,
+   "textbook 30/90/180": 83.75963524810518,
+   "Glacier IR at 30 days": 97.14056319999963,
+   "Deep Archive at 30 days": 60.076700153124776,
+   "Intelligent-Tiering": 136.69837580273966
+  }
+ },
+ "break_even": {
+  "IA": {
+   "months_20kb": null,
+   "min_kb": 107.55710144927545,
+   "reads": 1.049496241803934
+  },
+  "Glacier IR": {
+   "months_20kb": null,
+   "min_kb": 98.24463768115999,
+   "reads": 0.6317161400148952
+  },
+  "Glacier FR": {
+   "months_20kb": 354.2486486486489,
+   "min_kb": 150.54845360824783,
+   "reads": 1.2360626412503546
+  },
+  "Deep Archive": {
+   "months_20kb": 233.5150543381436,
+   "min_kb": 208.30289262456495,
+   "reads": 0.8565844945242523
+  }
+ },
+ "shock": {
+  "leave in Standard": {
+   "extra": 0.0,
+   "saved": 0.0
+  },
+  "IA at 30 days": {
+   "extra": 150.30265280000094,
+   "saved": 1114.2410879561685
+  },
+  "textbook 30/90/180": {
+   "extra": 445.1878825205513,
+   "saved": 2068.0416101257097
+  },
+  "Glacier IR at 30 days": {
+   "extra": 458.48244480000085,
+   "saved": 635.8666949698791
+  },
+  "Deep Archive at 30 days": {
+   "extra": 504.3037589041078,
+   "saved": 1804.6470552209994
+  },
+  "Intelligent-Tiering": {
+   "extra": 524.6302356164406,
+   "saved": 2847.922660821925
+  }
+ },
+ "years": {
+  "leave in Standard": [
+   7840.648314880007,
+   12375.37928959997
+  ],
+  "IA at 30 days": [
+   6728.209386923839,
+   9290.968089599914
+  ],
+  "textbook 30/90/180": [
+   5777.322727767996,
+   6252.854502845691
+  ],
+  "Glacier IR at 30 days": [
+   7210.216179910128,
+   8189.323289599988
+  ],
+  "Deep Archive at 30 days": [
+   6046.7723829466795,
+   6529.507955146304
+  ],
+  "Intelligent-Tiering": [
+   4996.057708852604,
+   5893.182990421901
+  ]
+ },
+ "worse_year_two": {
+  "clickstream": [],
+  "training set": [
+   "Glacier IR at 30 days"
+  ],
+  "quarter-end files": [],
+  "audit trail": [],
+  "nightly snapshots": [
+   "IA at 30 days",
+   "textbook 30/90/180",
+   "Glacier IR at 30 days",
+   "Deep Archive at 30 days"
+  ],
+  "app logs (20 KB)": []
+ },
+ "seeds": {
+  "n": 10,
+  "winners": 1,
+  "winners_instant": 1,
+  "cut_min": 0.2622510215400432,
+  "cut_max": 0.2644848921903451
+ }
+}
