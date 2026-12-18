@@ -1,0 +1,49 @@
+pipeline-cost-per-row evidence | Generator(233) | python 3.11.11 | money is modelled
+
+1. Eight pipelines, last 30 of 180 days, each on its own smallest warehouse
+pipeline                  30-day cost  saved by fix  fix
+orders (full rebuild)          191.15        151.97  go incremental
+orders (incremental)            39.46          0.00  nothing to fix
+clickstream                     39.74          0.00  nothing to fix
+fx rates                       465.40        426.67  refresh 24x a day, not 288x
+customer dim (merge)            43.47         36.38  refresh 4x a day, not 24x
+legacy KPI report               49.12         49.12  switch it off
+ML features                     22.22         20.55  go incremental + refresh 1x a day, not 4x
+finance ledger                  14.06          0.00  nothing to fix
+all eight                      864.63        684.69  79% of the bill is avoidable
+
+2. Six unit metrics scored against the money each pipeline's fix saves (rank agreement = Spearman)
+metric                  rank agreement         names as dearest  its top 3 hold
+total cost                        0.88                 fx rates            92%
+cost per row loaded               0.10                 fx rates            68%
+cost per table row                0.81                 fx rates            75%
+cost per new row                  0.85                 fx rates            75%
+cost per refresh                  0.05    orders (full rebuild)            25%
+cost per read                     0.76        legacy KPI report            72%
+(money saved by fix)              1.00                 fx rates                
+
+3. One table, two pipelines
+cost per million rows loaded: full rebuild 0.0032, incremental 4.70 (1,488x dearer per row)
+30-day cost: full rebuild 191.15, incremental 39.46 (4.8x dearer in money)
+cheapest per row loaded, of eight: orders (full rebuild) (rank 1), ML features (rank 2)
+cost per million new rows: orders full rebuild 24.28 (fixable), finance ledger 23.42 (must stay full)
+
+4. The warehouse minimum
+fx rates (300 rows a day, 288 runs): own warehouse 465.40, on a warehouse already running 29.20 (94% of its bill is minimum billing and idle tail)
+clickstream (6,000,000 rows a day) on its own warehouse: 39.74
+whole estate: 864.63 on own warehouses, 228.33 as marginal work (74% idle)
+biggest savings, own warehouses: fx rates, orders (full rebuild), legacy KPI report
+biggest savings, shared warehouse: orders (full rebuild), fx rates, ML features
+
+5. A full rebuild gets dearer every day
+orders (full rebuild)    cost per million new rows: first week 14.07, last week 23.27 (1.7x)
+orders (incremental)     cost per million new rows: first week 4.69, last week 4.72 (1.0x)
+
+6. Seeds 1-10
+money-saved leader in every seed: fx rates
+total cost             rank agreement 0.88 to 0.88
+cost per row loaded    rank agreement 0.10 to 0.10
+cost per table row     rank agreement 0.81 to 0.81
+cost per new row       rank agreement 0.68 to 0.85
+cost per refresh       rank agreement 0.05 to 0.05
+cost per read          rank agreement 0.76 to 0.76
