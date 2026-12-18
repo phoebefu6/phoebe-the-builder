@@ -206,6 +206,7 @@ Each one started with something breaking in a real pipeline: a metric that disag
 | [Scheduled Report Sender](analytics-engineering-bi/report-scheduler/) | Weekly reports sent by hand - this defines a report once on a cron and previews every scheduled send (a dry run that never emails). |
 | [Self-Serve Data Explorer](analytics-engineering-bi/self-serve-explorer/) | Analysts get pinged for every number - a self-serve explorer lets anyone pivot, aggregate, and filter without SQL or a ticket. |
 | [SQL Optimizer Advisor](analytics-engineering-bi/query-optimizer/) | Slow queries, no idea why? This lints SQL for the anti-patterns that quietly force full table scans. |
+| [Which Pipeline Is Expensive? - Six Unit-Cost Metrics Scored Against the Money Each Pipeline's Fix Saves: Cost per Row Loaded (Rank Agreement 0.10) Calls the Full Rebuild the Cheapest of Eight While It Costs 4.8x Its Incremental Twin, a 300-Row fx Job Is the Dearest Pipeline Because 94% of Its Bill Is Warehouse Minimum and Idle Tail, a Shared Warehouse Flips the Leader, and 79% of the Modelled Bill Is Avoidable](data-engineering-pro/pipeline-cost-per-row/) | The cost dashboard ranked the pipelines by cost per row, and the one that was wasting the most money came out as the cheapest of eight. |
 
 
 ---

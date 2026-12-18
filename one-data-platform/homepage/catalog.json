@@ -3246,5 +3246,19 @@
     "product_slug": "data-engineering-pro",
     "repo_url": "https://github.com/phoebefu6/phoebe-the-builder/tree/main/data-engineering-pro/storage-tiering",
     "colab_url": "https://colab.research.google.com/github/phoebefu6/phoebe-the-builder/blob/main/data-engineering-pro/storage-tiering/demo.ipynb"
+  },
+  {
+    "day": 233,
+    "slug": "pipeline-cost-per-row",
+    "name": "Which Pipeline Is Expensive? - Six Unit-Cost Metrics Scored Against the Money Each Pipeline's Fix Saves: Cost per Row Loaded (Rank Agreement 0.10) Calls the Full Rebuild the Cheapest of Eight While It Costs 4.8x Its Incremental Twin, a 300-Row fx Job Is the Dearest Pipeline Because 94% of Its Bill Is Warehouse Minimum and Idle Tail, a Shared Warehouse Flips the Leader, and 79% of the Modelled Bill Is Avoidable",
+    "task": "measure",
+    "task_title": "Turn it into a number people act on",
+    "problem": "The cost dashboard ranked the pipelines by cost per row, and the one that was wasting the most money came out as the cheapest of eight.",
+    "status": "done",
+    "date": "2026-12-18",
+    "product_line": "Data Engineering Pro",
+    "product_slug": "data-engineering-pro",
+    "repo_url": "https://github.com/phoebefu6/phoebe-the-builder/tree/main/data-engineering-pro/pipeline-cost-per-row",
+    "colab_url": "https://colab.research.google.com/github/phoebefu6/phoebe-the-builder/blob/main/data-engineering-pro/pipeline-cost-per-row/demo.ipynb"
   }
 ]
