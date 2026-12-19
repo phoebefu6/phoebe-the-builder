@@ -3260,5 +3260,19 @@
     "product_slug": "data-engineering-pro",
     "repo_url": "https://github.com/phoebefu6/phoebe-the-builder/tree/main/data-engineering-pro/pipeline-cost-per-row",
     "colab_url": "https://colab.research.google.com/github/phoebefu6/phoebe-the-builder/blob/main/data-engineering-pro/pipeline-cost-per-row/demo.ipynb"
+  },
+  {
+    "day": 234,
+    "slug": "data-roi-model",
+    "name": "Is the Data Team Worth It? - A 3.02x Value Case Rebuilt as a 27-Row Assumptions Register: Three Initiatives Claim 144% of One Measured Retention Gain, 96% of the Headline Rests on an Opinion, the Evidence Floor Is 0.54x, Independent Monte Carlo Never Loses Money While Correlated Opinions Give 4.8% Below 1x, Four Opinions Break the Case, and Measuring the Fraud Counterfactual Alone Restores Break-Even",
+    "task": "decide",
+    "task_title": "Choose, and be able to defend it",
+    "problem": "The data team's value slide said 3x, and the CFO could only argue with the total, so nobody learned which part of it was true.",
+    "status": "done",
+    "date": "2026-12-19",
+    "product_line": "Data Engineering Pro",
+    "product_slug": "data-engineering-pro",
+    "repo_url": "https://github.com/phoebefu6/phoebe-the-builder/tree/main/data-engineering-pro/data-roi-model",
+    "colab_url": "https://colab.research.google.com/github/phoebefu6/phoebe-the-builder/blob/main/data-engineering-pro/data-roi-model/demo.ipynb"
   }
 ]
