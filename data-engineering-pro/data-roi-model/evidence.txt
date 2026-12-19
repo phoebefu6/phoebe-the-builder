@@ -1,0 +1,60 @@
+data-roi-model evidence (fictional team, Generator seed 234)
+
+1. Claims, with the overlap cap
+initiative                claimed  after cap
+churn model                $1.01M     $0.70M
+retention dashboard        $0.30M     $0.21M
+CRM segmentation           $0.42M     $0.29M
+fraud rules                $1.56M     $1.56M
+inventory forecast         $0.26M     $0.26M
+self-serve BI              $2.04M     $2.04M
+data quality fixes         $0.81M     $0.81M
+pricing dashboard          $0.24M     $0.24M
+all eight                  $6.64M     $6.11M
+team cost $2.20M: headline ROI 3.02x, after the overlap cap 2.78x
+retention: three initiatives claim $1.73M of a $1.20M measured gain (144%)
+share of the headline resting on at least one opinion row: 96%
+
+2. Three stances
+point      $6.11M  ROI 2.78x  (the team's numbers)
+floor      $1.18M  ROI 0.54x  (opinion and benchmark rows at the CFO's low)
+hostile    $0.79M  ROI 0.36x  (every row at its low)
+
+3. Monte Carlo, 20,000 worlds, seed 234
+independent rows            P10 1.65x  median 2.01x  P(ROI < 1) 0.0%
+opinion rows move together  P10 1.21x  median 2.10x  P(ROI < 1) 4.8%
+the team's own point values sit above the median of their own ranges: point 2.78x vs median 2.01x
+
+4. Tornado: one row at its low
+assumption at its low  grade      value lost
+bi_cash                opinion        $2.04M
+bi_hours               opinion        $1.36M
+fraud_counterfactual   opinion        $1.04M
+dq_incidents           opinion        $0.63M
+dq_cost                benchmark      $0.63M
+bi_requests            measured       $0.51M
+price_uplift           opinion        $0.24M
+inv_cut                experiment     $0.20M
+retention rows that move the total by $0 at their low (the cap absorbs them): 8 of 9
+
+5. The CFO's attack, worst row first
+1. bi_cash                opinion    ROI 1.85x
+2. fraud_counterfactual   opinion    ROI 1.38x
+3. dq_incidents           opinion    ROI 1.09x
+4. price_uplift           opinion    ROI 0.98x
+the case falls below 1x after 4 assumptions, all of them opinion
+from the evidence floor, restoring one row breaks even: fraud_counterfactual (1.01x)
+
+6. Ten seeds
+seed  1  independent P10 1.65x P<1 0.01%  together P10 1.20x P<1 4.6%
+seed  2  independent P10 1.64x P<1 0.00%  together P10 1.20x P<1 4.5%
+seed  3  independent P10 1.65x P<1 0.00%  together P10 1.20x P<1 4.8%
+seed  4  independent P10 1.64x P<1 0.00%  together P10 1.20x P<1 4.6%
+seed  5  independent P10 1.65x P<1 0.00%  together P10 1.20x P<1 4.6%
+seed  6  independent P10 1.65x P<1 0.00%  together P10 1.21x P<1 4.3%
+seed  7  independent P10 1.64x P<1 0.00%  together P10 1.21x P<1 4.5%
+seed  8  independent P10 1.65x P<1 0.00%  together P10 1.21x P<1 4.5%
+seed  9  independent P10 1.64x P<1 0.00%  together P10 1.20x P<1 4.7%
+seed 10  independent P10 1.66x P<1 0.00%  together P10 1.22x P<1 4.4%
+
+python 3.11.11, numpy 1.26.4
