@@ -3274,5 +3274,19 @@
     "product_slug": "data-engineering-pro",
     "repo_url": "https://github.com/phoebefu6/phoebe-the-builder/tree/main/data-engineering-pro/data-roi-model",
     "colab_url": "https://colab.research.google.com/github/phoebefu6/phoebe-the-builder/blob/main/data-engineering-pro/data-roi-model/demo.ipynb"
+  },
+  {
+    "day": 235,
+    "slug": "llm-unit-economics",
+    "name": "Token Cost Is Not the Cost - a Fictional Support Workflow Priced per COMPLETED Task on Four Model Tiers: the Tier 161x Cheaper per Token Costs 5.9x More per Finished Task, Tokens Are 23.1% of the Dear Model's Cost and Under 1% of Every Cheaper Tier's, Two Retries Behind a 70% Validator Nearly Double the Cheap Model's Wrong Answers Reaching Customers (10.13% to 19.34%), the nano>mid>large Cascade Wins Only at a 99% Catch Rate or When an Escape Costs $1 or Less, and premium-large Is Cheapest in All 10 Seeds",
+    "task": "decide",
+    "task_title": "Choose, and be able to defend it",
+    "problem": "We picked the model that was 161 times cheaper per token, and every finished ticket cost us almost six times more.",
+    "status": "done",
+    "date": "2026-12-20",
+    "product_line": "Data Engineering Pro",
+    "product_slug": "data-engineering-pro",
+    "repo_url": "https://github.com/phoebefu6/phoebe-the-builder/tree/main/data-engineering-pro/llm-unit-economics",
+    "colab_url": "https://colab.research.google.com/github/phoebefu6/phoebe-the-builder/blob/main/data-engineering-pro/llm-unit-economics/demo.ipynb"
   }
 ]
