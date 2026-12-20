@@ -1,0 +1,121 @@
+{
+ "table": {
+  "premium-large": {
+   "tokens": 0.12460620000004524,
+   "calls": 1.0787,
+   "human": 0.036,
+   "escape": 0.37875,
+   "escaped": 0.02525,
+   "to_human": 0.009,
+   "total": 0.5393562000000452,
+   "token_share": 0.23102765853073495
+  },
+  "balanced-mid": {
+   "tokens": 0.026415570000003923,
+   "calls": 1.12265,
+   "human": 0.0662,
+   "escape": 0.72525,
+   "escaped": 0.04835,
+   "to_human": 0.01655,
+   "total": 0.8178655700000039,
+   "token_share": 0.032298180738924855
+  },
+  "fast-small": {
+   "tokens": 0.007961624000001132,
+   "calls": 1.2257,
+   "human": 0.1534,
+   "escape": 1.5495,
+   "escaped": 0.1033,
+   "to_human": 0.03835,
+   "total": 1.7108616240000012,
+   "token_share": 0.00465357565352762
+  },
+  "budget-nano": {
+   "tokens": 0.0010720544999999516,
+   "calls": 1.3801,
+   "human": 0.2954,
+   "escape": 2.90025,
+   "escaped": 0.19335,
+   "to_human": 0.07385,
+   "total": 3.1967220545000004,
+   "token_share": 0.0003353605605125503
+  },
+  "cascade nano>mid>large": {
+   "tokens": 0.013045509999999297,
+   "calls": 1.29165,
+   "human": 0.0106,
+   "escape": 1.67325,
+   "escaped": 0.11155,
+   "to_human": 0.00265,
+   "total": 1.6968955099999992,
+   "token_share": 0.007687868771601207
+  },
+  "routed by completed-task cost": {
+   "tokens": 0.12460620000004524,
+   "calls": 1.0787,
+   "human": 0.036,
+   "escape": 0.37875,
+   "escaped": 0.02525,
+   "to_human": 0.009,
+   "total": 0.5393562000000452,
+   "token_share": 0.23102765853073495
+  }
+ },
+ "list_price": {
+  "premium-large": 20.955882352941178,
+  "balanced-mid": 4.1911764705882355,
+  "fast-small": 1.1176470588235294,
+  "budget-nano": 0.1297794117647059
+ },
+ "escape_sweep": {
+  "0.0": {
+   "premium-large": 0.16927350000001995,
+   "balanced-mid": 0.10528111999999715,
+   "fast-small": 0.17314623999999992,
+   "budget-nano": 0.312273689,
+   "cascade nano>mid>large": 0.024315252000000342
+  },
+  "1.0": {
+   "premium-large": 0.19417350000001996,
+   "balanced-mid": 0.15248111999999714,
+   "fast-small": 0.2712462399999999,
+   "budget-nano": 0.498773689,
+   "cascade nano>mid>large": 0.13441525200000035
+  },
+  "2.0": {
+   "premium-large": 0.21907350000001996,
+   "balanced-mid": 0.19968111999999716,
+   "fast-small": 0.36934623999999994,
+   "budget-nano": 0.685273689,
+   "cascade nano>mid>large": 0.24451525200000035
+  },
+  "3.0": {
+   "premium-large": 0.24397350000001994,
+   "balanced-mid": 0.24688111999999715,
+   "fast-small": 0.4674462399999999,
+   "budget-nano": 0.8717736890000001,
+   "cascade nano>mid>large": 0.3546152520000003
+  },
+  "5.0": {
+   "premium-large": 0.29377350000001995,
+   "balanced-mid": 0.3412811199999971,
+   "fast-small": 0.6636462399999999,
+   "budget-nano": 1.244773689,
+   "cascade nano>mid>large": 0.5748152520000003
+  },
+  "10.0": {
+   "premium-large": 0.41827350000001995,
+   "balanced-mid": 0.5772811199999971,
+   "fast-small": 1.15414624,
+   "budget-nano": 2.177273689,
+   "cascade nano>mid>large": 1.1253152520000003
+  },
+  "15.0": {
+   "premium-large": 0.54277350000002,
+   "balanced-mid": 0.8132811199999971,
+   "fast-small": 1.64464624,
+   "budget-nano": 3.109773689,
+   "cascade nano>mid>large": 1.6758152520000003
+  }
+ }
+}

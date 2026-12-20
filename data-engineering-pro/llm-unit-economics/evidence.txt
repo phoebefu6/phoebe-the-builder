@@ -1,0 +1,55 @@
+llm-unit-economics evidence, seed 235, 20,000 tasks, python 3.11.11
+
+1. Price per token vs cost per completed task
+policy                          $/Mtok  calls   tokens $/done task tokens %
+premium-large                    20.96   1.08   0.1246      0.5394    23.1%
+balanced-mid                      4.19   1.12   0.0264      0.8179     3.2%
+fast-small                        1.12   1.23   0.0080      1.7109     0.5%
+budget-nano                       0.13   1.38   0.0011      3.1967     0.0%
+cascade nano>mid>large               -   1.29   0.0130      1.6969     0.8%
+routed by completed-task cost        -   1.08   0.1246      0.5394    23.1%
+cheapest per token: budget-nano (161x cheaper than premium-large); cheapest per completed task: premium-large
+budget-nano costs 5.9x premium-large per completed task
+
+2. Where the money goes, $ per task
+policy                           tokens   people  escapes escaped % to person %
+premium-large                    0.1246   0.0360   0.3787     2.53%       0.90%
+balanced-mid                     0.0264   0.0662   0.7252     4.83%       1.65%
+fast-small                       0.0080   0.1534   1.5495    10.33%       3.84%
+budget-nano                      0.0011   0.2954   2.9003    19.34%       7.38%
+cascade nano>mid>large           0.0130   0.0106   1.6732    11.15%       0.27%
+routed by completed-task cost    0.1246   0.0360   0.3787     2.53%       0.90%
+
+3. What retries buy
+model            $/task r=0 $/task r=2 escaped r=0 escaped r=2
+premium-large        0.5965     0.5394       1.47%       2.53%
+balanced-mid         0.8272     0.8179       2.83%       4.83%
+fast-small           1.5134     1.7109       5.79%      10.33%
+budget-nano          2.5776     3.1967      10.13%      19.34%
+
+4. Validator catch rate
+detect=0.3   cheapest premium-large            0.7682  premium-large 0.7682  cascade 3.7623
+detect=0.5   cheapest premium-large            0.6514  premium-large 0.6514  cascade 2.8012
+detect=0.7   cheapest premium-large            0.5428  premium-large 0.5428  cascade 1.6758
+detect=0.9   cheapest premium-large            0.3557  premium-large 0.3557  cascade 0.5900
+detect=0.99  cheapest cascade nano>mid>large   0.0983  premium-large 0.2561  cascade 0.0983
+
+5. Cost of a wrong answer reaching the customer
+escape=0.0   cheapest cascade nano>mid>large   0.0243  premium-large 0.1693  cascade 0.0243
+escape=1.0   cheapest cascade nano>mid>large   0.1344  premium-large 0.1942  cascade 0.1344
+escape=2.0   cheapest balanced-mid             0.1997  premium-large 0.2191  cascade 0.2445
+escape=3.0   cheapest premium-large            0.2440  premium-large 0.2440  cascade 0.3546
+escape=5.0   cheapest premium-large            0.2938  premium-large 0.2938  cascade 0.5748
+escape=15.0  cheapest premium-large            0.5428  premium-large 0.5428  cascade 1.6758
+
+6. Other seeds
+seed  1: cheapest premium-large    0.4791  nano/large 6.50x
+seed  2: cheapest premium-large    0.5421  nano/large 5.83x
+seed  3: cheapest premium-large    0.5431  nano/large 5.99x
+seed  4: cheapest premium-large    0.4805  nano/large 6.52x
+seed  5: cheapest premium-large    0.5704  nano/large 5.42x
+seed  6: cheapest premium-large    0.5320  nano/large 5.90x
+seed  7: cheapest premium-large    0.5343  nano/large 6.11x
+seed  8: cheapest premium-large    0.5411  nano/large 5.84x
+seed  9: cheapest premium-large    0.5388  nano/large 5.82x
+seed 10: cheapest premium-large    0.4904  nano/large 6.34x
