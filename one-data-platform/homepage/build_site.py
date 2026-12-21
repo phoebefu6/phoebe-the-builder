@@ -234,6 +234,7 @@ TASK_OF = {
     "pipeline-cost-per-row": "measure",
     "data-roi-model": "decide",
     "llm-unit-economics": "decide",
+    "segment-mover": "infer",
     "prompt-linter": "evaluate", "prompt-registry": "evaluate",
     "fewshot-selector": "evaluate", "llm-router": "evaluate",
     "llm-cost-tracker": "evaluate", "token-cost-estimator": "evaluate",

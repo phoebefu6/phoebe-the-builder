@@ -3288,5 +3288,19 @@
     "product_slug": "data-engineering-pro",
     "repo_url": "https://github.com/phoebefu6/phoebe-the-builder/tree/main/data-engineering-pro/llm-unit-economics",
     "colab_url": "https://colab.research.google.com/github/phoebefu6/phoebe-the-builder/blob/main/data-engineering-pro/llm-unit-economics/demo.ipynb"
+  },
+  {
+    "day": 236,
+    "slug": "segment-mover",
+    "name": "Which Segment Moved the Metric? - Six Segment Scans Over 107 Slices of a Fictional Shop, Scored in Three Worlds With a Known Answer: When Only the Traffic Mix Changed Every Scan Blamed a Segment (0.0% Right, BH Still Flags 14.04 Slices) While Splitting Rate From Mix First Is Right 99.7%, Uncorrected z Flags Something in 98.0% of Quiet Weeks, a 30% Break in a 4.2% Slice Moves the Headline -0.006 pp, and Ranking by Contribution Names the Parent So It Gets Worse as the Break Grows (48.5% at a 50% Drop)",
+    "task": "infer",
+    "task_title": "Decide what is actually true",
+    "problem": "Conversion fell, the segment scan named a culprit, and nothing about that segment had changed: only the traffic mix had.",
+    "status": "done",
+    "date": "2026-12-21",
+    "product_line": "Analytics Engineering & BI",
+    "product_slug": "analytics-engineering-bi",
+    "repo_url": "https://github.com/phoebefu6/phoebe-the-builder/tree/main/analytics-engineering-bi/segment-mover",
+    "colab_url": "https://colab.research.google.com/github/phoebefu6/phoebe-the-builder/blob/main/analytics-engineering-bi/segment-mover/demo.ipynb"
   }
 ]

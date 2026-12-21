@@ -241,6 +241,7 @@ Each one started with something breaking in a real pipeline: a metric that disag
 | [The Control Group Is a Fitted Object, and Its Credential Is the Objective Function](data-science-cookbook/synthetic-control/) | One market got the intervention and there was never going to be a control group, so a weighted average of the other markets is fitted to stand in for… |
 | [Two Analysts, One Dataset, Two Verdicts - a p = 0.05 Result Is Evidence for the Null Once n Is Large](data-science-cookbook/bayes-vs-p/) | One analyst reported "significant, p = 0.047", the other ran a Bayesian test on the same numbers and reported "strong evidence of no effect" - and… |
 | [Variance Reduction Is a Bet on a Correlation You Already Collected](data-science-cookbook/cuped-variance/) | The test needs six weeks, and somebody says CUPED will halve it. The first claim is arithmetic. |
+| [Which Segment Moved the Metric? - Six Segment Scans Over 107 Slices of a Fictional Shop, Scored in Three Worlds With a Known Answer: When Only the Traffic Mix Changed Every Scan Blamed a Segment (0.0% Right, BH Still Flags 14.04 Slices) While Splitting Rate From Mix First Is Right 99.7%, Uncorrected z Flags Something in 98.0% of Quiet Weeks, a 30% Break in a 4.2% Slice Moves the Headline -0.006 pp, and Ranking by Contribution Names the Parent So It Gets Worse as the Break Grows (48.5% at a 50% Drop)](analytics-engineering-bi/segment-mover/) | Conversion fell, the segment scan named a culprit, and nothing about that segment had changed: only the traffic mix had. |
 
 
 ---
