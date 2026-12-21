@@ -1,0 +1,68 @@
+segment-mover evidence, seed 236, 300,000 visits a week, 107 slices, python 3.11.11
+
+1. One fortnight in each world
+planted  total -0.006 pp = rate -0.010 pp + mix +0.004 pp
+  pct_change       names country=DE & device=android
+  raw_z            names country=DE & device=android
+  bonferroni       names country=DE & device=android
+  bh               names country=DE & device=android
+  bh_contribution  names country=DE & device=android
+mix      total -0.227 pp = rate +0.050 pp + mix -0.277 pp
+  pct_change       names country=FR & channel=email
+  raw_z            names country=US
+  bonferroni       names country=US
+  bh               names country=US
+  bh_contribution  names country=US
+null     total +0.039 pp = rate +0.036 pp + mix +0.003 pp
+  pct_change       names country=BR & channel=paid_social
+  raw_z            names country=SG & device=ios
+  bonferroni       names country=SG & device=ios
+  bh               names country=SG & device=ios
+  bh_contribution  names (nothing)
+
+2. Right answer, 300 fortnights per world
+method            planted      mix     null    worst
+pct_change          44.3%     0.0%     0.0%     0.0%
+raw_z               88.7%     0.0%     2.0%     0.0%
+bonferroni          71.0%     0.0%    96.0%     0.0%
+bh                  71.0%     0.0%    95.7%     0.0%
+bh_contribution     55.7%     0.0%    95.7%     0.0%
+mix_first           66.3%    99.7%    95.7%    66.3%
+right answer: planted = country=DE & device=android; mix = 'the traffic mix'; null = nothing
+
+3. Flags raised
+method           null: flags    any  mix: flags planted: false
+pct_change             15.80 100.0%       29.03          11.80
+raw_z                   5.43  98.0%       26.09           3.53
+bonferroni              0.05   4.0%        6.52           0.03
+bh                      0.08   4.3%       14.04           0.09
+bh_contribution         0.08   4.3%       14.04           0.09
+107 slices scanned; 'planted: false' counts flagged slices containing no Android user in Germany
+
+4. Small slices and the real cause
+planted slice traffic share 4.2%
+planted  median share of the top slice: pct_change 2.5%, largest |z| 4.2%
+mix      median share of the top slice: pct_change 1.4%, largest |z| 40.0%
+null     median share of the top slice: pct_change 1.4%, largest |z| 4.9%
+mix world: channel=paid_social, the only thing that changed, is BH-flagged in 1.7% of fortnights
+
+5. Where the top slice lands, planted world
+method           DE&android DE or android other/mix  nothing
+bh                    71.0%          0.7%      2.7%    25.7%
+bh_contribution       55.7%         11.0%      7.7%    25.7%
+mix_first             66.3%          0.7%      7.3%    25.7%
+
+6. Size of the break vs right answer, planted world
+ drop      pct_change           raw_z              bh bh_contribution       mix_first
+  10%            1.0%            7.5%            2.0%            2.0%            2.0%
+  20%            9.5%           44.5%           16.0%           13.0%           15.5%
+  30%           46.0%           86.5%           69.5%           55.5%           63.5%
+  40%           76.5%           99.5%           98.0%           68.0%           94.0%
+  50%           90.0%          100.0%          100.0%           48.5%           97.5%
+
+7. Other seeds
+seed 1: mix_first planted 78% mix 99% null 96% | bh planted 83% mix 0% null 96%
+seed 2: mix_first planted 69% mix 98% null 99% | bh planted 71% mix 0% null 99%
+seed 3: mix_first planted 70% mix 98% null 96% | bh planted 75% mix 0% null 96%
+seed 4: mix_first planted 71% mix 100% null 96% | bh planted 79% mix 0% null 96%
+seed 5: mix_first planted 72% mix 99% null 95% | bh planted 74% mix 0% null 95%
