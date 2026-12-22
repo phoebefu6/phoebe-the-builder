@@ -235,6 +235,7 @@ TASK_OF = {
     "data-roi-model": "decide",
     "llm-unit-economics": "decide",
     "segment-mover": "infer",
+    "top-n-with-ties": "measure",
     "prompt-linter": "evaluate", "prompt-registry": "evaluate",
     "fewshot-selector": "evaluate", "llm-router": "evaluate",
     "llm-cost-tracker": "evaluate", "token-cost-estimator": "evaluate",
