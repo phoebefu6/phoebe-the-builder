@@ -1,0 +1,54 @@
+top-n-with-ties evidence (seeded; fictional data, real engines)
+python 3.11.11, duckdb 1.5.3 (default threads 8), sqlite 3.51.1, pandas 2.1.4, numpy 1.26.4
+
+1. One fictional month (seed 0), 200 reps, 'top 10 by deals'
+10th place = 19 deals; 5 reps above it, 7 tied on it for 5 seats; 7 reps in or out by row order
+  DuckDB  ORDER BY deals DESC LIMIT 10            10 rows
+  DuckDB  ROW_NUMBER() <= 10                      10 rows
+  DuckDB  RANK() <= 10                            12 rows
+  DuckDB  DENSE_RANK() <= 10                     100 rows
+  SQLite  ORDER BY deals DESC LIMIT 10            10 rows
+  pandas  nlargest(10)                            10 rows
+  pandas  sort_values().head(10)                  10 rows
+  DuckDB  ORDER BY deals DESC, rep_id LIMIT 10    10 rows
+
+2. Rows returned for 'top 10', 200 months
+method                                           mean  min  max
+DuckDB  ORDER BY deals DESC LIMIT 10            10.00   10   10
+DuckDB  ROW_NUMBER() <= 10                      10.00   10   10
+DuckDB  RANK() <= 10                            12.78   10   21
+DuckDB  DENSE_RANK() <= 10                      99.14   48  152
+SQLite  ORDER BY deals DESC LIMIT 10            10.00   10   10
+pandas  nlargest(10)                            10.00   10   10
+pandas  sort_values().head(10)                  10.00   10   10
+DuckDB  ORDER BY deals DESC, rep_id LIMIT 10    10.00   10   10
+
+3. Same rows reloaded in 10 orders per month: share of months whose answer changed
+method                                          months moved  mean sets
+DuckDB  ORDER BY deals DESC LIMIT 10                  83.0%       5.63
+DuckDB  ROW_NUMBER() <= 10                            83.0%       5.63
+DuckDB  RANK() <= 10                                   0.0%       1.00
+DuckDB  DENSE_RANK() <= 10                             0.0%       1.00
+SQLite  ORDER BY deals DESC LIMIT 10                  83.0%       5.62
+pandas  nlargest(10)                                  83.0%       5.62
+pandas  sort_values().head(10)                        83.0%       5.62
+DuckDB  ORDER BY deals DESC, rep_id LIMIT 10           0.0%       1.00
+months whose 10th place is a tie that splits: 83.0%; reps in or out by row order per month: mean 5.19, max 12
+months where DuckDB LIMIT, SQLite LIMIT, nlargest and head pick the same 10 from one file: 18.0%
+
+4. How often 10th place is split by a tie, by the metric's grain
+deals (count)              10th place split by a tie in 83.0% of months
+revenue rounded to $1k     10th place split by a tie in 23.0% of months
+revenue to the cent        10th place split by a tie in  0.0% of months
+
+5. 1,000,000 rows, 1,000 score levels: the same query 30 times, same table
+threads=8  tiebreak=no  17 distinct top-100s in 30 runs
+threads=8  tiebreak=yes  1 distinct top-100s in 30 runs
+threads=1  tiebreak=no   1 distinct top-100s in 30 runs
+threads=1  tiebreak=yes  1 distinct top-100s in 30 runs
+
+6. The same board paged 100 at a time with LIMIT/OFFSET, 20 pages
+threads=8  tiebreak=no  shown 2000, distinct 1222, duplicates 778, rows that beat the cut never shown 778
+threads=8  tiebreak=yes shown 2000, distinct 2000, duplicates 0, rows that beat the cut never shown 0
+threads=1  tiebreak=no  shown 2000, distinct 1238, duplicates 762, rows that beat the cut never shown 762
+threads=1  tiebreak=yes shown 2000, distinct 2000, duplicates 0, rows that beat the cut never shown 0
