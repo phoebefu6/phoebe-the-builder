@@ -1,0 +1,89 @@
+average-of-averages evidence (seeded; fictional chain, real engines, real Berkeley table)
+python 3.11.11, duckdb 1.5.3, sqlite 3.51.1, pandas 2.1.4, numpy 1.26.4
+
+1. One fictional month (seed 0): eleven readers of 'overall conversion'
+1200 rows, 58 closed store-days, 324,123 visits, 40,002 orders
+DuckDB  SUM(orders) / SUM(visits)           12.34%   +0.00 pp
+DuckDB  SUM(rate*visits) / SUM(visits)      12.34%   +0.00 pp
+DuckDB  AVG(rate)                           17.36%   +5.02 pp
+DuckDB  AVG(COALESCE(rate, 0))              16.52%   +4.18 pp
+DuckDB  AVG of each store's AVG(rate)       17.43%   +5.09 pp
+DuckDB  AVG of 4 correct format rates       15.70%   +3.36 pp
+SQLite  AVG(rate)                           17.36%   +5.02 pp
+SQLite  SUM(orders) / SUM(visits)            0.00%  -12.34 pp
+pandas  pivot_table(margins=True) 'All'     17.36%   +5.02 pp
+NumPy   average(rate, weights=visits)         nan%
+NumPy   average(rate, weights=orders)       14.77%   +2.43 pp
+
+2. The same month by store format
+flagship   40.5% of visits   converts  7.98%
+mall       32.7% of visits   converts 11.81%
+street     22.7% of visits   converts 18.81%
+kiosk       4.0% of visits   converts 24.21%
+
+3. Gap to SUM/SUM over 200 months in three worlds
+[big stores convert worse]
+  DuckDB  SUM(orders) / SUM(visits)          mean   +0.00 pp   worst   +0.00 pp
+  DuckDB  SUM(rate*visits) / SUM(visits)     mean   +0.00 pp   worst   +0.00 pp
+  DuckDB  AVG(rate)                          mean   +5.45 pp   worst   +6.37 pp
+  DuckDB  AVG(COALESCE(rate, 0))             mean   +4.57 pp   worst   +5.69 pp
+  DuckDB  AVG of each store's AVG(rate)      mean   +5.45 pp   worst   +6.32 pp
+  DuckDB  AVG of 4 correct format rates      mean   +3.92 pp   worst   +4.72 pp
+  SQLite  AVG(rate)                          mean   +5.45 pp   worst   +6.37 pp
+  SQLite  SUM(orders) / SUM(visits)          mean  -12.14 pp   worst  -12.92 pp
+  pandas  pivot_table(margins=True) 'All'    mean   +5.45 pp   worst   +6.37 pp
+  NumPy   average(rate, weights=visits)      nan in 100.0% of months
+  NumPy   average(rate, weights=orders)      mean   +2.27 pp   worst   +2.81 pp
+[size unrelated to rate]
+  DuckDB  SUM(orders) / SUM(visits)          mean   +0.00 pp   worst   +0.00 pp
+  DuckDB  SUM(rate*visits) / SUM(visits)     mean   +0.00 pp   worst   +0.00 pp
+  DuckDB  AVG(rate)                          mean   +0.02 pp   worst   +0.78 pp
+  DuckDB  AVG(COALESCE(rate, 0))             mean   -0.74 pp   worst   -1.64 pp
+  DuckDB  AVG of each store's AVG(rate)      mean   +0.02 pp   worst   +0.79 pp
+  DuckDB  AVG of 4 correct format rates      mean   -0.01 pp   worst   -0.54 pp
+  SQLite  AVG(rate)                          mean   +0.02 pp   worst   +0.78 pp
+  SQLite  SUM(orders) / SUM(visits)          mean  -15.06 pp   worst  -16.21 pp
+  pandas  pivot_table(margins=True) 'All'    mean   +0.02 pp   worst   +0.78 pp
+  NumPy   average(rate, weights=visits)      nan in 100.0% of months
+  NumPy   average(rate, weights=orders)      mean   +0.44 pp   worst   +0.83 pp
+[big stores convert better]
+  DuckDB  SUM(orders) / SUM(visits)          mean   +0.00 pp   worst   +0.00 pp
+  DuckDB  SUM(rate*visits) / SUM(visits)     mean   +0.00 pp   worst   +0.00 pp
+  DuckDB  AVG(rate)                          mean   -5.78 pp   worst   -7.77 pp
+  DuckDB  AVG(COALESCE(rate, 0))             mean   -6.48 pp   worst   -8.50 pp
+  DuckDB  AVG of each store's AVG(rate)      mean   -5.78 pp   worst   -7.77 pp
+  DuckDB  AVG of 4 correct format rates      mean   -3.71 pp   worst   -5.20 pp
+  SQLite  AVG(rate)                          mean   -5.78 pp   worst   -7.77 pp
+  SQLite  SUM(orders) / SUM(visits)          mean  -19.76 pp   worst  -21.94 pp
+  pandas  pivot_table(margins=True) 'All'    mean   -5.78 pp   worst   -7.77 pp
+  NumPy   average(rate, weights=visits)      nan in 100.0% of months
+  NumPy   average(rate, weights=orders)      mean   +2.10 pp   worst   +3.32 pp
+
+4. The gap is a covariance
+month 0: gap +5.0205 pp, -cov(visits, rate)/mean(visits) +5.0205 pp
+largest disagreement over 600 months below 1e-12: True
+
+5. Correct rows, then a plain average, at five grains of the same month
+SUM / SUM at every grain  12.34%
+average of 1142 correct store x day  rates  17.36%
+average of   40 correct store        rates  17.43%
+average of  120 correct format x day rates  15.69%
+average of   30 correct day          rates  12.35%
+average of    4 correct format       rates  15.70%
+
+6. Month over month: does AVG(rate) move the same way as the true rate?
+kiosk traffic moves: opposite directions in 30 of 200 month pairs (15.0%); largest true move among them 0.34 pp; median true move over all pairs 0.25 pp
+kiosk traffic fixed: opposite directions in 12 of 200 month pairs (6.0%); largest true move among them 0.19 pp; median true move over all pairs 0.23 pp
+
+7. A real table: Berkeley admissions, 1973
+4,526 applicants: 2,691 men, 1,835 women
+dept A  men  62.1% of  825   women  82.4% of  108   women minus men  +20.3 pp
+dept B  men  63.0% of  560   women  68.0% of   25   women minus men   +5.0 pp
+dept C  men  36.9% of  325   women  34.1% of  593   women minus men   -2.9 pp
+dept D  men  33.1% of  417   women  34.9% of  375   women minus men   +1.8 pp
+dept E  men  27.7% of  191   women  23.9% of  393   women minus men   -3.8 pp
+dept F  men   5.9% of  373   women   7.0% of  341   women minus men   +1.1 pp
+women's rate is higher in 4 of 6 departments
+pooled: SUM / SUM                 men  44.5%  women  30.4%  women minus men  -14.2 pp
+plain average of 6 departments    men  38.1%  women  41.7%  women minus men   +3.6 pp
+both weighted by all applicants   men  38.7%  women  43.0%  women minus men   +4.3 pp
