@@ -3316,5 +3316,19 @@
     "product_slug": "analytics-engineering-bi",
     "repo_url": "https://github.com/phoebefu6/phoebe-the-builder/tree/main/analytics-engineering-bi/top-n-with-ties",
     "colab_url": "https://colab.research.google.com/github/phoebefu6/phoebe-the-builder/blob/main/analytics-engineering-bi/top-n-with-ties/demo.ipynb"
+  },
+  {
+    "day": 238,
+    "slug": "average-of-averages",
+    "name": "The Dashboard Total Does Not Match the Rows - Eleven Real Readers of \"Overall Conversion\" on a Fictional 40-Store Chain: SUM/SUM Is 12.34% While AVG(rate) and the pandas pivot_table 'All' Row Say 17.36%, SQLite Integer Division Returns 0.00% and np.average With the Correct Weights Returns nan, the Gap Is Exactly -cov(visits, rate)/mean(visits), It Vanishes When Size and Rate Are Unrelated (+0.02 pp), and on the Real Berkeley 1973 Table the Choice of Total Row Flips Women From 14.2 pp Behind to 4.3 pp Ahead",
+    "task": "measure",
+    "task_title": "Turn it into a number people act on",
+    "problem": "Every store's conversion rate on the dashboard was right, and the total underneath them was wrong by five points, because it averaged the rates.",
+    "status": "done",
+    "date": "2026-12-23",
+    "product_line": "Analytics Engineering & BI",
+    "product_slug": "analytics-engineering-bi",
+    "repo_url": "https://github.com/phoebefu6/phoebe-the-builder/tree/main/analytics-engineering-bi/average-of-averages",
+    "colab_url": "https://colab.research.google.com/github/phoebefu6/phoebe-the-builder/blob/main/analytics-engineering-bi/average-of-averages/demo.ipynb"
   }
 ]
