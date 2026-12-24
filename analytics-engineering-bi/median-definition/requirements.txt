@@ -1,0 +1,10 @@
+# Pins read off the interpreter that actually ran this build, not copied from a neighbour.
+numpy==1.26.4
+pandas==2.1.4
+polars==1.41.2
+duckdb==1.5.3
+pyarrow==14.0.2  # a reader here, and what streamlit dataframes need; unpinned, CI pulls one that wants NumPy 2
+matplotlib==3.11.0
+streamlit==1.58.0
+pytest==7.4.0
+nbconvert==7.10.0
