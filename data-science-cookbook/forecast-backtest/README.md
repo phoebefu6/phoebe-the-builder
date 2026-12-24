@@ -98,8 +98,8 @@ mostly a statement about the long horizons - a model chosen on it was chosen on 
 - **After:** the protocol is treated as an estimator - report the spread across origins, step
   origins by the horizon, hold out the selection, and know what the published standard error is
   worth (often one fold).
-- **Estimated ROI:** avoids the two expensive mistakes - shipping a model that won a draw,
-  and rejecting one that lost it.
+- **Estimated ROI:** avoids the two expensive mistakes - shipping a model that won by luck,
+  and rejecting one that lost by luck.
 
 ## Tech Stack
 Python - numpy (all forecasters and protocols hand-rolled, no statsmodels) - Streamlit -

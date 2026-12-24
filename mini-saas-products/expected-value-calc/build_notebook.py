@@ -231,7 +231,7 @@ print("'build if adoption clears about 33 seats' - which somebody can go and che
     c.append(md("""
 ## 6. Positive expected value, and you still go broke
 
-A risk: 50% chance of ×1.5, otherwise ×0.6, staked on your whole bankroll.
+A risky choice: 50% chance of ×1.5, otherwise ×0.6, staked on your whole budget.
 The average multiplier is 1.05 per round. The growth a single run experiences is
 the *geometric* mean, and it is below 1.
 """))

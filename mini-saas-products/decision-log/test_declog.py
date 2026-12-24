@@ -83,7 +83,7 @@ def test_absolute_and_points_pay_for_certainty():
 def test_the_two_improper_rules_fail_differently_below_a_coin_flip():
     """`absolute` collapses to 0. The points game stakes the most it can.
 
-    `confidence_points` wagers the number written down, so below 0.5 the
+    `confidence_points` stakes the number written down, so below 0.5 the
     optimum is the largest stake still on the favoured side - 0.499, not 0.
     Different mechanism, same result: the report is never the belief.
     """

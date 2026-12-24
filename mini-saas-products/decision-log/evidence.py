@@ -79,7 +79,7 @@ def section_3_the_optimal_lie() -> None:
     for name in ("absolute", "confidence_points"):
         row = D.optimal_lie_table(name, (0.10, 0.30, 0.45))
         print(f"    {name:<19} " + "  ".join(f"believe {p:.2f} -> say {q:.3f}" for p, q in row))
-    print("`absolute` collapses to 0. The points game wagers the NUMBER WRITTEN DOWN, so the")
+    print("`absolute` collapses to 0. The points game stakes the NUMBER WRITTEN DOWN, so the")
     print("best play is the largest stake still on the favoured side - 0.499. Two mechanisms,")
     print("one outcome: under neither rule is the report ever the belief.")
     print("'What was our hit rate?' throws away the only number that made the log an")

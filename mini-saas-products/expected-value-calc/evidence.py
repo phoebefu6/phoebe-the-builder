@@ -140,7 +140,7 @@ def section_5_what_would_have_to_be_true() -> None:
 
 def section_6_repeating_the_bet() -> None:
     rule("6. Positive expected value, and you still go broke.")
-    print(f"A risk: {E.P_UP:.0%} chance of x{E.UP}, otherwise x{E.DOWN}, on your whole stake.\n")
+    print(f"A risky choice: {E.P_UP:.0%} chance of x{E.UP}, otherwise x{E.DOWN}, on your whole stake.\n")
     print(f"    average multiplier per round   {E.ensemble_growth():.4f}   "
           f"(above 1: positive expected value)")
     print(f"    growth a single run experiences {E.time_average_growth():.4f}   "
@@ -164,7 +164,7 @@ def section_6_repeating_the_bet() -> None:
     print("The average is carried by a vanishing set of paths nobody is on.")
     print(f"\nMaximising expected LOG wealth instead gives a stake of "
           f"{E.kelly_fraction():.0%}, which turns the")
-    print("same risk into a median that grows. Same bet, same probabilities, different")
+    print("same choice into a median that grows. Same bet, same probabilities, different")
     print("question - and the question is set by whether the decision repeats.")
 
 

@@ -11,7 +11,7 @@ module measures:
   * **Comparing point estimates.** The option with the higher expected value
     can be the worse one most of the time. EV ranks the mean; nobody
     experiences the mean once.
-  * **Repeating the bet.** A risk with positive expected value can have
+  * **Repeating the bet.** A risky choice with positive expected value can have
     negative growth when the payoffs multiply rather than add. Maximise EV
     across a sequence and you go broke while the average goes up.
   * **Deciding at all.** Sometimes the answer is to find out first, and
@@ -405,7 +405,7 @@ def information_value() -> Dict[str, float]:
 # 5. Repeating the bet: the average goes up and you go broke
 # --------------------------------------------------------------------------
 
-#: A risk with unambiguously positive expected value, per round.
+#: A risky choice with unambiguously positive expected value, per round.
 UP, DOWN, P_UP = 1.5, 0.6, 0.5
 
 

@@ -106,7 +106,7 @@ The decision is not *"build, by 29,000"*. It is *"build if adoption clears about
 
 ### 6. Positive expected value, and you still go broke
 
-A risk: 50% chance of ×1.5, otherwise ×0.6, staked on the whole bankroll.
+A risky choice: 50% chance of ×1.5, otherwise ×0.6, staked on the whole budget.
 
 | | |
 |---|---|

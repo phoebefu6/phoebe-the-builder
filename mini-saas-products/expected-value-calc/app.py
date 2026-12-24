@@ -146,7 +146,7 @@ with tab_decide:
 # --------------------------------------------------------------------------
 with tab_repeat:
     st.markdown(
-        f"A risk: **{E.P_UP:.0%}** chance of **×{E.UP}**, otherwise **×{E.DOWN}**. "
+        f"A risky choice: **{E.P_UP:.0%}** chance of **×{E.UP}**, otherwise **×{E.DOWN}**. "
         "The average multiplier per round is above 1, so expected value says take it "
         "with everything you have."
     )

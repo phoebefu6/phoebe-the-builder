@@ -68,7 +68,7 @@ The three improper rules misreport **99 of 99** beliefs. Not some. All of them.
 | 0.70 | 0.70 | **1.00** | **1.00** |
 | 0.90 | 0.90 | **1.00** | **1.00** |
 
-Below a coin flip the two improper rules fail by *different mechanisms*: `absolute` collapses to 0.00, while `confidence_points` wagers the number written down and so lands on **0.499** - the largest stake still on the favoured side. Two mechanisms, one outcome: the report is never the belief.
+Below a coin flip the two improper rules fail by *different mechanisms*: `absolute` collapses to 0.00, while `confidence_points` stakes the number written down and so lands on **0.499** - the largest stake still on the favoured side. Two mechanisms, one outcome: the report is never the belief.
 
 `threshold_01` fails a third way. At p=0.70 **every report in [0.50, 1.00] scores identically** - a plateau half the range wide. It does not punish confidence; it cannot see confidence. "What was our hit rate?" throws away the only number that made the log an instrument.
 
