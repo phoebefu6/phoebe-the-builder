@@ -3330,5 +3330,19 @@
     "product_slug": "analytics-engineering-bi",
     "repo_url": "https://github.com/phoebefu6/phoebe-the-builder/tree/main/analytics-engineering-bi/average-of-averages",
     "colab_url": "https://colab.research.google.com/github/phoebefu6/phoebe-the-builder/blob/main/analytics-engineering-bi/average-of-averages/demo.ipynb"
+  },
+  {
+    "day": 239,
+    "slug": "median-definition",
+    "name": "Two Tools, Two Medians - Ten Real Readers of the Same Twelve Fictional Tickets: the Median Is 24, 31 or 38 Hours and the p95 Runs From 60.00 (polars) to 107.25 (Python statistics.quantiles, Above the Longest Ticket), polars median() and quantile(0.5) Disagree With Each Other, a 90-Hour p95 Target Passes 142 of 200 Teams in pandas and 78 in OFFSET SQL While 103 Truly Meet It, and NumPy 1.26.4 Breaks Type 3 Ties the Wrong Way",
+    "task": "measure",
+    "task_title": "Turn it into a number people act on",
+    "problem": "Two tools were asked for the 95th percentile of the same twelve tickets; one said 60 hours, the other said 107, and neither one had a bug.",
+    "status": "done",
+    "date": "2026-12-24",
+    "product_line": "Analytics Engineering & BI",
+    "product_slug": "analytics-engineering-bi",
+    "repo_url": "https://github.com/phoebefu6/phoebe-the-builder/tree/main/analytics-engineering-bi/median-definition",
+    "colab_url": "https://colab.research.google.com/github/phoebefu6/phoebe-the-builder/blob/main/analytics-engineering-bi/median-definition/demo.ipynb"
   }
 ]

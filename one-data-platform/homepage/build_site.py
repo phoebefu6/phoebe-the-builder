@@ -237,6 +237,7 @@ TASK_OF = {
     "segment-mover": "infer",
     "top-n-with-ties": "measure",
     "average-of-averages": "measure",
+    "median-definition": "measure",
     "prompt-linter": "evaluate", "prompt-registry": "evaluate",
     "fewshot-selector": "evaluate", "llm-router": "evaluate",
     "llm-cost-tracker": "evaluate", "token-cost-estimator": "evaluate",
