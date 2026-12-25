@@ -238,6 +238,7 @@ TASK_OF = {
     "top-n-with-ties": "measure",
     "average-of-averages": "measure",
     "median-definition": "measure",
+    "date-bucketing": "measure",
     "prompt-linter": "evaluate", "prompt-registry": "evaluate",
     "fewshot-selector": "evaluate", "llm-router": "evaluate",
     "llm-cost-tracker": "evaluate", "token-cost-estimator": "evaluate",

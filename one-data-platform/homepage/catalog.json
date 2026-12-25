@@ -3344,5 +3344,19 @@
     "product_slug": "analytics-engineering-bi",
     "repo_url": "https://github.com/phoebefu6/phoebe-the-builder/tree/main/analytics-engineering-bi/median-definition",
     "colab_url": "https://colab.research.google.com/github/phoebefu6/phoebe-the-builder/blob/main/analytics-engineering-bi/median-definition/demo.ipynb"
+  },
+  {
+    "day": 240,
+    "slug": "date-bucketing",
+    "name": "The Month Totals Moved Overnight - Fifteen Real Readers of \"the Week\" Over 1,461 Days: Friday 1 January 2027 Gets Six Names and Three Readers Call It 2027-W53, year(d), week(d) Merges 9 Days 366 Days Apart, Sunday Is Day 0, 6 or 7, a Flat Fictional Shop Shows -35% Then -65% at New Year in %U Weeks and Grows +1.92% in the 53-Week Year, Month Totals From a Weekly Table Miss by -17.65% to +21.19%, and Moving the Week Start From Monday to Sunday Moves 16 of 48 Months by 20% or 25%",
+    "task": "measure",
+    "task_title": "Turn it into a number people act on",
+    "problem": "Someone changed the week start from Monday to Sunday, and a third of the month totals moved by 20% or more, in a shop whose sales never changed.",
+    "status": "done",
+    "date": "2026-12-25",
+    "product_line": "Analytics Engineering & BI",
+    "product_slug": "analytics-engineering-bi",
+    "repo_url": "https://github.com/phoebefu6/phoebe-the-builder/tree/main/analytics-engineering-bi/date-bucketing",
+    "colab_url": "https://colab.research.google.com/github/phoebefu6/phoebe-the-builder/blob/main/analytics-engineering-bi/date-bucketing/demo.ipynb"
   }
 ]
