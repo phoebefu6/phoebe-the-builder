@@ -1,0 +1,100 @@
+date-bucketing evidence (seeded; fictional shop, real engines)
+python 3.11.11, duckdb 1.5.3, sqlite 3.51.1, pandas 2.1.4, polars 1.41.2, numpy 1.26.4
+
+1. Six days at the turn of two years: what each reader calls the week
+                                           Mon 30 Dec 24 Sun 27 Dec 26 Mon 28 Dec 26 Fri 01 Jan 27 Sun 03 Jan 27 Mon 04 Jan 27
+DuckDB  date_trunc('week', d)                 2024-12-30    2026-12-21    2026-12-28    2026-12-28    2026-12-28    2027-01-04
+DuckDB  time_bucket(INTERVAL 7 DAYS, d)       2024-12-30    2026-12-21    2026-12-28    2026-12-28    2026-12-28    2027-01-04
+DuckDB  yearweek(d)                             2025-W01      2026-W52      2026-W53      2026-W53      2026-W53      2027-W01
+DuckDB  year(d), week(d)                        2024-W01      2026-W52      2026-W53      2027-W53      2027-W53      2027-W01
+DuckDB  strftime(d, '%Y-%U')                    2024-U52      2026-U52      2026-U52      2027-U00      2027-U01      2027-U01
+SQLite  strftime('%Y-%W', d)                    2024-W53      2026-W51      2026-W52      2027-W00      2027-W00      2027-W01
+SQLite  strftime('%G-%V', d)                    2025-W01      2026-W52      2026-W53      2026-W53      2026-W53      2027-W01
+SQLite  date(d, 'weekday 1', '-7 days')       2024-12-23    2026-12-21    2026-12-21    2026-12-28    2026-12-28    2026-12-28
+SQLite  date(d, 'weekday 0', '-6 days')       2024-12-30    2026-12-21    2026-12-28    2026-12-28    2026-12-28    2027-01-04
+pandas  resample('W')                         2025-01-05    2026-12-27    2027-01-03    2027-01-03    2027-01-03    2027-01-10
+pandas  dt.to_period('W')                     2024-12-30    2026-12-21    2026-12-28    2026-12-28    2026-12-28    2027-01-04
+pandas  dt.year, isocalendar().week             2024-W01      2026-W52      2026-W53      2027-W53      2027-W53      2027-W01
+polars  dt.truncate('1w')                     2024-12-30    2026-12-21    2026-12-28    2026-12-28    2026-12-28    2027-01-04
+polars  dt.year(), dt.week()                    2024-W01      2026-W52      2026-W53      2027-W53      2027-W53      2027-W01
+Python  strftime('%Y-%U')                       2024-U52      2026-U52      2026-U52      2027-U00      2027-U01      2027-U01
+different names for the day                            7             5             6             6             6             5
+
+2. 1461 days (2024-01-01 to 2027-12-31) as groups: which days end up together
+                                           weeks  under 7  over 7  split    days not in a whole week of
+                                                     days    days                 Monday         Sunday
+DuckDB  date_trunc('week', d)                209        1       0      0               0           1461
+DuckDB  time_bucket(INTERVAL 7 DAYS, d)      209        1       0      0               0           1461
+DuckDB  yearweek(d)                          209        1       0      0               0           1461
+DuckDB  year(d), week(d)                     210        4       2      2              28           1461
+DuckDB  strftime(d, '%Y-%U')                 212        8       0      0            1461             21
+SQLite  strftime('%Y-%W', d)                 212        7       0      0              21           1461
+SQLite  strftime('%G-%V', d)                 209        1       0      0               0           1461
+SQLite  date(d, 'weekday 1', '-7 days')      210        2       0      0            1461           1461
+SQLite  date(d, 'weekday 0', '-6 days')      209        1       0      0               0           1461
+pandas  resample('W')                        209        1       0      0               0           1461
+pandas  dt.to_period('W')                    209        1       0      0               0           1461
+pandas  dt.year, isocalendar().week          210        4       2      2              28           1461
+polars  dt.truncate('1w')                    209        1       0      0               0           1461
+polars  dt.year(), dt.week()                 210        4       2      2              28           1461
+Python  strftime('%Y-%U')                    212        8       0      0            1461             21
+different groupings of the same 1461 days: 5; different label sets: 7
+year(d), week(d) bucket 2024-W01: 9 days, 2024-01-01 to 2024-12-31, 366 days apart end to end
+year(d), week(d) bucket 2025-W01: 8 days, 2025-01-01 to 2025-12-31, 365 days apart end to end
+
+3. The day number of a Sunday, and a weekend filter built on it
+                             Sunday is   days kept by the filter 'day number >= 5'   share of a week's revenue
+DuckDB  dayofweek(d)                 0   Fri Sat                                      35.0%
+DuckDB  isodow(d)                    7   Fri Sat Sun                                  53.1%
+SQLite  strftime('%w', d)            0   Fri Sat                                      35.0%
+SQLite  strftime('%u', d)            7   Fri Sat Sun                                  53.1%
+pandas  dt.dayofweek                 6   Sat Sun                                      37.8%
+polars  dt.weekday()                 7   Fri Sat Sun                                  53.1%
+Python  date.weekday()               6   Sat Sun                                      37.8%
+Python  date.isoweekday()            7   Fri Sat Sun                                  53.1%
+
+4. A weekly chart of a shop that never changes, around New Year 2027
+flat fictional shop: every whole week sells exactly 71,500
+Python  strftime('%Y-%U')          2026-U51 7d +0%, 2026-U52 5d -35%, 2027-U00 2d -65%, 2027-U01 7d +0%, 2027-U02 7d +0%
+SQLite  strftime('%Y-%W', d)       2026-W50 7d +0%, 2026-W51 7d +0%, 2026-W52 4d -53%, 2027-W00 3d -47%, 2027-W01 7d +0%
+DuckDB  year(d), week(d)           2026-W51 7d +0%, 2026-W52 7d +0%, 2026-W53 4d -53%, 2027-W53 3d -47%, 2027-W01 7d +0%
+DuckDB  date_trunc('week', d)      2026-12-14 7d +0%, 2026-12-21 7d +0%, 2026-12-28 7d +0%, 2027-01-04 7d +0%
+sorted by its own label, 2027-W53 (3 days of January 2027) is row 210 of 210, after 2027-W52
+
+5. The year with 53 weeks
+year   calendar days   growth  ISO-week-year days  weeks   growth
+2024             366                          364     52         
+2025             365   -0.20%                 364     52   +0.00%
+2026             365   +0.01%                 371     53   +1.92%
+2027             365   +0.05%                 364     52   -1.89%
+'same week number last year' join, ISO weeks 2026-2027: 105 weeks, 1 with no match (2026-W53)
+days moved between years by using the ISO week-year instead of the calendar year: 8 of 1461
+
+6. Month totals built from a weekly table, against the totals by day
+weekly totals filed under the month of    mean gap   lowest  highest  months with 5 weeks opposite direction
+the week's first day, Monday weeks          10.65%  -17.65%  +18.38%             17 of 48           19 of 47
+the week's last day, Monday weeks            8.86%  -10.62%  +16.45%             16 of 48            9 of 47
+the week's fourth day, Monday weeks          9.80%  -11.73%  +21.19%             17 of 48           12 of 47
+the week's first day, Sunday weeks           8.95%  -13.51%  +16.45%             16 of 48           10 of 47
+the week's last day, Sunday weeks            8.34%  -12.08%  +14.95%             16 of 48            5 of 47
+the week's fourth day, Sunday weeks         10.49%  -11.73%  +18.18%             17 of 48           18 of 47
+month-over-month change of a shop that never changes: by day -11.73% to +12.24%, from weekly totals -27.55% to +25.00%
+
+7. The month totals moved overnight: the week start changed from Monday to Sunday
+rule                      months that moved  mean move   largest
+week's first day                  16 of 48     21.25%    25.00%
+week's last day                   13 of 48     21.12%    25.00%
+week's fourth day                 15 of 48     20.96%    25.00%
+totals by day: 0 of 48 moved (the week setting is not used)
+
+8. Does the week start change the story?
+200 fictional shops, 10% daily noise, no trend; week-over-week change against Monday weeks
+Sunday weeks     direction differs in  26.6% of weeks;  11.5% where the Monday move is above 5%; best week of 2026 is a different week in  61.0% of shops
+Saturday weeks   direction differs in  40.5% of weeks;  33.4% where the Monday move is above 5%; best week of 2026 is a different week in  81.5% of shops
+one promotion weekend (Sat 13 and Sun 14 June 2026, sales doubled), Monday weeks: week of 2026-06-08 +37.8%
+one promotion weekend (Sat 13 and Sun 14 June 2026, sales doubled), Sunday weeks: week of 2026-06-07 +19.6%, week of 2026-06-14 +18.2%
+
+9. Joining two weekly tables on the week label
+pandas resample('W') labels joined to DuckDB date_trunc('week') labels: 0 of 209 weeks match (same 209 groups; one is named by its Sunday end, the other by its Monday start)
+weeks whose two labels fall in different months: 40 of 209
+DuckDB year(d), week(d) joined to yearweek(d): 209 of 209 labels match, and 4 of those hold different days
