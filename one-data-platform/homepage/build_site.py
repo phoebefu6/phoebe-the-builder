@@ -239,6 +239,7 @@ TASK_OF = {
     "average-of-averages": "measure",
     "median-definition": "measure",
     "date-bucketing": "measure",
+    "growth-from-zero": "measure",
     "prompt-linter": "evaluate", "prompt-registry": "evaluate",
     "fewshot-selector": "evaluate", "llm-router": "evaluate",
     "llm-cost-tracker": "evaluate", "token-cost-estimator": "evaluate",

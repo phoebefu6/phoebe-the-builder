@@ -3358,5 +3358,19 @@
     "product_slug": "analytics-engineering-bi",
     "repo_url": "https://github.com/phoebefu6/phoebe-the-builder/tree/main/analytics-engineering-bi/date-bucketing",
     "colab_url": "https://colab.research.google.com/github/phoebefu6/phoebe-the-builder/blob/main/analytics-engineering-bi/date-bucketing/demo.ipynb"
+  },
+  {
+    "day": 241,
+    "slug": "growth-from-zero",
+    "name": "Growth Is Infinite - Six Conventions and Seven Real Readers of Percent Change From a Zero or Negative Base: the Usual Formula Points the Wrong Way on 56 of 56 Loss-Making Lines, COALESCE to 0 Leaves Only 207 of 300 Lines Right, the Average Growth of One Table Is +inf, NaN, +937.3%, +931.9% or +793.6% While the Total Grew +18.0%, 18 Lines Holding 0.031% of Profit Own That Average, polars and DuckDB Pass 9 Dormant Lines Through \"Grew Over 20%\" Because NaN Sorts High, and SQLite INTEGER Columns Print +0.0% for 40 to 50",
+    "task": "measure",
+    "task_title": "Turn it into a number people act on",
+    "problem": "A product line cut its loss in half and the report printed -50%. Another doubled its loss and the report printed +100% growth.",
+    "status": "done",
+    "date": "2026-12-26",
+    "product_line": "Analytics Engineering & BI",
+    "product_slug": "analytics-engineering-bi",
+    "repo_url": "https://github.com/phoebefu6/phoebe-the-builder/tree/main/analytics-engineering-bi/growth-from-zero",
+    "colab_url": "https://colab.research.google.com/github/phoebefu6/phoebe-the-builder/blob/main/analytics-engineering-bi/growth-from-zero/demo.ipynb"
   }
 ]
