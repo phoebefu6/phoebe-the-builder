@@ -1,0 +1,54 @@
+{
+ "scores": {
+  "classic": {
+   "right": 235,
+   "wrong_way": 56,
+   "says_flat": 0,
+   "blank": 9
+  },
+  "abs_base": {
+   "right": 291,
+   "wrong_way": 0,
+   "says_flat": 0,
+   "blank": 9
+  },
+  "midpoint": {
+   "right": 300,
+   "wrong_way": 0,
+   "says_flat": 0,
+   "blank": 0
+  },
+  "not_meaningful": {
+   "right": 198,
+   "wrong_way": 0,
+   "says_flat": 0,
+   "blank": 102
+  },
+  "zero_fill": {
+   "right": 207,
+   "wrong_way": 56,
+   "says_flat": 37,
+   "blank": 0
+  },
+  "capped": {
+   "right": 300,
+   "wrong_way": 0,
+   "says_flat": 0,
+   "blank": 0
+  }
+ },
+ "headline": {
+  "growth of the total, SUM(new) / SUM(old) - 1": 0.17953405597294836,
+  "pandas ((new - old) / old).mean()": null,
+  "pandas, inf replaced by NaN first": 9.373396980475043,
+  "pandas .median()": 0.0955991124260355,
+  "NumPy np.mean": null,
+  "NumPy np.nanmean": null,
+  "polars .mean()": null,
+  "DuckDB AVG((new - old) / old)": null,
+  "DuckDB AVG((new - old) / NULLIF(old, 0))": 9.373396980475048,
+  "SQLite AVG, REAL columns": 9.373396980475043,
+  "SQLite AVG, INTEGER columns": 9.318897637795276,
+  "SQLite AVG(COALESCE((n - o) / o, 0)), REAL": 7.936142776802203
+ }
+}
