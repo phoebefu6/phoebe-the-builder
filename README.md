@@ -190,6 +190,7 @@ Each one started with something breaking in a real pipeline: a metric that disag
 
 | Tool | The problem it was built for |
 |------|------------------------------|
+| [Close Enough to Be Wrong - Two Real Readers of an Approximate Distinct Count Against the Exact Count of the Same Rows: DuckDB Spreads 12.49% (Like a 64-Register Sketch) and polars 0.58%, a True +1% Week Shows as a Fall at 45.7% of Sites, the True Top Campaign of 20 Is Named in 43.0% of Months, a 1,000-Member Rule Makes 24.1% Wrong Calls, a True 5.00% Conversion Prints 2.78% to 7.88%, and the Same 100,000 Customers Count as 96,025 or 106,510 Depending on the Column Type](analytics-engineering-bi/distinct-count-approx/) | Unique visitors rose 1% at every site, and the dashboard showed a fall at nearly half of them, because the fast distinct count it used is off by 13% and… |
 | [Cohen's d Is Not the Effect. It Is One Summary of It, and the Summaries Disagree](data-science-cookbook/effect-size-reader/) | "d = 0.5, a medium effect" is read as a fact about how big something is - so this holds d exactly fixed, changes nothing but the shape of the… |
 | [Cohort Analysis Tool](analytics-accelerator/cohort-analysis/) | "Retention analysis takes our analyst 2 days" - turn a raw event log into a cohort retention heatmap in seconds. |
 | [Dashboard Spec Generator](analytics-engineering-bi/dashboard-spec/) | Dashboards built from vague asks - this reads the data's shape and recommends the right charts, with the reasoning. |

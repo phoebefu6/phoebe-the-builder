@@ -3372,5 +3372,19 @@
     "product_slug": "analytics-engineering-bi",
     "repo_url": "https://github.com/phoebefu6/phoebe-the-builder/tree/main/analytics-engineering-bi/growth-from-zero",
     "colab_url": "https://colab.research.google.com/github/phoebefu6/phoebe-the-builder/blob/main/analytics-engineering-bi/growth-from-zero/demo.ipynb"
+  },
+  {
+    "day": 242,
+    "slug": "distinct-count-approx",
+    "name": "Close Enough to Be Wrong - Two Real Readers of an Approximate Distinct Count Against the Exact Count of the Same Rows: DuckDB Spreads 12.49% (Like a 64-Register Sketch) and polars 0.58%, a True +1% Week Shows as a Fall at 45.7% of Sites, the True Top Campaign of 20 Is Named in 43.0% of Months, a 1,000-Member Rule Makes 24.1% Wrong Calls, a True 5.00% Conversion Prints 2.78% to 7.88%, and the Same 100,000 Customers Count as 96,025 or 106,510 Depending on the Column Type",
+    "task": "measure",
+    "task_title": "Turn it into a number people act on",
+    "problem": "Unique visitors rose 1% at every site, and the dashboard showed a fall at nearly half of them, because the fast distinct count it used is off by 13% and nobody had measured it.",
+    "status": "done",
+    "date": "2026-12-27",
+    "product_line": "Analytics Engineering & BI",
+    "product_slug": "analytics-engineering-bi",
+    "repo_url": "https://github.com/phoebefu6/phoebe-the-builder/tree/main/analytics-engineering-bi/distinct-count-approx",
+    "colab_url": "https://colab.research.google.com/github/phoebefu6/phoebe-the-builder/blob/main/analytics-engineering-bi/distinct-count-approx/demo.ipynb"
   }
 ]
