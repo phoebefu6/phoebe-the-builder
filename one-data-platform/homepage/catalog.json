@@ -3386,5 +3386,19 @@
     "product_slug": "analytics-engineering-bi",
     "repo_url": "https://github.com/phoebefu6/phoebe-the-builder/tree/main/analytics-engineering-bi/distinct-count-approx",
     "colab_url": "https://colab.research.google.com/github/phoebefu6/phoebe-the-builder/blob/main/analytics-engineering-bi/distinct-count-approx/demo.ipynb"
+  },
+  {
+    "day": 243,
+    "slug": "late-arriving-facts",
+    "name": "Last Month's Number Changed - One Fictional Shop (262,992 Orders, 21 Months) Stamped With Event Date and Arrival Date, Every Way of Producing the Month's Number Run in DuckDB: a Month-End Snapshot Is 2.23% Short With a Tenth of Orders on a Three-Day Feed (10.37% With All of Them), Month-to-Date Against Last Month Recomputed Today Reads 18.32 pp Too Low on Day 3 and Points the Wrong Way in 10 of 21 Months, the Latest Week Shows a Fall on 625 of 638 Evenings, a High-Water-Mark Loader Without a Lookback Never Loads 31.11% of Revenue, and One Late Store File Leaves June 3.92% Short at a + 3 Day Close",
+    "task": "measure",
+    "task_title": "Turn it into a number people act on",
+    "problem": "The month closed, the number went to the board, and a week later the dashboard showed a different one, because orders keep reaching the warehouse after the month they belong to has ended.",
+    "status": "done",
+    "date": "2026-12-28",
+    "product_line": "Analytics Engineering & BI",
+    "product_slug": "analytics-engineering-bi",
+    "repo_url": "https://github.com/phoebefu6/phoebe-the-builder/tree/main/analytics-engineering-bi/late-arriving-facts",
+    "colab_url": "https://colab.research.google.com/github/phoebefu6/phoebe-the-builder/blob/main/analytics-engineering-bi/late-arriving-facts/demo.ipynb"
   }
 ]
