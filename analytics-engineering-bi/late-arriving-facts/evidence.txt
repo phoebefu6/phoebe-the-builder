@@ -1,0 +1,74 @@
+Late-arriving facts: last month's number changed
+Python 3.11.11, DuckDB 1.5.3, pandas 2.1.4, NumPy 1.26.4
+Fictional shop, 262,992 orders over 21 months (Feb 2025 to Oct 2026), revenue 11,504,320.
+Assumed feeds: web 70% same day, store 20% next day, marketplace 10% after three days, 1.5% late corrections (4 to 60 days).
+Truth is the sum of every order once all of them have landed.
+
+1. When is the month's number taken?
+  snapshot taken     mean short   least   most   months short by 0.5% or more
+  month-end +  0 d       2.23%   1.77%  3.02%   21 of 21
+  month-end +  1 d       1.21%   0.91%  1.52%   21 of 21
+  month-end +  2 d       0.86%   0.57%  1.14%   21 of 21
+  month-end +  3 d       0.50%   0.24%  0.69%   11 of 21
+  month-end +  5 d       0.41%   0.19%  0.58%    2 of 21
+  month-end +  7 d       0.34%   0.12%  0.49%    0 of 21
+  month-end + 14 d       0.16%   0.07%  0.23%    0 of 21
+  month-end + 30 d       0.03%   0.00%  0.09%    0 of 21
+  most short at month-end: Feb 2026 (3.02%), which ends on a Saturday
+  least short at month-end: Jun 2026 (1.77%), which ends on a Tuesday
+  the same shop with more revenue on the three-day feed, snapshot at month-end:
+     10% of orders on it: short 2.23% (most 3.02%); at + 3 d 0.50%
+     30% of orders on it: short 4.01% (most 5.07%); at + 3 d 0.50%
+    100% of orders on it: short 10.37% (most 13.03%); at + 3 d 0.50%
+
+2. Who owns the gap?
+  missing at month-end + 0 d: marketplace 41.8%, store 29.3%, late corrections 28.9%
+  missing at month-end + 3 d: late corrections 100.0%
+
+3. Month-to-date pace against last month
+  day of month   MTD short   vs last month as it stood then   vs last month recomputed today
+                             mean gap, wrong direction        mean gap, wrong direction
+  day  3          18.05%    +0.13 pp,  0 of 21 months          -18.32 pp, 10 of 21 months
+  day  5          11.63%    -0.03 pp,  0 of 21 months          -11.78 pp,  7 of 21 months
+  day 10           6.24%    -0.05 pp,  0 of 21 months           -6.25 pp,  7 of 21 months
+  day 15           4.40%    -0.01 pp,  2 of 21 months           -4.41 pp,  8 of 21 months
+  day 20           3.26%    -0.03 pp,  0 of 21 months           -3.27 pp,  8 of 21 months
+  day 25           2.66%    +0.00 pp,  0 of 21 months           -2.65 pp, 10 of 21 months
+
+4. The right edge of the daily chart
+  share of a day's final revenue in the warehouse, by age of the day:
+    0 d 68.9%  1 d 88.8%  2 d 88.8%  3 d 98.5%  4 d 98.6%  5 d 98.8%
+  latest 7 days against the 7 before, read on the evening of each of 638 days:
+    truth: mean +0.21%; as held that evening: mean -7.52%, gap -7.73 pp (from -4.02 to -12.34)
+    days the chart says down: 625 of 638; days truly down: 321
+    truly up but shown down: 304 of 317 up-days (95.9%)
+  the same comparison with the newest 3 days left out: gap -0.59 pp, truly up but shown down 40 of 317
+  the daily chart on the evening of 2026-06-17: the newest three days show 93%, 88%, 65% of their final figures
+
+5. Booking by arrival date instead
+  month total booked by arrival date against event date, 21 months: mean gap 0.31%, largest +0.71% (Jan 2026)
+  month-on-month growth: mean gap 0.57 pp, largest 1.25 pp
+  Dec 2025 (the peak is December): by event 860,326, by arrival 856,643 (-0.43%)
+  Jan 2026 (the peak is December): by event 546,646, by arrival 550,525 (+0.71%)
+  it never restates: a closed month by arrival date changed 0 times
+
+6. An incremental loader with a high-water mark
+  lookback   revenue never loaded   orders never loaded   lost by source
+   0 days        31.11%             81,782 of 262,992     store 100%, marketplace 100%, late corrections 100%
+   1 days        11.22%             29,470 of 262,992     marketplace 100%, late corrections 100%
+   3 days         1.49%              3,911 of 262,992     late corrections 100%
+   7 days         1.00%              2,607 of 262,992     late corrections 67%
+  14 days         0.49%              1,246 of 262,992     late corrections 33%
+  3-day lookback that inserts without deleting the window first: 907,335 rows for 259,081 orders, revenue +245.0%
+
+7. After the close
+  closed at month-end + 3 d, then recomputed: mean restatement +0.50%, largest +0.69%; over 0.25% in 20 of 21 months, over 0.5% in 11
+  days after month-end until a month holds 99.90% of its final number: mean 18.2, longest 26
+  days after month-end until a month holds 99.99% of its final number: mean 35.9, longest 58
+  one late file: the store feed for 26 to 30 Jun 2026 lands on 6 Jul
+    Jun 2026 closed at + 3 d: short 3.92% (a normal June: 0.38%)
+    Jun 2026 closed at + 5 d: short 3.81% (a normal June: 0.26%)
+    Jun 2026 closed at + 7 d: short 0.23% (a normal June: 0.23%)
+    loader with a 3-day lookback never loads 4.81% of Jun 2026
+    loader with a 7-day lookback never loads 3.15% of Jun 2026
+    loader with a 14-day lookback never loads 0.43% of Jun 2026
