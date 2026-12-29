@@ -3400,5 +3400,19 @@
     "product_slug": "analytics-engineering-bi",
     "repo_url": "https://github.com/phoebefu6/phoebe-the-builder/tree/main/analytics-engineering-bi/late-arriving-facts",
     "colab_url": "https://colab.research.google.com/github/phoebefu6/phoebe-the-builder/blob/main/analytics-engineering-bi/late-arriving-facts/demo.ipynb"
+  },
+  {
+    "day": 244,
+    "slug": "fx-conversion-timing",
+    "name": "Revenue Moved After the Close - One Fictional Ledger (9,600 Invoices, 24 Months, Exactly Flat in Local Currency) Converted to USD by Every Common Rate Convention on Simulated Rates: the Month-End Rate Is 0.63% From Invoice-Date Conversion in a Typical Month and 1.71% in the Widest While the 24-Month Totals Agree to -0.01%, a Flat Business Shows Months From -2.25% to +1.48%, a Dashboard Converting History at Today's Rate Moves a Closed Month by 1% or More Within 30 Days in 10 of 24 Months, 90% Month-End Billing Takes the Monthly Average From 0.04% to 0.52% Away, and a Two-Decimal Rate Column Overstates the Small-Quote Currency by 62%",
+    "task": "measure",
+    "task_title": "Turn it into a number people act on",
+    "problem": "Finance and the dashboard report different revenue for the same month from the same invoices, because each one converted foreign currency at a different exchange rate, and the dashboard's figure for a closed month keeps moving.",
+    "status": "done",
+    "date": "2026-12-29",
+    "product_line": "Analytics Engineering & BI",
+    "product_slug": "analytics-engineering-bi",
+    "repo_url": "https://github.com/phoebefu6/phoebe-the-builder/tree/main/analytics-engineering-bi/fx-conversion-timing",
+    "colab_url": "https://colab.research.google.com/github/phoebefu6/phoebe-the-builder/blob/main/analytics-engineering-bi/fx-conversion-timing/demo.ipynb"
   }
 ]
