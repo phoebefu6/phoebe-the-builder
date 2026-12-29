@@ -1,0 +1,70 @@
+FX conversion timing: revenue moved after the close
+Python 3.11.11, DuckDB 1.5.3, pandas 2.1.4, NumPy 1.26.4
+Fictional ledger, 9,600 invoices over 24 months (Jan 2025 to Dec 2026), 56,754,613 USD at invoice-date rates. Every month repeats the same invoices, so local sales are exactly flat.
+Rates are SIMULATED, not market data: a seeded random walk with no drift and assumed yearly volatility of 7% (EUR), 8% (GBP), 10% (JPY, AUD). Currency codes are labels.
+There is no single true USD figure. Every gap is measured against the invoice-date rate.
+
+1. The same ledger under five conventions
+  revenue converted at             mean monthly gap   largest month   24-month total
+  monthly average rate                0.04%          0.19%         +0.02%
+  month-end rate                      0.63%          1.71%         -0.01%
+  prior month-end rate                0.58%          1.73%         +0.08%
+  rate on the payment date            0.89%          3.11%         -0.14%
+  widest spread across the five conventions in one month: 3.33% (Dec 2025, 78,073 USD on 2,421,271)
+  over 20 other simulated rate paths, mean monthly gap (lowest to highest path):
+    monthly average rate           0.03% to 0.06%
+    month-end rate                 0.37% to 0.83%
+    prior month-end rate           0.41% to 0.76%
+    rate on the payment date       0.70% to 1.53%
+
+2. Growth of a flat business
+  every month repeats the same invoices, so at fixed rates month-on-month growth is 0.00% in every month
+  revenue converted at             months up   months down   largest rise   largest fall   2026 vs 2025
+  rate on the invoice date              11            12         +1.48%         -2.25%         -1.21%
+  monthly average rate                  11            12         +1.42%         -2.19%         -1.26%
+  month-end rate                        13            10         +2.08%         -2.70%         -1.19%
+  prior month-end rate                  14             9         +2.08%         -2.70%         -1.00%
+  rate on the payment date              12            11         +1.10%         -1.89%         -1.24%
+  invoice-date and month-end conversion disagree on the direction of the month in 4 of 23 months; largest gap between them 2.11 pp
+  the four booking conventions do not all agree on the direction in 15 of 23 months
+
+3. A dashboard that converts history at today's rate
+  closed month read again after   mean move   largest   months moved 1% or more
+     7 days                         0.53%     1.56%          4 of 24
+    30 days                         0.93%     2.70%         10 of 24
+    90 days                         1.74%     5.67%         16 of 24
+   180 days                         2.22%     4.04%         20 of 24
+  full-year 2025, read on each day of 2026: 27,424,576 to 28,643,927 USD, a range of 4.45%; on 31 Dec 2025 it read 28,643,927
+  the 2025 figure changed from the day before on 261 of 365 days
+
+4. When in the month the invoices are raised
+  invoices raised in last 3 days   monthly average   month-end   prior month-end   (mean monthly gap to invoice-date rate)
+      0%                              0.04%       0.63%          0.58%
+     30%                              0.18%       0.46%          0.64%
+     60%                              0.34%       0.29%          0.75%
+     90%                              0.52%       0.14%          0.89%
+
+5. Which monthly average?
+  definition of the monthly average       mean monthly gap to the calendar-day average   largest
+  average of business days only                 0.0253%                    0.1225%
+  average of the inverse quote, flipped back      0.0092%                    0.0191%
+
+6. Booked on the invoice date, paid later
+  invoices paid 30 to 60 days after the invoice date (9,600 invoices)
+  cash received against revenue booked on the invoice date: -82,046 USD (-0.14% of 56,754,613)
+  invoices settled more than 1% away from the booked value: 71.5%; more than 3% away: 28.1%; largest 10.15%
+  by month the difference runs from -3.11% (Dec 2025) to +1.43% (Aug 2025)
+
+7. Calmer and wilder currencies
+  volatility   monthly average   month-end   payment date   closed month re-read at 90 days
+  x0.5            0.02%       0.31%        0.44%          0.86%
+  x1.0            0.04%       0.63%        0.89%          1.74%
+  x2.0            0.08%       1.28%        1.78%          3.51%
+
+8. How the rate is stored (DuckDB DECIMAL)
+  rate column                          EUR        GBP        JPY        AUD      all   worst JPY invoice
+  USD per unit, DECIMAL(18,2)        -0.001%   -0.007%  +61.969%   +0.000%  +12.269%    75.430%
+  USD per unit, DECIMAL(18,4)        -0.000%   -0.000%   +0.044%   +0.000%   +0.009%     0.868%
+  USD per unit, DECIMAL(18,6)        +0.000%   -0.000%   +0.000%   -0.000%   +0.000%     0.009%
+  units per USD, DECIMAL(18,2)       -0.020%   +0.008%   +0.000%   +0.014%   -0.004%     0.003%
+  units per USD, DECIMAL(18,4)       +0.000%   -0.000%   -0.000%   -0.000%   -0.000%     0.000%
