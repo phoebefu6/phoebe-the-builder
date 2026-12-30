@@ -243,6 +243,7 @@ TASK_OF = {
     "distinct-count-approx": "measure",
     "late-arriving-facts": "measure",
     "fx-conversion-timing": "measure",
+    "metric-decomposition": "measure",
     "prompt-linter": "evaluate", "prompt-registry": "evaluate",
     "fewshot-selector": "evaluate", "llm-router": "evaluate",
     "llm-cost-tracker": "evaluate", "token-cost-estimator": "evaluate",

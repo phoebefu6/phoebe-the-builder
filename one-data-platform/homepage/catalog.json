@@ -3414,5 +3414,19 @@
     "product_slug": "analytics-engineering-bi",
     "repo_url": "https://github.com/phoebefu6/phoebe-the-builder/tree/main/analytics-engineering-bi/fx-conversion-timing",
     "colab_url": "https://colab.research.google.com/github/phoebefu6/phoebe-the-builder/blob/main/analytics-engineering-bi/fx-conversion-timing/demo.ipynb"
+  },
+  {
+    "day": 245,
+    "slug": "metric-decomposition",
+    "name": "Which Driver Moved It? - One Change in visits x conversion x order value Split by Every Common Bridge on Fictional Data: the One-at-a-Time Bridge Leaves a Median 6.28% of the Change With No Owner When Drivers Move 10% Each (a Tenth or More in 34.5% of Cases), the Six Waterfall Orders Name Different Largest Bars in 9.3% of Cases at 10% and 30.4% at 40%, Shapley and LMDI Disagree on the Largest Bar in 0.00%, the Yearly Bridge Is 9.4% to 12.1% Away From the Sum of 12 Monthly Bridges, and LMDI Has No Answer on 72 of 300 Product Lines With New Launches or Negative Margins",
+    "task": "measure",
+    "task_title": "Turn it into a number people act on",
+    "problem": "Revenue moved, three drivers moved with it, and the bridge slide names a different main driver depending on which bar the analyst put first, or leaves part of the change with no owner at all.",
+    "status": "done",
+    "date": "2026-12-30",
+    "product_line": "Analytics Engineering & BI",
+    "product_slug": "analytics-engineering-bi",
+    "repo_url": "https://github.com/phoebefu6/phoebe-the-builder/tree/main/analytics-engineering-bi/metric-decomposition",
+    "colab_url": "https://colab.research.google.com/github/phoebefu6/phoebe-the-builder/blob/main/analytics-engineering-bi/metric-decomposition/demo.ipynb"
   }
 ]
