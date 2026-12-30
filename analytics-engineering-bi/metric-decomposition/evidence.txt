@@ -1,0 +1,75 @@
+Metric decomposition: which driver moved it
+Python 3.11.11, NumPy 1.26.4
+Fictional data, seeded. 5,000 before/after pairs of revenue = visits x conversion x order value per size of change; each driver changes independently.
+A joint change has no true split between its drivers. The bridges are compared with each other, not with a right answer.
+
+1. One change, every bridge
+  revenue = visits x conversion x order value: 180,000 before, 228,114 after, change +48,114
+  visits +15.0%, conversion -5.0%, order value +16.0%
+  method                                   visits   conversion   order value   bars add to   left over
+  one at a time, others at before         +27,000       -9,000       +28,800       +46,800      +1,314
+  one at a time, others at after          +29,754      -12,006       +31,464       +49,212      -1,098
+  one at a time, stretched to add up      +27,758       -9,253       +29,609       +48,114          +0
+  average of all orders (Shapley)         +28,413      -10,467       +30,168       +48,114          +0
+  log-mean (LMDI)                         +28,387      -10,418       +30,145       +48,114          -0
+  waterfall, lowest of 6 orders           +25,650      -12,006       +27,360
+  waterfall, highest of 6 orders          +31,320       -9,000       +33,120
+  largest bar: visits in 3 of 6 orders, order value in 3 of 6 orders
+  order value's bar runs from 56.9% to 68.8% of the change
+
+2. The one-at-a-time bridge does not add up
+  typical change per driver   median left over   left over 10%+ of the change   left over larger than the change
+      2%                         1.26%               8.8%                           0.8%
+      5%                         3.15%              19.3%                           2.0%
+     10%                         6.28%              34.5%                           4.5%
+     20%                        12.54%              58.0%                           9.0%
+     40%                        24.99%              76.9%                          16.3%
+  at 10%: holding the others at the after value instead leaves the opposite sign in 99.5% of pairs
+
+3. The waterfall depends on the order of the bars
+  typical change per driver   orders name different largest bars   median swing of the widest bar   a bar changes sign
+      2%                              2.1%                         1.8%                      0.0%
+      5%                              4.9%                         4.6%                      0.0%
+     10%                              9.3%                         9.2%                      0.0%
+     20%                             17.1%                        18.3%                      0.0%
+     40%                             30.4%                        36.2%                      0.0%
+  at 10%: the widest bar swings by 25% or more of the change in 21.0% of pairs, and by more than the whole change in 5.4%
+
+4. Two bridges that add up without an order
+  typical change per driver   Shapley and LMDI name different largest bars   median gap, share of the change   gap in the widest 5% of pairs
+      2%                                  0.00%                             0.003%                    0.08%
+      5%                                  0.00%                             0.020%                    0.53%
+     10%                                  0.00%                             0.081%                    2.11%
+     20%                                  0.10%                             0.324%                    8.50%
+     40%                                  0.48%                             1.290%                   34.69%
+  stretched one-at-a-time bars against Shapley:
+      2%: different largest bar  0.7%, a bar with the opposite sign  0.5%, a bar over twice the Shapley bar  0.4%
+      5%: different largest bar  1.7%, a bar with the opposite sign  1.0%, a bar over twice the Shapley bar  1.8%
+     10%: different largest bar  3.1%, a bar with the opposite sign  2.4%, a bar over twice the Shapley bar  3.7%
+     20%: different largest bar  5.6%, a bar with the opposite sign  4.7%, a bar over twice the Shapley bar  6.7%
+     40%: different largest bar 10.7%, a bar with the opposite sign  8.7%, a bar over twice the Shapley bar 12.0%
+
+5. The yearly bridge is not the sum of the monthly bridges
+  2,000 fictional shops, 12 months, each driver moving about 5% a month
+  method                          median gap, year bridge vs sum of 12 monthly bridges   different largest bar
+  waterfall, visits first             12.1%                                              9.3%
+  average of all orders (Shapley)      9.4%                                              5.4%
+  log-mean (LMDI)                      9.2%                                              5.4%
+  both versions add up to the same yearly change in every shop; only the split between drivers differs
+
+6. New lines and negative margins
+  300 fictional product lines, profit = units x price x margin rate
+  new lines (zero units before): 19 of 300; zero or negative margin rate in either period: 56 of 300
+  log-mean (LMDI) returns no answer on 72 of 300 lines, holding 30.5% of the absolute profit change
+  average of all orders (Shapley) returns an answer on 300 of 300 lines
+  on the 19 new lines, a waterfall with units as the last bar gives units 100.0% to 100.0% of the change and price and margin nothing
+  with units as the first bar, units gets 45.5% to 288.1% of the change (median 103.3%), and is more than 10 points from 100% on 14 of 19 lines
+
+7. Splitting one driver into two
+  conversion is reported as one driver, or as add-to-basket rate x checkout rate; revenue is identical
+  typical change per driver   visits bar moves (median, share of the change): Shapley    LMDI    Shapley names a different largest bar
+      2%                                                              0.001%   0.000%             0.00%
+      5%                                                              0.007%   0.000%             0.02%
+     10%                                                              0.027%   0.000%             0.04%
+     20%                                                              0.109%   0.000%             0.12%
+     40%                                                              0.440%   0.000%             0.80%
