@@ -1,0 +1,84 @@
+Seasonal adjustment: is this growth, or is it December
+Python 3.11.11, NumPy 1.26.4, statsmodels 0.14.6
+Fictional data, seeded. 100 shops, 120 months (January 2017 to December 2026), 48 month-end closes each. Sales = level x month pattern x weekday mix x 1.5% noise.
+The level is known, so every reader is scored against it. A reader sees only the sales up to the month it closes.
+
+1. One December
+  shop 50, December 2026: the underlying level changed by -0.89%
+  month on month, not adjusted             +7.17%
+  year on year                             +5.53%
+  month averages + straight trend          -2.13%
+  classical (12-month average)             -2.42%
+  STL                                      +2.25%
+  STL, robust                              +0.81%
+  STL after a weekday correction           +0.29%
+  same, last 3 months against 3 before     +0.14%
+  true pattern and calendar known          -2.22%
+  over 400 Decembers the underlying level fell in 38.2%; unadjusted sales rose in 99.5%
+
+2. Which way did the level move this month
+  4,800 month-end closes; the underlying level moved by 1% or more in 33.8% of them
+  reader                                   right direction   right when it moved 1%+   typical miss (points)
+  month on month, not adjusted                57.6%               64.7%                   5.41
+  year on year                                69.8%               82.7%               
+  month averages + straight trend             59.1%               66.5%                   2.19
+  classical (12-month average)                59.2%               66.7%                   2.49
+  STL                                         59.9%               65.5%                   1.50
+  STL, robust                                 60.1%               65.2%                   1.13
+  STL after a weekday correction              64.2%               76.6%                   0.92
+  same, last 3 months against 3 before        70.1%               85.2%                   0.59
+  true pattern and calendar known             64.8%               77.3%                   1.42
+  always says up                              61.8%               71.1%
+  year on year compares with a year ago, a different question, so no miss is given
+
+3. What a month pattern cannot hold: the weekdays
+  the same calendar month in different years has different weekdays; no month pattern can hold that
+  weekday effect on a month's sales: -1.88% (2022-08) to +4.14% (2020-02)
+  its share of a month-on-month change: typical size 2.30 points, 1 point or more in 90 of 119 months
+  weighted selling days in March: 2025 31.20, 2026 30.60
+
+4. The adjusted number changes after it is printed
+  the change first printed at the close, against the change shown for that same month 12 and 24 months later
+  reader                                   typical revision, 12 m   24 m (points)   direction flipped after 24 m
+  month averages + straight trend                0.33                0.52                  6.0%
+  classical (12-month average)                   0.36                0.51                  3.8%
+  STL                                            1.63                1.72                 28.1%
+  STL, robust                                    1.95                1.96                 31.3%
+  STL after a weekday correction                 0.88                0.85                 20.5%
+
+5. How long until a turn is called
+  the level grows 1% a month, then falls 1% a month; a reader calls the turn on two falls in a row
+  reader                                   median months to call it   not called within 12   false call in the 12 months before
+  month on month, not adjusted                      6                     3.0%                        67.0%
+  year on year                                      8                     0.0%                         0.0%
+  month averages + straight trend                   4                     4.0%                        44.0%
+  classical (12-month average)                      4                     4.0%                        54.0%
+  STL                                               6                     7.0%                        44.0%
+  STL, robust                                       9                    27.0%                        13.0%
+  STL after a weekday correction                    5                     0.0%                         9.0%
+  same, last 3 months against 3 before              6                     0.0%                         0.0%
+  true pattern and calendar known                   3                     0.0%                        34.0%
+
+6. What the adjustment hides
+  a real campaign lifts every December from 2023 by 20%; share of the lift left in the adjusted December, at each close
+  reader                                    2023     2024     2025     2026     December 2023 as redrawn in 2026
+  month averages + straight trend          87.3%    77.6%    70.0%    63.9%              63.9%
+  classical (12-month average)             99.9%    86.9%    77.0%    69.4%              69.4%
+  STL                                      47.9%     6.3%    -9.8%    -6.3%              41.2%
+  STL, robust                              95.0%    21.4%     3.8%    -2.3%              59.3%
+  one bad month: April 2024 loses 40% of sales and nothing else changes; false change added to later Aprils
+  reader                                    April 2025   April 2026
+  month averages + straight trend            +5.31%       +4.77%
+  classical (12-month average)               +6.89%       +6.01%
+  STL                                       +23.72%       +8.53%
+  STL, robust                                -0.58%       -0.01%
+
+7. How much of something new gets through
+  the newest month is really 10% higher; share of that rise which reaches the adjusted number at the close
+  years of history   month averages   classical      STL   STL, robust      typical miss, STL (points)
+          3               71.4%          99.8%     26.4%        8.3%                   0.81
+          4               78.2%          99.9%     33.8%        8.4%                   0.90
+          5               82.4%          99.9%     41.6%       18.5%                   1.07
+          7               87.3%          99.9%     47.9%       52.4%                   1.38
+          9               90.1%         100.0%     47.9%       58.3%                   1.38
+  a small miss is not better sight: STL's is small because part of anything new is filed as season
