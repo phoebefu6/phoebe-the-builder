@@ -244,6 +244,7 @@ TASK_OF = {
     "late-arriving-facts": "measure",
     "fx-conversion-timing": "measure",
     "metric-decomposition": "measure",
+    "seasonality-adjust": "measure",
     "prompt-linter": "evaluate", "prompt-registry": "evaluate",
     "fewshot-selector": "evaluate", "llm-router": "evaluate",
     "llm-cost-tracker": "evaluate", "token-cost-estimator": "evaluate",

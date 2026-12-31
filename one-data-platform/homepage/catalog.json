@@ -3428,5 +3428,19 @@
     "product_slug": "analytics-engineering-bi",
     "repo_url": "https://github.com/phoebefu6/phoebe-the-builder/tree/main/analytics-engineering-bi/metric-decomposition",
     "colab_url": "https://colab.research.google.com/github/phoebefu6/phoebe-the-builder/blob/main/analytics-engineering-bi/metric-decomposition/demo.ipynb"
+  },
+  {
+    "day": 246,
+    "slug": "seasonality-adjust",
+    "name": "Is This Growth, or Is It December? - Four Seasonal Adjustments Scored at 4,800 Month-End Closes on 100 Fictional Shops Whose Underlying Level Is Known: Plain STL Gets the Month's Direction Right in 59.9% While Always Saying \"Up\" Gets 61.8% and the True Pattern Only 64.8%, a Weekday Correction Then Three Months Against Three Reaches 70.1%, STL Reverses 28.1% of Its First-Printed Directions Within 24 Months, a Real 20% December Campaign Shows 47.9% at the First Close and 6.3% a Year Later, and One Bad April Adds a False +23.72% to the Next",
+    "task": "measure",
+    "task_title": "Turn it into a number people act on",
+    "problem": "Sales are up on last month, but it is December and they always are. The seasonally adjusted number that should settle it can point the wrong way, changes after it is printed, and quietly\u2026",
+    "status": "done",
+    "date": "2026-12-31",
+    "product_line": "Analytics Engineering & BI",
+    "product_slug": "analytics-engineering-bi",
+    "repo_url": "https://github.com/phoebefu6/phoebe-the-builder/tree/main/analytics-engineering-bi/seasonality-adjust",
+    "colab_url": "https://colab.research.google.com/github/phoebefu6/phoebe-the-builder/blob/main/analytics-engineering-bi/seasonality-adjust/demo.ipynb"
   }
 ]
